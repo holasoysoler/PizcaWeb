@@ -113,7 +113,7 @@
       online: "online",
       helpIntro: "{handle}'s shell. type a command or tap one. every road leads to contact.",
       helpFooter: "Tab completes · ↑ ↓ history · Ctrl+C cancels · Ctrl+L clears",
-      projectIntro: "selected work — lab, bench and past ventures. open one for the details.",
+      projectIntro: "selected work — collection, analysis and reporting. open one for the details.",
       projectTip: "open one with ",
       projectTipEnd: " · or jump straight to ",
       contactNudge: "every road here ends in ",
@@ -155,7 +155,7 @@
       online: "en línea",
       helpIntro: "shell de {handle}. escribe un comando o pulsa uno. todos los caminos llevan a contacto.",
       helpFooter: "Tab completa · ↑ ↓ historial · Ctrl+C cancela · Ctrl+L limpia",
-      projectIntro: "trabajo seleccionado — laboratorio, taller y proyectos anteriores. abre uno para ver el detalle.",
+      projectIntro: "trabajo seleccionado — colección, análisis e informes. abre uno para ver el detalle.",
       projectTip: "abre uno con ",
       projectTipEnd: " · o salta directo a ",
       contactNudge: "todos los caminos terminan en ",
@@ -212,7 +212,7 @@
     { text: "[    0.000000] pizcacos 1.0.0 — secure boot", tone: "dim" },
     { text: "[    0.021400] probing hardware ............ OK", tone: "ok" },
     { text: "[    0.048900] starting shell@tty1 ......... OK", tone: "ok" },
-    { text: "[    0.277900] reached target: portfolio", tone: "accent" }
+    { text: "[    0.277900] reached target: pizca.sec", tone: "accent" }
   ];
   var NEOFETCH_ART = [
     "     .-------.",
@@ -225,16 +225,10 @@
     "     '-------'",
     "     /_/   \\_\\"
   ].join("\n");
-  var DRONE_ART = [
-    "     {o}           {o}",
-    "       \\           /",
-    "        \\         /",
-    "     .-----------------.",
-    "     |   drone / re    |",
-    "     '-----------------'",
-    "        /         \\",
-    "       /           \\",
-    "     {o}           {o}"
+  var SPECTRUM_ART = [
+    " \u2581\u2582\u2583\u2585\u2586\u2588\u2587\u2585\u2583\u2582\u2581  \u2581\u2582\u2583\u2584\u2586\u2588\u2587\u2586\u2584\u2583\u2582\u2581  \u2581\u2582\u2584\u2585\u2587\u2588\u2586\u2584\u2582\u2581  \u2581\u2582\u2583\u2585\u2587\u2588\u2587\u2585\u2583\u2582\u2581",
+    " 403 MHz       137 MHz       1090 MHz      161.9 MHz",
+    " radiosonde    weather sat   ads-b         ais"
   ].join("\n");
   var SCAN_TEXT = [
     "Starting Nmap 7.95 ( https://nmap.org ) [SIMULATED]",
@@ -271,6 +265,7 @@
     banner: doc.getElementById("banner"),
     bannerTagline: doc.getElementById("bannerTagline"),
     bannerSub: doc.getElementById("bannerSub"),
+    bannerSpectrum: doc.getElementById("bannerSpectrum"),
     statusOnline: doc.getElementById("statusOnline"),
     skipLink: doc.getElementById("skipLink")
   };
@@ -307,6 +302,25 @@
     return STILL || prefersReduced;
   }
 
+  /* ---------------------------------------------------------- banner visual */
+  function renderSpectrum() {
+    var host = dom.bannerSpectrum;
+    if (!host) return;
+    clearNode(host);
+    var bars = 64;
+    for (var i = 0; i < bars; i++) {
+      var t = i / (bars - 1);
+      var carrier = Math.sin(t * Math.PI * 3.1) * 0.5 + 0.5;
+      var noise = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+      var h = 16 + Math.round((carrier * 0.7 + noise * 0.3) * 84);
+      var bar = doc.createElement("i");
+      bar.style.height = h + "%";
+      bar.style.opacity = (0.32 + (h / 100) * 0.62).toFixed(2);
+      if (i % 19 === 7) bar.style.background = "var(--accent-2)";
+      host.appendChild(bar);
+    }
+  }
+
   /* ------------------------------------------------------- identity / chrome */
   function promptText() {
     return meta.handle + "@" + meta.host + ":~$";
@@ -318,7 +332,7 @@
     for (i = 0; i < users.length; i++) users[i].textContent = meta.handle;
     var hosts = doc.querySelectorAll(".prompt__host");
     for (i = 0; i < hosts.length; i++) hosts[i].textContent = meta.host;
-    if (dom.titlePath) dom.titlePath.textContent = meta.handle + "@" + meta.host + ": ~/portfolio";
+    if (dom.titlePath) dom.titlePath.textContent = meta.handle + "@" + meta.host + ": ~/pizca.sec";
     var statusUser = doc.querySelector('[data-status="user"]');
     if (statusUser) statusUser.textContent = meta.handle + "@" + meta.host;
   }
@@ -684,7 +698,7 @@
 
   function appendContentWarning() {
     var box = el("div", "out out--err");
-    box.appendChild(el("p", "out-p", "warning: portfolio content is missing or incomplete."));
+    box.appendChild(el("p", "out-p", "warning: site content is missing or incomplete."));
     box.appendChild(el("p", "out-p dim", "assets/js/content.js did not load, or it is missing required keys. built-in commands still work — try help."));
     appendNodes([box]);
   }
@@ -1184,7 +1198,7 @@
     var html = getOutputHtml(file.target || "");
     if (!html.trim()) return [missingContent(file.target || file.name)];
     var box = el("div", "out");
-    box.appendChild(el("p", "out-p dim", "~/portfolio/" + file.name));
+    box.appendChild(el("p", "out-p dim", "~/pizca.sec/" + file.name));
     var body = el("div", "");
     body.innerHTML = html;
     box.appendChild(body);
@@ -1357,7 +1371,7 @@
 
   function fnPwd() {
     var box = el("div", "out");
-    box.appendChild(el("p", "out-p", "/home/" + meta.handle + "/portfolio"));
+    box.appendChild(el("p", "out-p", "/home/" + meta.handle + "/pizca.sec"));
     return [box];
   }
 
@@ -1465,19 +1479,21 @@
     return [box];
   }
 
-  function fnDrone() {
+  function fnSpectrum() {
     var box = el("div", "out");
-    var art = el("pre", "out__pre", DRONE_ART);
+    box.appendChild(el("p", "out-p", "receive chain — simulated spectrum, no antenna attached."));
+    var art = el("pre", "out__pre", SPECTRUM_ART);
     art.setAttribute("aria-hidden", "true");
     box.appendChild(art);
     box.appendChild(kvBlock([
-      ["status", "airborne (simulated)"],
-      ["frame", "5 inch · carbon · questionable solder"],
-      ["payload", "curiosity"],
-      ["next", "RF capture, firmware diff, one confused flight controller"]
+      ["403 MHz", "Vaisala RS41 radiosondes · GFSK telemetry"],
+      ["137 MHz", "Meteor-M2 LRPT · NOAA APT weather satellites"],
+      ["1090 MHz", "ADS-B aircraft transponders"],
+      ["161.975 MHz", "AIS marine transponders"],
+      ["next", "decode, log, cross-reference — then write it up"]
     ]));
     var note = el("p", "out-p dim");
-    note.appendChild(doc.createTextNode("no drones were harmed. if you have one worth opening: "));
+    note.appendChild(doc.createTextNode("everything here is receive-only and passive. if you have a signal or a collection problem: "));
     note.appendChild(cmdLink("contact", "contact"));
     note.appendChild(doc.createTextNode("."));
     box.appendChild(note);
@@ -1951,6 +1967,7 @@
     applyLocaleChrome();
     initChromePreferences();
     renderHints();
+    renderSpectrum();
     bindEvents();
     buildClockFormatter();
     updateClock();
@@ -2018,7 +2035,7 @@
     exit: fnExit,
     rm: fnRm,
     scan: fnScan,
-    drone: fnDrone,
+    spectrum: fnSpectrum,
     btop: fnBtop,
     glitch: fnGlitch,
     lang: fnLang

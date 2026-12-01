@@ -2,3 +2,4 @@
 .env*
 handoff/
 .DS_Store
+.omp/

@@ -3,9 +3,8 @@
 Note: identity was revised to Pablo Soler / soler@archlinux after the mid-career source page
 was discovered; the contract shape is unchanged.
 
-> Rebuild https://www.pizca.me/ as a single-page, static, interactive terminal portfolio for a
-> security researcher moving into offensive security, drone reverse engineering and Industry 4.0 / OT
-> security. It must feel like a real **Ghostty** window running **bash on a CRT**: modern, crisp,
+> Rebuild https://www.pizca.me/ as a single-page, static, interactive terminal portfolio for an
+> OSINT, SIGINT and cyber threat intelligence analyst. It must feel like a real **Ghostty** window running **bash on a CRT**: modern, crisp,
 > tactile — not a 1990s hacker-movie parody.
 
 Read this whole file, then read **index.html** before writing anything. index.html is frozen.
@@ -97,7 +96,7 @@ Key nodes/IDs:
 - .fx — fixed CRT overlay, aria-hidden, pointer-events none.
 - noscript — styled fallback with real content and contact links.
 
-The static prompt markup in .cmdline and .titlebar__path says soler@archlinux / ~/portfolio; the engine
+The static prompt markup in .cmdline and .titlebar__path says soler@archlinux / ~/pizca.sec; the engine
 refreshes these from SITE.meta.
 
 ## 4. Content schema (window.SITE — content-writer)
@@ -107,17 +106,13 @@ window.SITE = {
   meta: {
     handle: "pizca",            // prompt user
     host: "sec",                // prompt host
-    role: "Security researcher & reverse engineer",
+    role: "OSINT · SIGINT · CTI",
     location: "La Puebla de Híjar, Teruel · Spain",
     locationShort: "Teruel, ES",
     timezone: "Europe/Madrid",
     email: "hola@pizca.me",
-    phone: "+34 722 11 97 98",
-    phoneHref: "+34722119798",
-    instagram: "https://instagram.com/pizca.me",
-    instagramHandle: "@pizca.me",
     website: "https://www.pizca.me",
-    availability: "Open to freelance projects and junior security roles",
+    availability: "Open to OSINT, SIGINT and CTI work",
     year: 2026
   },
   boot: [                        // typed line by line; tone: "" | "ok" | "warn" | "dim" | "accent"
@@ -137,13 +132,13 @@ window.SITE = {
   },
   projects: [                    // engine renders list + open <id>
     {
-      id: "drone-re",
-      name: "DRONE / RE",
-      status: "in progress",
+      id: "sigint-lab",
+      name: "SIGINT / LAB",
+      status: "building",
       tone: "warn",              // "" | "ok" | "warn" | "dim"
       summary: "one-line description",
-      tags: ["firmware", "rf", "ghidra"],
-      html: "<p class='out-p'>full detail…</p>"   // used by open drone-re
+      tags: ["rtl-sdr", "hackrf", "antennas"],
+      html: "<p class='out-p'>full detail…</p>"   // used by open sigint-lab
     }
   ],
   files: [                       // ls + cat <name>
@@ -181,11 +176,11 @@ Built-ins:
 - crt / crt on|off — toggles html.crt-off; persist pizca.crt; confirm.
 - banner — reprints the ASCII banner block (reuse static art from #banner).
 - clear (also cls, Ctrl+L) — clears #output and scrolls screen to top; keeps boot/banner.
-- history — numbered command history; date; pwd -> /home/pizca/portfolio; uname -a ->
+- history — numbered command history; date; pwd -> /home/soler/pizca.sec; uname -a ->
   PizcaSec 1.0.0 ghostty x86_64 GNU/Linux; echo <text> (escaped text); email -> opens mailto + prints.
 - Easter eggs (write good microcopy): sudo …, exit, rm -rf /, scan (simulated nmap against
-  pizca.me — label it simulated), drone (ASCII quadcopter + cheeky status), glitch (short soft
-  signal-degradation pulse; reduced-motion prints text only).
+  pizca.me — label it simulated), spectrum (ASCII spectrum + band table, receive-only), glitch
+  (short soft signal-degradation pulse; reduced-motion prints text only).
 - Unknown command: bash: <cmd>: command not found + closest match via small Levenshtein + try 'help'.
 - Empty enter: do nothing (maybe a new prompt line).
 

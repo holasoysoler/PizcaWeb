@@ -1,9 +1,9 @@
 # pizca.sec — interactive terminal portfolio
 
-A single-page, dependency-free portfolio for **Pablo Soler** (soler) — EASA drone pilot and operator,
-technical writer and CTI/OSINT researcher, with a security and rural-tech background. It is a
-working terminal: boot log, clickable command chips and a real command line with history, tab
-completion and three terminal themes.
+A single-page, dependency-free portfolio for **Pablo Soler** (soler) — **OSINT, SIGINT and cyber
+threat intelligence**: open-source investigation, radio and satellite signal collection, and threat
+reporting. It is a working terminal: boot log, clickable command chips and a real command line with
+history, tab completion and three terminal themes.
 
 
 
@@ -12,10 +12,10 @@ completion and three terminal themes.
 **Live:** https://www.pizca.me/ — deployed 2026-10-22 on Vercel (project pizca, Framework: Other, Node 24.x).
 
 The narrative is deliberately specific: fifteen years of professional kitchens → three years as an
-SRE → independent radio/hardware research → Pizca gastronomy venture → **Rural Tech** repair bench →
-EASA drone operations, technical writing and CTI/OSINT. Sources: LinkedIn, the previous site, the
-mid-career page at https://pizca-web.vercel.app/ and the public GitHub profile
-https://github.com/holasoysoler.
+SRE → independent signals and open-source research (RTL-SDR, radiosondes, weather satellites,
+satellite imagery) → CTI practice. Gastronomy and the repair bench survive only as background in
+`journey`; the site itself is only OSINT, SIGINT and CTI. Sources: LinkedIn, the previous site and
+the public GitHub profile https://github.com/holasoysoler.
 
 ---
 
@@ -101,7 +101,7 @@ pizca.me and www.pizca.me to it from Project → Settings → Domains.
   Adjust or delete it if your project already manages headers.
 - The HTML is intentionally uncached ("max-age=0, must-revalidate") so copy changes appear on reload.
   CSS and JS are revalidated on every load too; fonts and images are immutable. The index links use
-  ?v=8 as an extra cache-buster — bump that suffix when you make a visually obvious asset change.
+  ?v=10 as an extra cache-buster — bump that suffix when you make a visually obvious asset change.
 - No redirects are required. Navigation is in-page; everything is one URL plus hash/query shortcuts.
 - If you deploy under a subpath instead of the domain root, asset URLs are relative and will work,
   but the canonical/OG URLs in index.html should be updated.
@@ -129,8 +129,8 @@ already styled. You can add an inline command button anywhere:
   stays pizca.sec. Change both in content.js if you want a different shell identity.
 - index.html also contains static copies of the prompt/title for first paint; search for
   soler@archlinux and update if you change the handle.
-- Name, GitHub, LinkedIn, Instagram, email, phone and location are in meta and in the output strings; keep them
-  consistent in both language files.
+- Name, GitHub, LinkedIn, email and location are in meta and in the output strings; keep them
+  consistent in both language files. There is no phone number anywhere on the site.
 - The language switch is the "EN/ES" button in the titlebar or the `lang [en|es]` command. It reloads the
   page and persists in localStorage; a Spanish browser opens Spanish automatically.
 
@@ -138,7 +138,7 @@ already styled. You can add an inline command button anywhere:
 
 In the projects array, copy an entry and change id, name, status, tone (ok/warn/dim), summary,
 tags and html detail. The projects command and open <id> update automatically. Current entries:
-uas-ops, rural-monitor, drone-re, ics-lab, rural-tech, pizca-me, pizca.
+sigint-lab, radiosonde, sat-lrpt, osint-geo, cti-lab, pizca-me.
 
 ### Add a CV
 
@@ -154,6 +154,8 @@ Drop cv.pdf into assets/ and add a link in content.js:
   html[data-theme="ice"]. The default palette is the Nordic Ghostty theme from
   https://terminalcolors.com/themes/nordic/default/ — change the CSS custom properties; no JS
   changes needed.
+- The banner spectrum strip is decorative: 64 bars generated deterministically in terminal.js
+  (`renderSpectrum`), styled by `.banner__spectrum` in terminal.css.
 - Accent/glow/signal degradation: same file, sections "CRT overlay" and "Keyframes". There are no
   scanlines, background grid or matrix rain; the screen only drifts through a very soft, occasional
   glitch. Effects are
@@ -166,18 +168,17 @@ Drop cv.pdf into assets/ and add a link in content.js:
 The copy is based on the public facts above. It deliberately avoids inventing certifications,
 employers and clients. Please review:
 
-- [ ] Name/handle, GitHub, LinkedIn, email, phone, location and languages are current.
+- [ ] Name/handle, GitHub, LinkedIn, email, location and languages are current.
 - [ ] Availability line in meta and contact output is still accurate.
-- [ ] Project statuses (uas-ops, rural-monitor, drone-re, ics-lab, rural-tech) reflect reality; keep
-      "lab / bench / self-directed" framing. Add client work only if you can name it.
+- [ ] Project statuses (sigint-lab, radiosonde, sat-lrpt, osint-geo, cti-lab) reflect reality; keep
+      "lab / self-directed" framing. Add client work only if you can name it.
 - [ ] Skill percentages are self-assessed placeholders — adjust or replace with plain categories.
-- [ ] The phone number is published (it was on the old site). Remove it from content.js if you no
-      longer want it public.
+- [ ] The phone number has been removed from the site (content, JSON-LD and noscript). Do not
+      re-add it unless you want it public.
 - [ ] Add real certifications only if you have them; do not add badge walls.
 - [ ] Add write-ups once they exist (social output is ready).
 - [ ] Update the Expires date in .well-known/security.txt (currently 2027-12-31).
-- [ ] Update og.png if you rename the brand or change the tagline (regenerate with any headless
-      browser or a design tool).
+- [x] og.png regenerated (1200×630) with the OSINT · SIGINT · CTI tagline and the spectrum strip.
 - [ ] Update sitemap.xml <lastmod> if you care about crawlers.
 
 ## Command line reference
@@ -187,9 +188,9 @@ Type help inside the site. Highlights:
 | Command | What it does |
 |---|---|
 | whoami / about / now | who I am, longer story, current status |
-| focus / skills / stack | four pillars, self-assessment, daily drivers |
+| focus / skills / stack | OSINT · SIGINT · CTI, self-assessment, daily drivers |
 | projects / open <id> | lab + bench work and detail |
-| journey | kitchens → SRE → radio → rural tech → drones |
+| journey | kitchens → SRE → signals → CTI |
 | contact / social / email | ways to reach me |
 | neofetch | ASCII identity card |
 | btop | system monitor (simulated telemetry) |
@@ -198,7 +199,7 @@ Type help inside the site. Highlights:
 | theme [nordic\|amber\|ice] | switch terminal palette |
 | crt [on\|off] | toggle bloom/glitch effects |
 | clear / history / date / uname | standard shell business |
-| scan / drone / glitch / sudo / exit | easter eggs |
+| scan / spectrum / glitch / sudo / exit | easter eggs |
 
 Keyboard: Enter runs, ↑/↓ history, Tab completes, Esc clears, Ctrl+C cancels, Ctrl+L clears.
 

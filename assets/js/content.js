@@ -1,6 +1,6 @@
 /* ============================================================================
    pizca.sec — CONTENT (window.SITE)
-   Pablo Soler — EASA drone operator · technical writer · CTI/OSINT.
+   Pablo Soler — OSINT · SIGINT · CTI.
    Schema: SPEC.md section 4. Copy facts come from LinkedIn, pizca-web and the
    public GitHub profile. No invented employers or certifications.
    ========================================================================== */
@@ -9,32 +9,28 @@ window.SITE = {
     handle: "soler",
     host: "archlinux",
     name: "Pablo Soler",
-    role: "EASA drone pilot & operator · technical writer · CTI/OSINT",
+    role: "OSINT · SIGINT · CTI",
     location: "La Puebla de Híjar, Teruel · Spain",
     locationShort: "Teruel, ES",
     timezone: "Europe/Madrid",
     email: "hola@pizca.me",
-    phone: "+34 722 11 97 98",
-    phoneHref: "+34722119798",
-    instagram: "https://instagram.com/pizca.me",
-    instagramHandle: "@pizca.me",
     github: "https://github.com/holasoysoler",
     githubHandle: "holasoysoler",
     linkedin: "https://www.linkedin.com/in/pablo-soler-540a4931/",
     linkedinHandle: "pablo-soler-540a4931",
     website: "https://www.pizca.me",
-    availability: "Open to drone operations, technical writing, CTI/OSINT and security work",
+    availability: "Open to OSINT, SIGINT and CTI work",
     year: 2026
   },
 
   banner: {
-    tagline: "EASA drone operations · CTI/OSINT · technical writing",
-    sub: "I document systems, investigate signals, and fly drones — for inspection, survey and monitoring."
+    tagline: "OSINT · SIGINT · CTI",
+    sub: "I collect signals, verify sources, and turn both into intelligence someone can act on."
   },
 
   page: {
-    title: "Pablo Soler — EASA drone operator, OSINT & technical writer",
-    description: "Pablo Soler — EASA drone pilot and operator (A1/A2/A3, STS-01/02), technical writer and CTI/OSINT researcher in rural Aragón. Drone inspection, photogrammetry, SIGINT and Industry 4.0 security."
+    title: "Pablo Soler — OSINT, SIGINT & CTI",
+    description: "Pablo Soler — OSINT, SIGINT and cyber threat intelligence. Radio and satellite signal collection, open-source investigation, geolocation, infrastructure mapping and threat reporting."
   },
 
   boot: [
@@ -42,9 +38,9 @@ window.SITE = {
     { text: "[ 0.021] probing hardware ................. OK", tone: "ok" },
     { text: "[ 0.049] mounting /dev/identity ........... OK", tone: "ok" },
     { text: "[ 0.102] loading rtl_sdr.ko ............... OK", tone: "ok" },
-    { text: "[ 0.146] loading uas_ops.ko ............... OK", tone: "ok" },
+    { text: "[ 0.146] loading sigint_core.ko ........... OK", tone: "ok" },
     { text: "[ 0.202] no proprietary blobs ........... WARN", tone: "warn" },
-    { text: "[ 0.231] /dev/gastronomy read-only", tone: "dim" },
+    { text: "[ 0.231] /dev/osint mounted read-only", tone: "dim" },
     { text: "[ 0.266] starting shell on tty1 ........... OK", tone: "ok" },
     { text: "[ 0.278] soler@archlinux: ~/pizca.sec", tone: "accent" }
   ],
@@ -54,20 +50,20 @@ window.SITE = {
   help: [
     { group: "identity", items: [
       ["whoami", "the 10-second version"],
-      ["about", "kitchens, SRE, radio, drones"],
-      ["now", "flying, writing, building"],
-      ["journey", "the long way here"]
+      ["about", "how I got to signals"],
+      ["now", "collecting, analysing, writing"],
+      ["journey", "kitchens, SRE, radio"]
     ]},
     { group: "work", items: [
-      ["focus", "the four things I do"],
-      ["skills", "self-assessed tools and bars"],
-      ["projects", "operations, lab and bench"],
+      ["focus", "OSINT · SIGINT · CTI"],
+      ["skills", "self-assessed, by discipline"],
+      ["projects", "collection, analysis, reporting"],
       ["open <id>", "detail for one project"],
       ["stack", "daily drivers"]
     ]},
     { group: "contact", items: [
-      ["contact", "email, phone, LinkedIn, location"],
-      ["social", "LinkedIn, GitHub, Instagram"],
+      ["contact", "email, LinkedIn, location"],
+      ["social", "LinkedIn, GitHub"],
       ["email", "open your mail client"]
     ]},
     { group: "shell", items: [
@@ -88,7 +84,7 @@ window.SITE = {
     ]},
     { group: "fun", items: [
       ["scan", "simulated nmap against pizca.me"],
-      ["drone", "a small flying machine"],
+      ["spectrum", "a small waterfall"],
       ["glitch", "soft signal degradation"],
       ["sudo", "do not"],
       ["rm -rf /", "definitely do not"],
@@ -99,43 +95,47 @@ window.SITE = {
   outputs: {
     whoami:
       "<p class='out-h'>Pablo Soler</p>" +
-      "<p class='out-p dim'>EASA drone pilot &amp; operator · technical writer · CTI/OSINT</p>" +
+      "<p class='out-p dim'>OSINT · SIGINT · CTI</p>" +
       "<div class='kv'>" +
-        "<span class='kv__k'>certs</span><span class='kv__v'>EASA A1/A2/A3 · STS-01 · STS-02</span>" +
-        "<span class='kv__k'>focus</span><span class='kv__v'>RPAS operations · OSINT/SIGINT · technical writing</span>" +
+        "<span class='kv__k'>disciplines</span><span class='kv__v'>open-source investigation · signals · " +
+          "cyber threat intelligence</span>" +
+        "<span class='kv__k'>collecting</span><span class='kv__v'>RTL-SDR · ADS-B/AIS · radiosondes " +
+          "· weather satellites</span>" +
+        "<span class='kv__k'>analysing</span><span class='kv__v'>verification · geolocation · " +
+          "infrastructure · attribution</span>" +
         "<span class='kv__k'>based</span><span class='kv__v'>La Puebla de Híjar, Teruel · ES/EN</span>" +
-        "<span class='kv__k'>status</span><span class='kv__v'>open to drone operations, technical writing, " +
-          "CTI/OSINT and security work · <button type='button' class='cmd-link' data-cmd='contact'>contact</button></span>" +
+        "<span class='kv__k'>status</span><span class='kv__v'>open to OSINT, SIGINT and CTI work · " +
+          "<button type='button' class='cmd-link' data-cmd='contact'>contact</button></span>" +
       "</div>",
 
     about:
-      "<p class='out-p'>Fifteen years in professional kitchens — DiverXO, Coya, El Willy, Manfreds &amp; " +
-      "Relae — taught me to work under pressure, document procedures, and make complex systems work " +
-      "with whatever is on hand.</p>" +
-      "<p class='out-p'>Then three years as an SRE at dftek and Codeoscopic: infrastructure reliability, " +
-      "monitoring, incident response, runbooks. Since 2020 I have also run independent technical " +
-      "research — LoRaWAN instrumentation, RTL-SDR, radiosondes, satellite imagery and OSINT/SIGINT.</p>" +
-      "<p class='out-p'>Today: EASA-licensed UAS operations, technical writing, CTI/OSINT, and a repair " +
-      "bench for agricultural drones and industrial electronics. Understand the system, write it down, " +
-      "test where it gives.</p>" +
+      "<p class='out-p'>Fifteen years in professional kitchens — DiverXO, Coya, El Willy, Manfreds " +
+      "&amp; Relae — and three years as an SRE taught me the two things this work runs on: document " +
+      "the procedure, and stay useful when the system is on fire.</p>" +
+      "<p class='out-p'>Since 2020 the work has been signals and sources: RTL-SDR reception, Vaisala " +
+      "RS41 radiosondes at 403 MHz, Meteor-M2 LRPT at 137 MHz, ADS-B and AIS, satellite imagery — " +
+      "and the open-source investigation built on top of it: geolocation, verification, " +
+      "infrastructure mapping.</p>" +
+      "<p class='out-p'>Today: OSINT collection and verification, SIGINT reception and decoding, CTI " +
+      "analysis and reporting. The radios and the lab are how I keep the theory honest.</p>" +
       "<div class='box'><p class='box__title'>method</p>" +
-      "<p class='out-p'>understand it. document it. break it. make it hold. then repair it.</p></div>" +
-      "<p class='out-p dim'>Remote from rural Aragón. Oko, the dog, approves.</p>",
+      "<p class='out-p'>collect it. verify it. correlate it. attribute it — or say you cannot. then " +
+      "write it down.</p></div>" +
+      "<p class='out-p dim'>Remote from rural Aragón. Oko, the dog, approves the OPSEC.</p>",
 
     now:
       "<p class='out-h'>now <span class='dim'>// autumn 2026</span></p>" +
       "<div class='kv'>" +
-        "<span class='kv__k'>flying</span><span class='kv__v'>EASA UAS operations — inspection, " +
-          "infrastructure monitoring, photogrammetry, precision survey</span>" +
-        "<span class='kv__k'>building</span><span class='kv__v'>an open-source rural monitoring station: " +
-          "LoRaWAN + RTL-SDR + satellite imagery</span>" +
-        "<span class='kv__k'>writing</span><span class='kv__v'>hardware documentation and infrastructure " +
-          "runbooks; targeting HardwareX for open instrumentation</span>" +
-        "<span class='kv__k'>investigating</span><span class='kv__v'>OSINT/SIGINT — RS41 radiosonde, " +
-          "Meteor-M2 LRPT, ADS-B/AIS, satellite imagery</span>" +
+        "<span class='kv__k'>collecting</span><span class='kv__v'>RS41 radiosondes 403 MHz · Meteor-M2 " +
+          "LRPT 137 MHz · ADS-B/AIS</span>" +
+        "<span class='kv__k'>building</span><span class='kv__v'>an open SIGINT station: RTL-SDR + " +
+          "antennas + decode stack + a notes database</span>" +
+        "<span class='kv__k'>investigating</span><span class='kv__v'>OSINT geolocation and " +
+          "infrastructure mapping</span>" +
+        "<span class='kv__k'>analysing</span><span class='kv__v'>CTI — IOC triage · ATT&amp;CK mapping " +
+          "· threat reporting</span>" +
         "<span class='kv__k'>studying</span><span class='kv__v'>HAREC amateur radio licence</span>" +
-        "<span class='kv__k'>open to</span><span class='kv__v'>drone operations · technical writing · " +
-          "CTI/OSINT · security work</span>" +
+        "<span class='kv__k'>open to</span><span class='kv__v'>OSINT · SIGINT · CTI</span>" +
         "<span class='kv__k'>based</span><span class='kv__v'>Teruel, Spain · remote-friendly</span>" +
       "</div>" +
       "<p class='out-p dim'>more: <button type='button' class='cmd-link' data-cmd='projects'>projects</button> " +
@@ -144,54 +144,47 @@ window.SITE = {
     focus:
       "<div class='focus'>" +
         "<div class='focus__item'>" +
-          "<p class='out-h'><span class='accent'>01</span> RPAS operations</p>" +
-          "<p class='out-p'>Licensed drone work under EASA rules: Open Category A1/A2/A3 and Specific " +
-          "Category STS-01/STS-02, VLOS and BVLOS with airspace observers. Inspection, infrastructure " +
-          "monitoring, photogrammetry and precision survey across Spain.</p>" +
-          "<p class='note'>A1/A2/A3 · STS-01 · STS-02 · VLOS/BVLOS · photogrammetry · survey</p>" +
+          "<p class='out-h'><span class='accent'>01</span> OSINT</p>" +
+          "<p class='out-p'>Open-source collection and verification: image and video geolocation, " +
+          "chronolocation, infrastructure and corporate footprint mapping, satellite imagery, source " +
+          "provenance. Every claim gets a source, a date and a confidence level.</p>" +
+          "<p class='note'>geolocation · verification · imagery · infrastructure mapping · provenance</p>" +
         "</div>" +
         "<div class='focus__item'>" +
-          "<p class='out-h'><span class='accent'>02</span> CTI / OSINT / SIGINT</p>" +
-          "<p class='out-p'>Open-source investigation and signal analysis: RTL-SDR reception, Vaisala " +
-          "RS41 radiosonde decoding at 403 MHz, Meteor-M2 LRPT imagery at 137 MHz, ADS-B and AIS " +
-          "tracking, geolocation and satellite imagery analysis.</p>" +
-          "<p class='note'>RTL-SDR · RS41 · Meteor-M2 · ADS-B/AIS · satellite imagery · geolocation</p>" +
+          "<p class='out-h'><span class='accent'>02</span> SIGINT</p>" +
+          "<p class='out-p'>Radio and satellite reception: RTL-SDR and HackRF, antenna work, spectrum " +
+          "survey, Vaisala RS41 at 403 MHz, Meteor-M2 LRPT at 137 MHz, ADS-B and AIS. Capture, " +
+          "decode, analyse, keep the recordings.</p>" +
+          "<p class='note'>RTL-SDR · HackRF · 403 MHz · 137 MHz · ADS-B/AIS · decoding</p>" +
         "</div>" +
         "<div class='focus__item'>" +
-          "<p class='out-h'><span class='accent'>03</span> technical writing</p>" +
-          "<p class='out-p'>Hardware documentation, infrastructure runbooks, postmortems, architecture " +
-          "diagrams and procedures. Bilingual ES/EN, written for the person who has to operate the " +
-          "thing at 3 a.m.</p>" +
-          "<p class='note'>hardware docs · runbooks · postmortems · diagrams · HardwareX target</p>" +
-        "</div>" +
-        "<div class='focus__item'>" +
-          "<p class='out-h'><span class='accent'>04</span> systems, security &amp; repair</p>" +
-          "<p class='out-p'>ESP32/LoRaWAN instrumentation, self-hosted data stacks and Linux systems. " +
-          "On the security side: drone reverse engineering, OT/Industry 4.0 and offensive security " +
-          "practice, with a repair bench underneath it all.</p>" +
-          "<p class='note'>ESP32 · LoRaWAN · Linux · drone RE · Modbus/OT · offensive security</p>" +
+          "<p class='out-h'><span class='accent'>03</span> CTI</p>" +
+          "<p class='out-p'>Cyber threat intelligence: indicator collection and enrichment, " +
+          "infrastructure pivoting, ATT&amp;CK mapping, actor and campaign tracking, and reports a " +
+          "decision-maker can act on without a glossary.</p>" +
+          "<p class='note'>IOC triage · ATT&amp;CK · infrastructure pivoting · STIX · reporting</p>" +
         "</div>" +
       "</div>" +
-      "<p class='out-p dim'>operations, research and bench work. <button type='button' " +
-      "class='cmd-link' data-cmd='projects'>projects</button> has the receipts.</p>",
+      "<p class='out-p dim'>three disciplines, one habit: write down where every claim came from. " +
+      "<button type='button' class='cmd-link' data-cmd='projects'>projects</button> has the receipts.</p>",
 
     skills:
       "<div class='skills'>" +
         "<div class='skill-group'>" +
-          "<p class='out-h'>drone operations</p>" +
-          "<div class='skill'><span class='skill__name'>EASA A1/A2/A3</span>" +
+          "<p class='out-h'>OSINT</p>" +
+          "<div class='skill'><span class='skill__name'>source collection</span>" +
             "<span class='skill__bar'>████████░░</span><span class='skill__pct'>80%</span></div>" +
-          "<div class='skill'><span class='skill__name'>STS-01</span>" +
-            "<span class='skill__bar'>████████░░</span><span class='skill__pct'>80%</span></div>" +
-          "<div class='skill'><span class='skill__name'>STS-02</span>" +
+          "<div class='skill'><span class='skill__name'>verification</span>" +
             "<span class='skill__bar'>███████░░░</span><span class='skill__pct'>70%</span></div>" +
-          "<div class='skill'><span class='skill__name'>VLOS / BVLOS</span>" +
-            "<span class='skill__bar'>████████░░</span><span class='skill__pct'>80%</span></div>" +
-          "<div class='skill'><span class='skill__name'>photogrammetry</span>" +
+          "<div class='skill'><span class='skill__name'>geolocation</span>" +
+            "<span class='skill__bar'>███████░░░</span><span class='skill__pct'>70%</span></div>" +
+          "<div class='skill'><span class='skill__name'>satellite imagery</span>" +
+            "<span class='skill__bar'>██████░░░░</span><span class='skill__pct'>60%</span></div>" +
+          "<div class='skill'><span class='skill__name'>infrastructure mapping</span>" +
             "<span class='skill__bar'>██████░░░░</span><span class='skill__pct'>60%</span></div>" +
         "</div>" +
         "<div class='skill-group'>" +
-          "<p class='out-h'>SIGINT / OSINT</p>" +
+          "<p class='out-h'>SIGINT</p>" +
           "<div class='skill'><span class='skill__name'>RTL-SDR</span>" +
             "<span class='skill__bar'>████████░░</span><span class='skill__pct'>80%</span></div>" +
           "<div class='skill'><span class='skill__name'>RS41 radiosonde</span>" +
@@ -200,93 +193,64 @@ window.SITE = {
             "<span class='skill__bar'>██████░░░░</span><span class='skill__pct'>60%</span></div>" +
           "<div class='skill'><span class='skill__name'>ADS-B / AIS</span>" +
             "<span class='skill__bar'>███████░░░</span><span class='skill__pct'>70%</span></div>" +
-          "<div class='skill'><span class='skill__name'>satellite imagery</span>" +
+          "<div class='skill'><span class='skill__name'>antenna / RF</span>" +
             "<span class='skill__bar'>██████░░░░</span><span class='skill__pct'>60%</span></div>" +
-          "<div class='skill'><span class='skill__name'>geolocation</span>" +
+        "</div>" +
+        "<div class='skill-group'>" +
+          "<p class='out-h'>CTI</p>" +
+          "<div class='skill'><span class='skill__name'>IOC triage</span>" +
+            "<span class='skill__bar'>██████░░░░</span><span class='skill__pct'>60%</span></div>" +
+          "<div class='skill'><span class='skill__name'>ATT&amp;CK mapping</span>" +
+            "<span class='skill__bar'>██████░░░░</span><span class='skill__pct'>60%</span></div>" +
+          "<div class='skill'><span class='skill__name'>infrastructure pivoting</span>" +
+            "<span class='skill__bar'>██████░░░░</span><span class='skill__pct'>60%</span></div>" +
+          "<div class='skill'><span class='skill__name'>threat reporting</span>" +
             "<span class='skill__bar'>███████░░░</span><span class='skill__pct'>70%</span></div>" +
         "</div>" +
         "<div class='skill-group'>" +
-          "<p class='out-h'>technical writing</p>" +
-          "<div class='skill'><span class='skill__name'>hardware docs</span>" +
-            "<span class='skill__bar'>████████░░</span><span class='skill__pct'>80%</span></div>" +
-          "<div class='skill'><span class='skill__name'>runbooks</span>" +
-            "<span class='skill__bar'>████████░░</span><span class='skill__pct'>80%</span></div>" +
-          "<div class='skill'><span class='skill__name'>diagrams</span>" +
-            "<span class='skill__bar'>███████░░░</span><span class='skill__pct'>70%</span></div>" +
-          "<div class='skill'><span class='skill__name'>ES/EN writing</span>" +
-            "<span class='skill__bar'>████████░░</span><span class='skill__pct'>80%</span></div>" +
-        "</div>" +
-        "<div class='skill-group'>" +
-          "<p class='out-h'>systems / instrumentation</p>" +
+          "<p class='out-h'>tradecraft / tooling</p>" +
           "<div class='skill'><span class='skill__name'>Linux</span>" +
             "<span class='skill__bar'>████████░░</span><span class='skill__pct'>80%</span></div>" +
-          "<div class='skill'><span class='skill__name'>ESP32 / LoRaWAN</span>" +
-            "<span class='skill__bar'>███████░░░</span><span class='skill__pct'>70%</span></div>" +
-          "<div class='skill'><span class='skill__name'>ChirpStack</span>" +
-            "<span class='skill__bar'>███████░░░</span><span class='skill__pct'>70%</span></div>" +
-          "<div class='skill'><span class='skill__name'>Docker / K8s</span>" +
-            "<span class='skill__bar'>███████░░░</span><span class='skill__pct'>70%</span></div>" +
-          "<div class='skill'><span class='skill__name'>AWS</span>" +
+          "<div class='skill'><span class='skill__name'>Python</span>" +
             "<span class='skill__bar'>██████░░░░</span><span class='skill__pct'>60%</span></div>" +
-          "<div class='skill'><span class='skill__name'>Python / C++</span>" +
-            "<span class='skill__bar'>██████░░░░</span><span class='skill__pct'>60%</span></div>" +
-          "<div class='skill'><span class='skill__name'>KiCad / FreeCAD</span>" +
-            "<span class='skill__bar'>█████░░░░░</span><span class='skill__pct'>50%</span></div>" +
-        "</div>" +
-        "<div class='skill-group'>" +
-          "<p class='out-h'>security / reverse engineering</p>" +
-          "<div class='skill'><span class='skill__name'>offsec</span>" +
-            "<span class='skill__bar'>████░░░░░░</span><span class='skill__pct'>40%</span></div>" +
-          "<div class='skill'><span class='skill__name'>drone RE</span>" +
-            "<span class='skill__bar'>█████░░░░░</span><span class='skill__pct'>50%</span></div>" +
-          "<div class='skill'><span class='skill__name'>UART / JTAG</span>" +
-            "<span class='skill__bar'>█████░░░░░</span><span class='skill__pct'>50%</span></div>" +
-          "<div class='skill'><span class='skill__name'>Modbus / OT</span>" +
-            "<span class='skill__bar'>█████░░░░░</span><span class='skill__pct'>50%</span></div>" +
           "<div class='skill'><span class='skill__name'>Ghidra / radare2</span>" +
+            "<span class='skill__bar'>█████░░░░░</span><span class='skill__pct'>50%</span></div>" +
+          "<div class='skill'><span class='skill__name'>ES/EN writing</span>" +
+            "<span class='skill__bar'>████████░░</span><span class='skill__pct'>80%</span></div>" +
+          "<div class='skill'><span class='skill__name'>OPSEC</span>" +
             "<span class='skill__bar'>█████░░░░░</span><span class='skill__pct'>50%</span></div>" +
         "</div>" +
       "</div>" +
-      "<p class='note'>self-assessed; the bench, the airfield and the write-ups are the real CV.</p>",
+      "<p class='note'>self-assessed; the recordings, the maps and the reports are the real CV.</p>",
 
     journey:
       "<div class='timeline'>" +
-        "<div class='tl'><span class='tl__when'>2006–2015</span><span class='tl__dot'></span>" +
+        "<div class='tl'><span class='tl__when'>2006–2020</span><span class='tl__dot'></span>" +
           "<span class='tl__what'>Professional kitchens: Kursaal, DiverXO, Coya London, El Willy " +
-          "Shanghai. Precision, pressure, procedures.</span></div>" +
-        "<div class='tl'><span class='tl__when'>2015–2020</span><span class='tl__dot'></span>" +
-          "<span class='tl__what'>Copenhagen and Zaragoza: sous chef at Manfreds &amp; Relae; " +
-          "co-owner of Bar Pollería San Pablo. P&amp;L, teams, suppliers, zero waste.</span></div>" +
+          "Shanghai, Manfreds &amp; Relae. Precision, pressure, procedures.</span></div>" +
         "<div class='tl'><span class='tl__when'>2020–2023</span><span class='tl__dot'></span>" +
           "<span class='tl__what'>SRE at dftek and Codeoscopic: infrastructure reliability, " +
           "monitoring, incident response, postmortems and runbooks.</span></div>" +
         "<div class='tl'><span class='tl__when'>2020–now</span><span class='tl__dot'></span>" +
-          "<span class='tl__what'>Independent technical research: LoRaWAN instrumentation, RTL-SDR, " +
-          "radiosondes, satellite imagery and OSINT/SIGINT.</span></div>" +
-        "<div class='tl'><span class='tl__when'>2023</span><span class='tl__dot'></span>" +
-          "<span class='tl__what'>Pizca, a gastronomy innovation consultancy in La Puebla de Híjar. " +
-          "Tradición e innovación gastronómica: consulting, outreach, production, ideation.</span></div>" +
+          "<span class='tl__what'>Independent signals and open-source research: RTL-SDR, " +
+          "radiosondes, satellite imagery, ADS-B/AIS and OSINT.</span></div>" +
         "<div class='tl'><span class='tl__when'>2024–2025</span><span class='tl__dot'></span>" +
-          "<span class='tl__what'>Rural Tech repair bench: agricultural drones, PCB-level repair, " +
-          "CAN/ISOBUS, LoRa. Right to repair, no planned obsolescence.</span></div>" +
+          "<span class='tl__what'>Repair bench: agricultural drones and industrial electronics at " +
+          "component level. Where the hardware stops being abstract.</span></div>" +
         "<div class='tl'><span class='tl__when'>2025–2026</span><span class='tl__dot'></span>" +
-          "<span class='tl__what'>EASA UAS certifications, drone operations, technical writing, " +
-          "CTI/OSINT and security practice.</span></div>" +
+          "<span class='tl__what'>CTI practice: threat intelligence, IOC handling, ATT&amp;CK " +
+          "mapping and reporting.</span></div>" +
         "<div class='tl'><span class='tl__when'>now</span><span class='tl__dot'></span>" +
-          "<span class='tl__what'>pizca.sec is live. Open to drone operations, technical writing, " +
-          "CTI/OSINT and security work.</span></div>" +
+          "<span class='tl__what'>pizca.sec is live. Open to OSINT, SIGINT and CTI work.</span></div>" +
       "</div>",
 
     contact:
       "<p class='out-h'>let's talk</p>" +
-      "<p class='out-p'>Drone inspection, photogrammetry or survey? Hardware documentation, runbooks, " +
-      "or an OSINT/CTI investigation? A farm or factory network that needs another pair of eyes? " +
-      "Email is fastest.</p>" +
+      "<p class='out-p'>An OSINT investigation, a SIGINT collection problem, or a CTI report that " +
+      "has to survive scrutiny? Email is fastest.</p>" +
       "<div class='contact'><div class='kv'>" +
         "<span class='kv__k'>email</span><span class='kv__v'>" +
           "<a class='link' href='mailto:hola@pizca.me'>hola@pizca.me</a></span>" +
-        "<span class='kv__k'>phone</span><span class='kv__v'>" +
-          "<a class='link' href='tel:+34722119798'>+34 722 11 97 98</a></span>" +
         "<span class='kv__k'>linkedin</span><span class='kv__v'>" +
           "<a class='link' href='https://www.linkedin.com/in/pablo-soler-540a4931/' rel='me noopener' " +
           "target='_blank'>linkedin.com/in/pablo-soler</a></span>" +
@@ -295,14 +259,11 @@ window.SITE = {
           "github.com/holasoysoler</a></span>" +
         "<span class='kv__k'>location</span><span class='kv__v'>La Puebla de Híjar, Teruel, Spain " +
           "· remote-friendly</span>" +
-        "<span class='kv__k'>certs</span><span class='kv__v'>EASA A1/A2/A3 · STS-01 · STS-02 · " +
-          "HAREC in progress</span>" +
+        "<span class='kv__k'>focus</span><span class='kv__v'>OSINT · SIGINT · CTI</span>" +
         "<span class='kv__k'>languages</span><span class='kv__v'>Spanish (native) · English " +
           "(bilingual) · Italian (professional) · Chinese (basic)</span>" +
-        "<span class='kv__k'>availability</span><span class='kv__v'>open to drone operations, " +
-          "technical writing, CTI/OSINT and security work</span>" +
-        "<span class='kv__k'>instagram</span><span class='kv__v'>" +
-          "<a class='link' href='https://instagram.com/pizca.me' rel='me noopener'>@pizca.me</a></span>" +
+        "<span class='kv__k'>availability</span><span class='kv__v'>open to OSINT, SIGINT and CTI " +
+          "work</span>" +
       "</div></div>" +
       "<p class='out-p dim'><button type='button' class='cmd-link' data-cmd='email'>email me</button> " +
       "// or copy the address above; no forms, no calendars.</p>",
@@ -315,157 +276,146 @@ window.SITE = {
           "target='_blank'>pablo-soler</a> <span class='dim'>· full professional history</span></span>" +
         "<span class='kv__k'>github</span><span class='kv__v'>" +
           "<a class='link' href='https://github.com/holasoysoler' rel='me noopener'>" +
-          "github.com/holasoysoler</a> <span class='dim'>· infra era + DJI survey fork</span></span>" +
-        "<span class='kv__k'>instagram</span><span class='kv__v'>" +
-          "<a class='link' href='https://instagram.com/pizca.me' rel='me noopener'>@pizca.me</a> " +
-          "<span class='dim'>· the occasional work-in-progress</span></span>" +
+          "github.com/holasoysoler</a> <span class='dim'>· tooling and experiments</span></span>" +
         "<span class='kv__k'>email</span><span class='kv__v'>" +
           "<a class='link' href='mailto:hola@pizca.me'>hola@pizca.me</a></span>" +
         "<span class='kv__k'>website</span><span class='kv__v'>" +
           "<a class='link' href='https://www.pizca.me'>pizca.me</a></span>" +
       "</div>" +
-      "<p class='note'>the full professional history is on LinkedIn; repos are mostly infra-era " +
-      "experiments plus a DJI survey tool. field notes and write-ups come next.</p>",
+      "<p class='note'>the full professional history is on LinkedIn; the repos are mostly tooling. " +
+      "field notes, decoding logs and reports come next.</p>",
 
     stack:
       "<p class='out-h'>daily drivers</p>" +
       "<div class='kv'>" +
         "<span class='kv__k'>systems</span><span class='kv__v'>Arch Linux (daily since age 12), " +
           "ghostty, tmux, neovim, zsh, git</span>" +
-        "<span class='kv__k'>infra</span><span class='kv__v'>terraform, aws (ec2/rds/s3), kubernetes, " +
-          "docker, prometheus/grafana, opentelemetry</span>" +
-        "<span class='kv__k'>UAS</span><span class='kv__v'>EASA operations, dji, qgroundcontrol, " +
-          "photogrammetry, airspace/notams</span>" +
-        "<span class='kv__k'>SIGINT</span><span class='kv__v'>rtl-sdr, dump1090, radiosonde_auto_rx, " +
-          "meteor-m2 lrpt, ads-b/ais, satellite imagery</span>" +
-        "<span class='kv__k'>instrumentation</span><span class='kv__v'>esp32-s3/heltec v3, lorawan, " +
-          "chirpstack, influxdb, grafana, node-red, sht31/bmp280/pt1000/ads1115, solar, 3d printing</span>" +
-        "<span class='kv__k'>bench</span><span class='kv__v'>hot air, microscope, soldering, " +
-          "flashrom, openocd, can-utils, kicad, freecad</span>" +
-        "<span class='kv__k'>RE</span><span class='kv__v'>ghidra, radare2, binwalk, gdb, logic " +
-          "analyzer</span>" +
-        "<span class='kv__k'>writing</span><span class='kv__v'>markdown, runbooks, postmortems, " +
-          "architecture diagrams, hardwarex</span>" +
-        "<span class='kv__k'>dev</span><span class='kv__v'>python, c++/arduino, bash, platformio, " +
-          "sqlite, html/css/js</span>" +
-        "<span class='kv__k'>identity</span><span class='kv__v'>active directory, microsoft identity " +
-          "manager</span>" +
+        "<span class='kv__k'>SIGINT</span><span class='kv__v'>rtl-sdr, hackrf, gnuradio, dump1090, " +
+          "radiosonde_auto_rx, satdump, gpredict, kaitai struct</span>" +
+        "<span class='kv__k'>OSINT</span><span class='kv__v'>exiftool, qgis, shodan, censys, " +
+          "wayback, whois/rdap, google dorking, openstreetmap</span>" +
+        "<span class='kv__k'>CTI</span><span class='kv__v'>misp, opencti, stix/taxii, yara, sigma, " +
+          "attack navigator</span>" +
+        "<span class='kv__k'>satellite</span><span class='kv__v'>noaa apt, meteor lrpt, " +
+          "sentinel/landsat, qgis, satellite imagery</span>" +
+        "<span class='kv__k'>analysis</span><span class='kv__v'>python, jupyter, sqlite, " +
+          "wireshark/tcpdump, ghidra, radare2, binwalk</span>" +
+        "<span class='kv__k'>writing</span><span class='kv__v'>markdown, intelligence reports, " +
+          "source citations, diagrams</span>" +
+        "<span class='kv__k'>infra</span><span class='kv__v'>docker, prometheus/grafana, " +
+          "influxdb, linux, self-hosted everything</span>" +
       "</div>" +
       "<p class='note'>nothing exotic. the tools are cheap; the notes are the asset.</p>"
   },
 
   projects: [
     {
-      id: "uas-ops",
-      name: "UAS / OPS",
-      status: "available",
-      tone: "ok",
-      summary: "EASA-licensed drone operations: inspection, monitoring, photogrammetry and survey.",
-      tags: ["EASA", "A1/A2/A3", "STS-01", "STS-02", "VLOS/BVLOS"],
-      html:
-        "<p class='out-p'>Licensed UAS operations under EASA rules: Open Category A1/A2/A3 and " +
-        "Specific Category STS-01/STS-02. VLOS, and BVLOS with airspace observers.</p>" +
-        "<div class='kv'>" +
-          "<span class='kv__k'>services</span><span class='kv__v'>aerial inspection · infrastructure " +
-          "monitoring · photogrammetry · precision survey</span>" +
-          "<span class='kv__k'>where</span><span class='kv__v'>Spain · rural Aragón base · travel for " +
-          "the right job</span>" +
-          "<span class='kv__k'>status</span><span class='kv__v'>available · operations and insurance " +
-          "in order</span>" +
-        "</div>" +
-        "<p class='out-p dim'>Commercial operations only. Tell me the site and the deliverable.</p>"
-    },
-    {
-      id: "rural-monitor",
-      name: "RURAL / MONITOR",
+      id: "sigint-lab",
+      name: "SIGINT / LAB",
       status: "building",
       tone: "warn",
-      summary: "Open-source rural environmental monitoring: LoRaWAN + RTL-SDR + satellite imagery.",
-      tags: ["LoRaWAN", "ESP32", "RTL-SDR", "satellite"],
+      summary: "An open receiving station: RTL-SDR and HackRF, antennas, a decode stack and a notes database.",
+      tags: ["rtl-sdr", "hackrf", "gnuradio", "antennas"],
       html:
-        "<p class='out-p'>An open-source rural environmental monitoring station: LoRaWAN nodes, " +
-        "RTL-SDR reception and satellite imagery fused into one data stack.</p>" +
+        "<p class='out-p'>A receive-only signals station built from cheap hardware: RTL-SDR and " +
+        "HackRF front ends, home-made antennas, a decode stack and one place to keep recordings, " +
+        "logs and notes.</p>" +
         "<div class='kv'>" +
-          "<span class='kv__k'>nodes</span><span class='kv__v'>ESP32-S3 / Heltec V3 · SHT31 · BMP280 " +
-          "· Pt1000 · ADS1115 · solar · 3D-printed Stevenson screen</span>" +
-          "<span class='kv__k'>radio</span><span class='kv__v'>RS41 403 MHz · Meteor-M2 137 MHz LRPT " +
-          "· ADS-B · AIS</span>" +
-          "<span class='kv__k'>stack</span><span class='kv__v'>ChirpStack · InfluxDB · Grafana · " +
-          "Node-RED · homelab server</span>" +
-          "<span class='kv__k'>status</span><span class='kv__v'>building · open source · write-up " +
-          "targeting HardwareX</span>" +
+          "<span class='kv__k'>bands</span><span class='kv__v'>403 MHz radiosondes · 137 MHz weather " +
+          "satellites · 1090 MHz ADS-B · 161.975 MHz AIS</span>" +
+          "<span class='kv__k'>doing</span><span class='kv__v'>spectrum survey · antenna builds · " +
+          "decoder chain · logging</span>" +
+          "<span class='kv__k'>status</span><span class='kv__v'>building · receive-only · passive " +
+          "collection</span>" +
         "</div>" +
-        "<p class='out-p dim'>field instrumentation, not a client product.</p>"
+        "<p class='out-p dim'>no transmissions, no interference, no shortcuts.</p>"
     },
     {
-      id: "drone-re",
-      name: "DRONE / RE",
-      status: "in progress",
-      tone: "warn",
-      summary: "An agricultural quadcopter, opened: firmware, UART, RF and a fair amount of solder.",
-      tags: ["firmware", "UART", "RF", "ghidra"],
-      html:
-        "<p class='out-p'>A personal lab unit: an agricultural quadcopter bought second-hand for " +
-        "the bench. Not a client device and not a red-team engagement. I want to know what it " +
-        "trusts before it flies over a field.</p>" +
-        "<div class='kv'>" +
-          "<span class='kv__k'>goal</span><span class='kv__v'>map the boot chain, firmware, radio " +
-          "link and sensor bus, end to end</span>" +
-          "<span class='kv__k'>doing</span><span class='kv__v'>SPI flash dump in hand, UART pads " +
-          "located, RF captures being decoded</span>" +
-          "<span class='kv__k'>tools</span><span class='kv__v'>flashrom · UART · JTAG · SPI · " +
-          "HackRF · Ghidra · radare2</span>" +
-          "<span class='kv__k'>status</span><span class='kv__v'>in progress · protocol map in " +
-          "pieces · write-up pending</span>" +
-        "</div>" +
-        "<p class='out-p dim'>no vendor name and no findings until the write-up is honest.</p>"
-    },
-    {
-      id: "ics-lab",
-      name: "ICS / LAB",
-      status: "building",
-      tone: "warn",
-      summary: "A home AgTech / OT range: PLC, HMI, Modbus/TCP, CAN/ISOBUS nodes and LoRa sensors.",
-      tags: ["modbus", "CAN/ISOBUS", "PLC", "LoRa", "IEC 62443"],
-      html:
-        "<p class='out-p'>A small AgTech / OT range on a desk: a used PLC, a cheap HMI, " +
-        "CAN/ISOBUS nodes, LoRa sensors and a managed switch. Farm machinery and factory " +
-        "protocols, in one room.</p>" +
-        "<div class='kv'>" +
-          "<span class='kv__k'>goal</span><span class='kv__v'>learn what breaks when IT habits meet " +
-          "farm and factory protocols, then fix it</span>" +
-          "<span class='kv__k'>doing</span><span class='kv__v'>traffic captures, PLC logic, " +
-          "simulated attacks, segmentation rules, LoRa range tests</span>" +
-          "<span class='kv__k'>reading</span><span class='kv__v'>Purdue model · IEC 62443 · every " +
-          "PLC and ISOBUS manual I can find</span>" +
-          "<span class='kv__k'>status</span><span class='kv__v'>building · hardware on the desk, " +
-          "range half wired</span>" +
-        "</div>" +
-        "<p class='out-p dim'>simulations only, on my own hardware. the point is to find the weak " +
-        "seam before a farm does.</p>"
-    },
-    {
-      id: "rural-tech",
-      name: "RURAL TECH",
+      id: "radiosonde",
+      name: "RS41 / TRACK",
       status: "running",
       tone: "ok",
-      summary: "The repair bench: agricultural drones, PCB-level faults and CAN/ISOBUS diagnostics.",
-      tags: ["PCB", "drones", "CAN/ISOBUS", "LoRa", "right-to-repair"],
+      summary: "Vaisala RS41 reception at 403 MHz: track the sonde, decode telemetry, predict the landing.",
+      tags: ["403 MHz", "RS41", "auto_rx", "upper air"],
       html:
-        "<p class='out-p'>The bench where the hands-on hours come from: agricultural and " +
-        "industrial machinery, repaired at component level instead of swapped out at board " +
-        "level.</p>" +
+        "<p class='out-p'>Upper-air soundings are free intelligence if you can hear them: a weather " +
+        "service launches a radiosonde, it transmits on 403 MHz on the way up and the way down, and " +
+        "anyone with an SDR and a decoder can follow it.</p>" +
         "<div class='kv'>" +
-          "<span class='kv__k'>what</span><span class='kv__v'>PCB-level repair · agricultural " +
-          "drones (maintenance and sensors) · CAN/ISOBUS diagnostics · IoT and LoRa " +
-          "automation</span>" +
-          "<span class='kv__k'>stance</span><span class='kv__v'>component first · right to repair " +
-          "· no planned obsolescence</span>" +
-          "<span class='kv__k'>status</span><span class='kv__v'>running · bench work, not a client " +
-          "portfolio piece</span>" +
+          "<span class='kv__k'>signal</span><span class='kv__v'>403 MHz · Vaisala RS41 · GFSK</span>" +
+          "<span class='kv__k'>decoding</span><span class='kv__v'>radiosonde_auto_rx · GPS and " +
+          "pressure/temperature/humidity frames</span>" +
+          "<span class='kv__k'>output</span><span class='kv__v'>track · ascent and descent profile " +
+          "· landing prediction</span>" +
+          "<span class='kv__k'>status</span><span class='kv__v'>running · when a launch is in range</span>" +
         "</div>" +
-        "<p class='out-p dim'>where the official service says 'replace the whole board', the bench " +
-        "replaces the failed component. that sentence is the whole philosophy.</p>"
+        "<p class='out-p dim'>a good exercise in patience: one narrow signal, a lot of empty spectrum.</p>"
+    },
+    {
+      id: "sat-lrpt",
+      name: "SAT / LRPT",
+      status: "building",
+      tone: "warn",
+      summary: "Weather-satellite reception: Meteor-M2 LRPT at 137 MHz, NOAA APT, imagery processing.",
+      tags: ["137 MHz", "LRPT", "APT", "imagery"],
+      html:
+        "<p class='out-p'>Weather satellites still broadcast in the clear. This is the chain that " +
+        "turns a pass overhead into a georeferenced image: antenna, SDR, decoder, calibration, " +
+        "archive.</p>" +
+        "<div class='kv'>" +
+          "<span class='kv__k'>birds</span><span class='kv__v'>Meteor-M2 LRPT · NOAA APT</span>" +
+          "<span class='kv__k'>chain</span><span class='kv__v'>turnstile antenna · SDR · satdump · " +
+          "georeferencing</span>" +
+          "<span class='kv__k'>doing</span><span class='kv__v'>pass timing · calibration · " +
+          "imagery processing</span>" +
+          "<span class='kv__k'>status</span><span class='kv__v'>building · clear-sky passes only</span>" +
+        "</div>" +
+        "<p class='out-p dim'>weather is the easy target. the method is the point.</p>"
+    },
+    {
+      id: "osint-geo",
+      name: "OSINT / GEO",
+      status: "running",
+      tone: "ok",
+      summary: "Open-source geolocation: image verification, chronolocation, terrain checks and infrastructure mapping.",
+      tags: ["geolocation", "verification", "imagery", "mapping"],
+      html:
+        "<p class='out-p'>A repeatable geolocation workflow: take a photo or a video, find where it " +
+        "was taken and when, and record the reasoning so someone else can check it.</p>" +
+        "<div class='kv'>" +
+          "<span class='kv__k'>method</span><span class='kv__v'>shadows · terrain · landmarks · " +
+          "metadata · cross-source corroboration</span>" +
+          "<span class='kv__k'>layers</span><span class='kv__v'>sentinel/landsat · openstreetmap · " +
+          "street-level · historical imagery</span>" +
+          "<span class='kv__k'>output</span><span class='kv__v'>map · source log · confidence level " +
+          "· open questions</span>" +
+          "<span class='kv__k'>status</span><span class='kv__v'>running · practice and self-directed " +
+          "verification</span>" +
+        "</div>" +
+        "<p class='out-p dim'>if it cannot be checked by a second person, it is not a finding yet.</p>"
+    },
+    {
+      id: "cti-lab",
+      name: "CTI / LAB",
+      status: "building",
+      tone: "warn",
+      summary: "A CTI workbench: IOC intake, enrichment, infrastructure pivoting, ATT&CK mapping and reporting.",
+      tags: ["MISP", "ATT&CK", "STIX", "IOC"],
+      html:
+        "<p class='out-p'>A threat-intelligence workbench on a home lab: take raw indicators, " +
+        "normalise and enrich them, pivot across infrastructure, map behaviour to ATT&amp;CK, and " +
+        "write something a decision-maker can act on.</p>" +
+        "<div class='kv'>" +
+          "<span class='kv__k'>pipeline</span><span class='kv__v'>intake · normalise · enrich · " +
+          "pivot</span>" +
+          "<span class='kv__k'>mapping</span><span class='kv__v'>ATT&amp;CK techniques · actor and " +
+          "campaign notes</span>" +
+          "<span class='kv__k'>output</span><span class='kv__v'>report template with sources, " +
+          "confidence and recommended actions</span>" +
+          "<span class='kv__k'>status</span><span class='kv__v'>building · self-directed, own " +
+          "hardware</span>" +
+        "</div>" +
+        "<p class='out-p dim'>the report is the deliverable. a feed with no analysis is noise.</p>"
     },
     {
       id: "pizca-me",
@@ -485,36 +435,16 @@ window.SITE = {
           "content, accessibility, 320px to 1440px</span>" +
           "<span class='kv__k'>status</span><span class='kv__v'>live · still being tuned</span>" +
         "</div>"
-    },
-    {
-      id: "pizca",
-      name: "PIZCA",
-      status: "archived",
-      tone: "dim",
-      summary: "The gastronomy innovation venture: real clients, real constraints, 2023.",
-      tags: ["gastronomy", "r&d", "consulting"],
-      html:
-        "<p class='out-p'>Before the bench, Pizca: a gastronomy innovation consultancy in La " +
-        "Puebla de Híjar. Tradición e innovación gastronómica: consulting, outreach, production " +
-        "and product ideation for people who cook for a living.</p>" +
-        "<div class='kv'>" +
-          "<span class='kv__k'>what</span><span class='kv__v'>tradición e innovación gastronómica " +
-          "· advisory · outreach · production · ideation</span>" +
-          "<span class='kv__k'>where</span><span class='kv__v'>La Puebla de Híjar, Teruel</span>" +
-          "<span class='kv__k'>status</span><span class='kv__v'>archived, 2023</span>" +
-        "</div>" +
-        "<p class='out-p dim'>what it taught me: an idea is worth nothing until it survives a " +
-        "kitchen, a budget and a customer. adoption is a systems problem. so is security.</p>"
     }
   ],
 
   files: [
     { name: "about.txt", target: "about", note: "Pablo, briefly" },
     { name: "contact.txt", target: "contact", note: "reach me" },
-    { name: "focus.txt", target: "focus", note: "what I do" },
-    { name: "journey.txt", target: "journey", note: "kitchens, SRE, drones" },
+    { name: "focus.txt", target: "focus", note: "OSINT, SIGINT, CTI" },
+    { name: "journey.txt", target: "journey", note: "kitchens, SRE, radio" },
     { name: "skills.txt", target: "skills", note: "tools, self-assessed" },
     { name: "stack.txt", target: "stack", note: "daily drivers" },
-    { name: "projects.txt", target: "projects", note: "operations, lab, bench" }
+    { name: "projects.txt", target: "projects", note: "signals, sources, reports" }
   ]
 };
