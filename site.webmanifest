@@ -1,11 +1,11 @@
 {
   "name": "pizca.sec \u2014 Pablo Soler",
   "short_name": "pizca.sec",
-  "description": "Pablo Soler \u2014 OSINT, SIGINT and cyber threat intelligence: signals, sources and attribution.",
+  "description": "Pablo Soler \u2014 OSINT, SIGINT and cyber threat intelligence: signals, sources and attribution, with the reasoning left in.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#191d24",
-  "theme_color": "#191d24",
+  "background_color": "#131518",
+  "theme_color": "#131518",
   "icons": [
     {
       "src": "assets/img/favicon.svg",
