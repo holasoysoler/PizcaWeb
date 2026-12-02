@@ -178,12 +178,19 @@ svg { max-width: 100%; }
 
 .name {
   margin: 16px 0 0;
-  font-size: clamp(38px, 7.2vw, 56px);
-  line-height: 1.04;
-  letter-spacing: -0.035em;
+  font-size: clamp(28px, 5.2vw, 40px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
   font-weight: 500;
 }
-.name span { color: var(--muted); font-weight: 400; }
+.name .tail {
+  font-weight: 400;
+  font-size: 0.62em;
+  color: var(--muted);
+}
+.name .tail .c0 { color: #0e7490; }
+.name .tail .c1 { color: #2dd4bf; }
+.name .tail .c2 { color: #facc15; }
 
 .statement {
   margin: 16px 0 0;

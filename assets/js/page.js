@@ -164,7 +164,9 @@
 
     setText("topRight", t.topRight);
     setText("kicker", t.kicker);
-    setText("nameTail", t.nameTail);
+    ["tail0", "tail1", "tail2"].forEach(function (id, i) {
+      setText(id, t.tail[i]);
+    });
     setText("statement", t.statement);
     setText("workHead", t.workHead);
     setText("workSpan", t.workSpan);

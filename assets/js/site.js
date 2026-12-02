@@ -12,9 +12,9 @@ window.SITE = {
     topRight: "hola@pizca.me · Spain",
     kicker: "OSINT · SIGINT · CTI",
     name: "Pablo Soler",
-    nameTail: "— analyst, collector, writer.",
+    tail: ["analyst", "collector", "writer"],
     statement:
-      "I collect radio and satellite signals, verify open-source material, and turn both into threat intelligence someone can act on — with sources, dates and confidence attached.",
+      "I run radios and antennas, chase open-source leads, and write threat reports that hold up to a second look.",
     meta: [
       { k: "Based", v: "Spain" },
       { k: "Languages", v: "Spanish · English · Italian · Chinese basic" },
@@ -148,9 +148,9 @@ window.SITE = {
     topRight: "hola@pizca.me · España",
     kicker: "OSINT · SIGINT · CTI",
     name: "Pablo Soler",
-    nameTail: "— analista, recolector, escritor.",
+    tail: ["analista", "recolector", "escritor"],
     statement:
-      "Recojo señales de radio y satélite, verifico material de fuentes abiertas y convierto ambas cosas en inteligencia que alguien pueda usar — con fuentes, fechas y confianza adjuntas.",
+      "Manejo radios y antenas, sigo pistas de fuentes abiertas y escribo informes de amenazas que aguantan una segunda lectura.",
     meta: [
       { k: "Ubicación", v: "España" },
       { k: "Idiomas", v: "Español · inglés · italiano · chino básico" },
