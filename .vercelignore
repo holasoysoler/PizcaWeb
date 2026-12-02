@@ -4,3 +4,4 @@ README.md
 .env.local
 .gitignore
 handoff/
+tools/

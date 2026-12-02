@@ -46,6 +46,9 @@ Defined in `assets/css/site.css` under `:root`. Changing them is the only suppor
 | `--rule` | `#272b30` | hairlines |
 | `--rule-strong` | `#3a4047` | link underlines |
 | `--accent` | `#a9c4b8` | active status, focus, link hover (9.8:1) |
+| `--ok` | `#7cc48c` | running/ongoing status (green) |
+| `--warn` | `#d9a95c` | building status (amber) |
+| `--info` | `#7fb4c8` | live status (cyan) |
 
 All text tokens clear WCAG AA at their size. Never encode status by colour alone: the status word is
 always present and readable without it.
@@ -71,6 +74,16 @@ values never drift apart. Indented to align with the row title (`padding-left: 5
 
 Three `<div class="d">` columns: title, mono index, one sentence. Method is a `<dl>` with a mono
 label column and a single sentence. No icons, no percentages, no skill bars.
+
+### SDR analyzer
+
+A header strip (`assets/js/sdr.js`): spectrum trace over a scrolling waterfall,
+frequency axis, and tune/mode/gain controls. Default state is a deterministic
+demo synthesizer, always labelled `demo`. A local-only `tools/rtl-relay/`
+bridge exposes a real RTL-SDR via `rtl_tcp` over WebSocket; the page FFTs the
+IQ (2048-point, Hann). Colormap and band-label motif follow
+rafal-dot/opensdr-app; UI text uses the Segoe UI stack. Disabled/static under
+`prefers-reduced-motion`; hidden in print and with JS off.
 
 ## 5. Content schema (`window.SITE[lang]`)
 
@@ -100,7 +113,8 @@ and the `<noscript>` block, which must stay consistent with the hero and the six
 ## 7. What not to add
 
 - A graph canvas, minimap, timeline, inspector pane or KPI strip.
-- Mocks of tools (scan output, terminal, spectrogram, map) — the site is not a demo.
+- Mocks of tools (scan output, terminal, map) — the site is not a demo. The one
+  exception is the labelled SDR analyzer, an opt-in demo/live instrument.
 - Cards, pills, badges, avatar blocks, gradients, glass, glow or dark-mode neon.
 - Skill percentages, fake dates, "last seen" counters, or a "live" indicator.
 - A blog framework, analytics, or third-party fonts.

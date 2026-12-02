@@ -37,7 +37,7 @@
   <link rel="preload" href="assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/JetBrainsMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.replace("no-js","js");</script>
-  <link rel="stylesheet" href="assets/css/site.css?v=14">
+  <link rel="stylesheet" href="assets/css/site.css?v=15">
 
   <script type="application/ld+json">
   {
@@ -73,9 +73,18 @@
       </div>
     </header>
 
-    <div class="waterfall" id="waterfall" aria-hidden="true">
-      <canvas id="wfCanvas"></canvas>
-      <span class="wf-hint" id="wfHint">hover a project to tune · click for morse</span>
+    <div class="analyzer" id="analyzer" role="region" aria-label="SDR analyzer">
+      <canvas class="sdr-canvas" id="sdrCanvas"></canvas>
+      <div class="sdr-ctl">
+        <span class="sdr-freq" id="sdrFreq" title="Double-click for morse">402.000 MHz</span>
+        <label>Tune <input id="sdrTune" type="number" step="0.001" value="402.000"></label>
+        <label>Mode
+          <select id="sdrMode"><option>NFM</option><option>WFM</option><option>AM</option><option>CW</option></select>
+        </label>
+        <label>Gain <input id="sdrGain" type="range" min="0" max="42" value="20"></label>
+        <span class="sdr-status" id="sdrStatus" data-state="demo"><i></i><span id="sdrStatusText">demo</span></span>
+        <button class="sdr-connect" id="sdrConnect" type="button" data-on="0">CONNECT RTL-SDR</button>
+      </div>
     </div>
 
     <main>
@@ -147,8 +156,9 @@
 
 
 
-  <script src="assets/js/site.js?v=14" defer></script>
-  <script src="assets/js/page.js?v=14" defer></script>
-  <script src="assets/js/effects.js?v=14" defer></script>
+  <script src="assets/js/site.js?v=15" defer></script>
+  <script src="assets/js/page.js?v=15" defer></script>
+  <script src="assets/js/effects.js?v=15" defer></script>
+  <script src="assets/js/sdr.js?v=15" defer></script>
 </body>
 </html>

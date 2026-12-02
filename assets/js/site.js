@@ -28,7 +28,7 @@ window.SITE = {
         title: "SIGINT / LAB",
         years: "2025—",
         status: "Ongoing",
-        tone: "on",
+        tone: "run",
         summary: "Receive-only station: four bands, home-made antennas, one notes database.",
         tags: "rtl-sdr · hackrf · auto_rx · 403 / 137 / 1090 MHz",
         note:
@@ -44,7 +44,7 @@ window.SITE = {
         title: "RS41 / TRACK",
         years: "2025—",
         status: "Running",
-        tone: "on",
+        tone: "run",
         summary: "Vaisala radiosondes at 403 MHz: track the sonde, decode telemetry, predict landing.",
         tags: "radiosonde_auto_rx · GFSK · upper air",
         note:
@@ -60,7 +60,7 @@ window.SITE = {
         title: "SAT / LRPT",
         years: "2025—",
         status: "Building",
-        tone: "",
+        tone: "build",
         summary: "Meteor-M2 and NOAA passes into georeferenced imagery.",
         tags: "satdump · LRPT · APT",
         note:
@@ -76,7 +76,7 @@ window.SITE = {
         title: "OSINT / GEO",
         years: "2024—",
         status: "Running",
-        tone: "on",
+        tone: "run",
         summary: "Repeatable geolocation: shadows, terrain, landmarks, and a source log anyone can check.",
         tags: "qgis · sentinel · openstreetmap",
         note:
@@ -92,7 +92,7 @@ window.SITE = {
         title: "CTI / LAB",
         years: "2026—",
         status: "Building",
-        tone: "",
+        tone: "build",
         summary: "Indicators to report: intake, enrichment, pivoting, ATT&CK mapping.",
         tags: "misp · stix · attack navigator",
         note:
@@ -108,7 +108,7 @@ window.SITE = {
         title: "PIZCA.ME",
         years: "2026",
         status: "Live",
-        tone: "on",
+        tone: "live",
         summary: "This site: hand-written HTML, CSS and JS. No framework, no trackers.",
         tags: "html · css · js · no-deps",
         note:
@@ -164,7 +164,7 @@ window.SITE = {
         title: "SIGINT / LAB",
         years: "2025—",
         status: "En marcha",
-        tone: "on",
+        tone: "run",
         summary: "Estación de solo recepción: cuatro bandas, antenas propias, una base de notas.",
         tags: "rtl-sdr · hackrf · auto_rx · 403 / 137 / 1090 MHz",
         note:
@@ -180,7 +180,7 @@ window.SITE = {
         title: "RS41 / TRACK",
         years: "2025—",
         status: "Activo",
-        tone: "on",
+        tone: "run",
         summary: "Radiosondas Vaisala en 403 MHz: seguir la sonda, decodificar telemetría, predecir el aterrizaje.",
         tags: "radiosonde_auto_rx · GFSK · alta atmósfera",
         note:
@@ -196,7 +196,7 @@ window.SITE = {
         title: "SAT / LRPT",
         years: "2025—",
         status: "En construcción",
-        tone: "",
+        tone: "build",
         summary: "Pasadas de Meteor-M2 y NOAA convertidas en imágenes georreferenciadas.",
         tags: "satdump · LRPT · APT",
         note:
@@ -212,7 +212,7 @@ window.SITE = {
         title: "OSINT / GEO",
         years: "2024—",
         status: "Activo",
-        tone: "on",
+        tone: "run",
         summary: "Geolocalización repetible: sombras, terreno, referencias y un registro de fuentes que cualquiera puede comprobar.",
         tags: "qgis · sentinel · openstreetmap",
         note:
@@ -228,7 +228,7 @@ window.SITE = {
         title: "CTI / LAB",
         years: "2026—",
         status: "En construcción",
-        tone: "",
+        tone: "build",
         summary: "De indicadores a informe: ingesta, enriquecimiento, pivotes y mapeo ATT&CK.",
         tags: "misp · stix · attack navigator",
         note:
@@ -244,7 +244,7 @@ window.SITE = {
         title: "PIZCA.ME",
         years: "2026",
         status: "En línea",
-        tone: "on",
+        tone: "live",
         summary: "Este sitio: HTML, CSS y JS escritos a mano. Sin framework, sin rastreadores.",
         tags: "html · css · js · sin dependencias",
         note:

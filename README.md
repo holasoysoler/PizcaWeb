@@ -19,11 +19,14 @@ records support — every row is a project that exists, with its bands, tools an
 PizcaWeb/
 ├── index.html                  # shell, meta, JSON-LD, static English first paint, no-JS fallback
 ├── assets/
-│   ├── css/site.css            # tokens, layout, accordion, responsive, print, reduced motion
+│   ├── css/site.css            # tokens, layout, accordion, analyzer, responsive, print, reduced motion
 │   ├── js/site.js              # ← EDIT THIS for copy: both languages, one schema
 │   ├── js/page.js              # renders the ledger, language switch, row expansion
+│   ├── js/effects.js           # coordinates, name glitch, ping, raw-IQ reveal
+│   ├── js/sdr.js               # SDR analyzer (spectrum + waterfall + controls)
 │   ├── fonts/                  # self-hosted JetBrains Mono (latin + latin-ext)
 │   └── img/                    # favicon.svg, PNG icons, og.png (1200×630)
+├── tools/rtl-relay/            # local bridge: page -> rtl_tcp -> RTL-SDR dongle
 ├── site.webmanifest
 ├── sitemap.xml
 ├── robots.txt
@@ -112,6 +115,35 @@ EOF
 Then in a browser at 360px, 768px and 1440px: the six rows expand and collapse, `#cti-lab` deep-links,
 ES/EN swaps every string (including title and meta), Escape closes an open row, and there is no
 horizontal scroll. Test once with JavaScript disabled.
+
+## SDR analyzer
+
+The header strip is a small SDR receiver view (spectrum trace + scrolling
+waterfall, frequency axis, tune / mode / gain controls). By default it runs a
+deterministic **demo synthesizer** (labelled `demo`) with a few believable
+signals across the band. It is not live telemetry.
+
+To drive it with a real dongle, run the local bridge once:
+
+~~~bash
+node tools/rtl-relay/server.js     # needs rtl_tcp from the rtl-sdr package
+~~~
+
+then press **CONNECT RTL-SDR** on the page. The bridge proxies `rtl_tcp`
+commands over a local WebSocket; the page FFTs the IQ and draws the real
+spectrum. See `tools/rtl-relay/README.md`. This path is opt-in, local-only and
+has not been tested against hardware from this machine.
+
+### Look & feel
+
+- The analyzer uses the **Segoe UI** stack (SDR#'s UI font) with system
+  fallbacks; the rest of the page keeps Inter + JetBrains Mono.
+- The waterfall colormap is the open-source SDR palette (`#020617 → #082F49 →
+  #0E7490 → #2DD4BF → #FACC15 → #FFF7ED`) and the yellow band label
+  (`IQ 402.000 MHz / 2048 kHz`), both taken from
+  [rafal-dot/opensdr-app](https://github.com/rafal-dot/opensdr-app).
+- Retuning (click the strip or edit TUNE) stamps a new band label into the
+  waterfall, which scrolls away like a real capture.
 
 ## Deploy to Vercel
 
