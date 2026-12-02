@@ -37,7 +37,7 @@
   <link rel="preload" href="assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/JetBrainsMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.replace("no-js","js");</script>
-  <link rel="stylesheet" href="assets/css/site.css?v=12">
+  <link rel="stylesheet" href="assets/css/site.css?v=14">
 
   <script type="application/ld+json">
   {
@@ -73,6 +73,11 @@
       </div>
     </header>
 
+    <div class="waterfall" id="waterfall" aria-hidden="true">
+      <canvas id="wfCanvas"></canvas>
+      <span class="wf-hint" id="wfHint">hover a project to tune · click for morse</span>
+    </div>
+
     <main>
       <section class="hero" aria-labelledby="kicker">
         <p class="kicker" id="kicker">OSINT · SIGINT · CTI</p>
@@ -83,6 +88,7 @@
           <div><dt>Languages</dt><dd>Spanish · English · Italian · Chinese basic</dd></div>
           <div><dt>Status</dt><dd>Open to work</dd></div>
         </dl>
+        <p class="coords" id="coords" title="Click to ping">▸ <b id="coordsLat">41.2167° N</b> · <b id="coordsLon">0.4333° W</b> · <b id="coordsHdg">312°</b></p>
       </section>
 
       <noscript>
@@ -131,11 +137,18 @@
         <a href="mailto:hola@pizca.me">hola@pizca.me</a>
       </span>
     </footer>
+
+    <div class="rawiq" id="rawiq" aria-hidden="true"><span class="ri-head">// raw iq · illustrative · no antenna attached</span>
+2f 6a 3e 88 d1 47 92 05  33 c0 8d 74 24 18 9f 40
+4a 5c 22 0b 71 e3 a9 1c  f0 6b 12 d9 84 35 c7 e2
+7d 9e 48 2a 15 90 bb 6f  0c 55 a3 77 e8 31 4d b6
+19 8b d0 64 fa 27 58 e3  2a 0f 6c 91 45 d8 73 2e</div>
   </div>
 
 
 
-  <script src="assets/js/site.js?v=12" defer></script>
-  <script src="assets/js/page.js?v=12" defer></script>
+  <script src="assets/js/site.js?v=14" defer></script>
+  <script src="assets/js/page.js?v=14" defer></script>
+  <script src="assets/js/effects.js?v=14" defer></script>
 </body>
 </html>
