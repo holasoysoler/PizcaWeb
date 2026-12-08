@@ -7,6 +7,8 @@
 
    Font follows SDR# (Airspy): "Segoe UI" with system fallbacks.
    ========================================================================== */
+import { colormap, norm, fft, passbandWidthHz, demoPowerDb, freqToX, xToFreq } from "./sdr-core.js";
+
 (function () {
   "use strict";
 
@@ -39,99 +41,9 @@
   var pendingLabel = true;
   var SAMPLE_RATE_KHZ = 2048;
 
-  /* -------------------------------------------------------------- colormap */
-  var CMAP = [
-    [0.00, [2, 6, 23]],       // #020617
-    [0.18, [8, 47, 73]],      // #082F49
-    [0.42, [14, 116, 144]],   // #0E7490
-    [0.66, [45, 212, 191]],   // #2DD4BF
-    [0.84, [250, 204, 21]],   // #FACC15
-    [1.00, [255, 247, 237]]   // #FFF7ED
-  ];
-  function colormap(v) {
-    v = Math.max(0, Math.min(1, v));
-    for (var i = 1; i < CMAP.length; i += 1) {
-      if (v <= CMAP[i][0]) {
-        var a = CMAP[i - 1], b = CMAP[i];
-        var f = (v - a[0]) / (b[0] - a[0]);
-        return [
-          Math.round(a[1][0] + (b[1][0] - a[1][0]) * f),
-          Math.round(a[1][1] + (b[1][1] - a[1][1]) * f),
-          Math.round(a[1][2] + (b[1][2] - a[1][2]) * f)
-        ];
-      }
-    }
-    return CMAP[CMAP.length - 1][1];
-  }
-
-  /* ---------------------------------------------------------- demo signal */
-  var SIGNALS = [
-    { f: 401.550, bw: 0.14, h: 46, kind: "wfm" },
-    { f: 402.000, bw: 0.0015, h: 30, kind: "cw" },
-    { f: 402.245, bw: 0.001, h: 26, kind: "cw" },
-    { f: 402.620, bw: 0.028, h: 40, kind: "dig" },
-    { f: 401.780, bw: 0.0008, h: 18, kind: "cw" }
-  ];
-
-  function demoPowerDb(f, t) {
-    var db = -118
-      + 4.2 * Math.sin(f * 0.9 + 1.7)
-      + 1.1 * Math.sin(f * 3.3 + t * 0.5)
-      + 0.8 * Math.sin(t * 2.1) * Math.sin(f * 0.4 + 0.3);
-    for (var i = 0; i < SIGNALS.length; i += 1) {
-      var s = SIGNALS[i];
-      var d = (f - s.f) / s.bw;
-      var shape;
-      if (s.kind === "dig") {
-        var ad = Math.abs(d);
-        shape = ad < 0.5 ? 1 : Math.max(0, 1 - (ad - 0.5) * 6);
-      } else {
-        shape = Math.exp(-d * d);
-      }
-      db += s.h * shape * (1 + 0.04 * Math.sin(t * 1.7 + i));
-    }
-    return db + gain;
-  }
-
-  function norm(db) {
-    return Math.max(0, Math.min(1, (db + 120) / 90));
-  }
-
   /* ----------------------------------------------------- live (FFT) input */
   var liveSpectrum = null;
   var iqBuf = new Uint8Array(0);
-
-  function fft(re, im) {
-    var n = re.length;
-    var j, m, mmax, step;
-    for (var i = 1, j2 = 0; i < n; i += 1) {
-      var bit = n >> 1;
-      for (; j2 & bit; bit >>= 1) j2 ^= bit;
-      j2 ^= bit;
-      if (i < j2) {
-        var tr = re[i], ti = im[i];
-        re[i] = re[j2]; im[i] = im[j2];
-        re[j2] = tr; im[j2] = ti;
-      }
-    }
-    for (m = 2; m <= n; m <<= 1) {
-      var ang = -2 * Math.PI / m;
-      var wr = Math.cos(ang), wi = Math.sin(ang);
-      for (j = 0; j < n; j += m) {
-        var cr = 1, ci = 0;
-        for (var k = 0; k < (m >> 1); k += 1) {
-          var a = j + k, b = j + k + (m >> 1);
-          var xr = re[b] * cr - im[b] * ci;
-          var xi = re[b] * ci + im[b] * cr;
-          re[b] = re[a] - xr; im[b] = im[a] - xi;
-          re[a] += xr; im[a] += xi;
-          var ncr = cr * wr - ci * wi;
-          ci = cr * wi + ci * wr;
-          cr = ncr;
-        }
-      }
-    }
-  }
 
   function processIQ(bytes) {
     var N = 2048;
@@ -187,8 +99,8 @@
 
   function spectrumAt(x) {
     if (live && liveSpectrum && x < liveSpectrum.length) return liveSpectrum[x];
-    var f = center - span / 2 + (span * x) / W;
-    return norm(demoPowerDb(f, t));
+    var f = xToFreq(x, center, span, W);
+    return norm(demoPowerDb(f, t, gain));
   }
 
   function drawAxis() {
@@ -201,7 +113,7 @@
     var lo = center - span / 2;
     var start = Math.ceil(lo / step) * step;
     for (var f = start; f <= center + span / 2; f += step) {
-      var x = (f - lo) / span * W;
+      var x = freqToX(f, center, span, W);
       ctx.beginPath();
       ctx.moveTo(x, y - 3);
       ctx.lineTo(x, y);
@@ -210,7 +122,7 @@
       ctx.fillText(label, x - ctx.measureText(label).width / 2, y + 1);
     }
     // center emphasis
-    var cx = ((center - lo) / span) * W;
+    var cx = freqToX(center, center, span, W);
     ctx.strokeStyle = "rgba(250,204,21,0.6)";
     ctx.beginPath();
     ctx.moveTo(cx, y - 3);
@@ -218,15 +130,10 @@
     ctx.stroke();
   }
 
-  function passbandWidthHz() {
-    return mode === "WFM" ? 200000 : mode === "NFM" ? 12500 : mode === "AM" ? 10000 : 500;
-  }
-
   function drawPassband() {
-    var bwMhz = passbandWidthHz() / 1e6;
-    var lo = center - span / 2;
-    var x0 = (center - bwMhz / 2 - lo) / span * W;
-    var x1 = (center + bwMhz / 2 - lo) / span * W;
+    var bwMhz = passbandWidthHz(mode) / 1e6;
+    var x0 = freqToX(center - bwMhz / 2, center, span, W);
+    var x1 = freqToX(center + bwMhz / 2, center, span, W);
     ctx.fillStyle = "rgba(250,204,21,0.10)";
     ctx.fillRect(x0, 0, x1 - x0, SPEC_H);
     ctx.strokeStyle = "rgba(250,204,21,0.7)";
@@ -350,8 +257,7 @@
   canvas.addEventListener("click", function (e) {
     var rect = canvas.getBoundingClientRect();
     var x = e.clientX - rect.left;
-    var lo = center - span / 2;
-    setCenter(lo + (span * x) / W);
+    setCenter(xToFreq(x, center, span, W));
   });
 
   /* ---------------------------------------------------------------- morse */
