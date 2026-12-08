@@ -3,6 +3,8 @@
    Renders the ledger from window.SITE and wires the two interactions:
    language switch and expanding a project row.
    ========================================================================== */
+import { preferredLang, toggleLang, nextOpen } from "./page-core.js";
+
 (function () {
   "use strict";
 
@@ -19,15 +21,7 @@
     try { return localStorage.getItem(LANG_KEY); } catch (e) { return null; }
   }
 
-  function preferredLang() {
-    if (langParam === "en" || langParam === "es") return langParam;
-    var stored = storedLang();
-    if (stored === "en" || stored === "es") return stored;
-    var nav = (navigator.language || "en").toLowerCase();
-    return nav.indexOf("es") === 0 ? "es" : "en";
-  }
-
-  var lang = preferredLang();
+  var lang = preferredLang(langParam, storedLang(), navigator.language);
 
   var el = function (tag, className, text) {
     var node = doc.createElement(tag);
@@ -110,21 +104,14 @@
     var buttons = list.querySelectorAll(".work-row");
     var i;
 
+    var next = nextOpen(openId, id, opts && opts.forceClose);
+
     for (i = 0; i < buttons.length; i += 1) {
       var button = buttons[i];
       var note = doc.getElementById(button.getAttribute("aria-controls"));
-      var isTarget = button.id === "row-" + id;
-      var expanded = isTarget && id !== openId;
-      if (opts && opts.forceClose) expanded = false;
+      var expanded = button.id === "row-" + next;
       button.setAttribute("aria-expanded", expanded ? "true" : "false");
       if (note) note.hidden = !expanded;
-    }
-
-    var next = null;
-    for (i = 0; i < buttons.length; i += 1) {
-      if (buttons[i].getAttribute("aria-expanded") === "true") {
-        next = buttons[i].id.replace("row-", "");
-      }
     }
     openId = next;
 
@@ -237,7 +224,7 @@
     var langBtn = doc.getElementById("langBtn");
     if (langBtn) {
       langBtn.addEventListener("click", function () {
-        render(lang === "en" ? "es" : "en");
+        render(toggleLang(lang));
         langBtn.focus();
       });
     }
