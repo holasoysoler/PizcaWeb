@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /ops-backup/
+Disallow: /internal-archive/
+Disallow: /.git/
+Disallow: /.env
+
+Sitemap: https://www.pizca.me/sitemap.xml

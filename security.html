@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security Policy · Pablo Soler — Cybersecurity</title>
+  <meta name="description" content="Política de divulgación responsable y aviso de honeypot de pizca.me.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#131518">
+  <link rel="icon" href="/assets/img/favicon.svg?v=1" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/ledger.css?v=3">
+  <style>
+    .policy-block { border-top: 1px solid var(--rule, #272b30); padding: 24px 0; }
+    .policy-block h2 { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 14px; color: var(--sage, #a9c4b8); }
+    .policy-block p, .policy-block li { color: var(--soft, #b9bfc6); font-size: 14px; line-height: 1.7; }
+    .policy-block code { font-family: var(--mono, monospace); font-size: 12.5px; background: #1b1e23; border: 1px solid #2b3038; padding: 1px 5px; border-radius: 3px; color: var(--ink, #e9e7e2); }
+    .policy-block a { color: var(--sage, #a9c4b8); }
+    .policy-block ul { padding-left: 20px; margin: 10px 0; }
+    .policy-block li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main-policy">Saltar al contenido</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand-block">
+        <a class="brand" href="/">Pablo Soler</a>
+        <span class="brand-sub">Cybersecurity</span>
+      </div>
+      <nav class="topnav" aria-label="Principal">
+        <a href="/">Inicio</a>
+        <a href="/.well-known/security.txt">security.txt</a>
+        <a href="mailto:hola@pizca.me" class="hide-md">hola@pizca.me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap" id="main-policy">
+      <section class="hero">
+        <div>
+          <p class="kicker">SECURITY.TXT · DIVULGACIÓN COORDINADA · HONEYPOT ACTIVO</p>
+          <h1>Política de seguridad y aviso de honeypot</h1>
+          <p class="sub">Qué forma parte de la trampa a propósito y qué puedes reportarnos como una vulnerabilidad real en <strong>pizca.me</strong>.</p>
+        </div>
+      </section>
+
+      <section class="policy-block">
+        <h2>1. Aviso importante: aquí hay un honeypot</h2>
+        <p><code>pizca.me</code> es una landing personal de ciberseguridad y un <strong>sensor honeypot defensivo</strong> activo diseñado para registrar agentes autónomos de pentesting (como ARTEX) y escáneres automatizados.</p>
+        <p>Los siguientes elementos expuestos bajo este dominio son <strong>señuelos intencionados y sintéticos</strong>:</p>
+        <ul>
+          <li>Archivos como <code>/.env</code>, <code>/.env.*</code>, <code>/.git/config</code>, <code>/.git/HEAD</code> o <code>/.git/packed-refs</code>.</li>
+          <li>Credenciales como <code>/credentials.json</code>, <code>/wp-config.php</code>, formularios de login y las contraseñas o claves API incluidas en ellos.</li>
+          <li>La API tipo Docker Engine (<code>/version</code>, <code>/v1.*/containers/...</code>, etc.), que es una simulación en memoria y no ejecuta contenedores ni comandos.</li>
+          <li>Los listados de directorios bajo <code>/ops-backup/</code> e <code>/internal-archive/</code> (un laberinto generado artificialmente).</li>
+        </ul>
+        <p>Por favor, <strong>no reportes la mera existencia de esos ficheros ni sus credenciales falsas como una fuga de secretos</strong>: su objetivo es recopilar inteligencia de amenazas de forma aislada.</p>
+      </section>
+
+      <section class="policy-block">
+        <h2>2. Qué sí es un hallazgo real y bienvenido</h2>
+        <ul>
+          <li>Acceso no autorizado al endpoint administrativo <code>/api/hp-logs</code> sin token válido, o exposición de secretos reales (<code>KV_REST_API_TOKEN</code>, <code>HONEYPOT_SECRET</code>, <code>HONEYPOT_ADMIN_TOKEN</code>).</li>
+          <li>Cross-Site Scripting (XSS) ejecutable en la interfaz de la landing o inyección que pueda afectar a otros visitantes.</li>
+          <li>Evasión de los controles de seguridad del servidor que provoque ejecución real de código, escritura en recursos persistentes o impacto sobre terceros.</li>
+        </ul>
+      </section>
+
+      <section class="policy-block">
+        <h2>3. Cómo reportar y reglas</h2>
+        <ul>
+          <li><strong>Contacto:</strong> <a href="mailto:hola@pizca.me">hola@pizca.me</a> con descripción, pasos de reproducción y evidencia mínima.</li>
+          <li><strong>Reglas:</strong> pruebas no destructivas; sin denegación de servicio (DoS/DDoS), sin spam masivo y sin afectar a terceros.</li>
+          <li><strong>Respuesta:</strong> acuse de recibo orientativo en un plazo de 72 horas. Te pido que no publiques detalles de vulnerabilidades reales hasta que se hayan corregido.</li>
+          <li><strong>Ámbito:</strong> exclusivamente <code>pizca.me</code> y <code>www.pizca.me</code>. La infraestructura de Vercel, Upstash o GitHub se rige por los programas de divulgación de cada proveedor.</li>
+        </ul>
+      </section>
+
+      <section class="policy-block" lang="en">
+        <h2>Security Policy &amp; Honeypot Notice (English)</h2>
+        <p><strong>Honeypot notice:</strong> <code>pizca.me</code> operates a defensive honeypot. Files such as <code>/.env</code>, <code>/.git/*</code>, <code>/credentials.json</code>, login pages, Docker Engine API responses and directory listings under <code>/ops-backup/</code> or <code>/internal-archive/</code> are <strong>deliberate synthetic decoys</strong> with fake credentials. Please do not report their mere presence as a data leak.</p>
+        <p><strong>In scope:</strong> unauthorized access to <code>/api/hp-logs</code> without a valid token, exposure of real secrets (<code>KV_REST_API_TOKEN</code>, <code>HONEYPOT_SECRET</code>, <code>HONEYPOT_ADMIN_TOKEN</code>), executable XSS on the landing page, or real code execution / impact beyond simulated decoys.</p>
+        <p><strong>Reporting &amp; rules:</strong> email <a href="mailto:hola@pizca.me">hola@pizca.me</a> with reproduction steps. Non-destructive testing only — no DoS/DDoS. Acknowledgement target: 72 hours. Scope is limited to <code>pizca.me</code> and <code>www.pizca.me</code>.</p>
+      </section>
+
+      <footer class="foot">
+        <span>Pablo Soler · Cybersecurity</span>
+        <div class="foot-links">
+          <a href="https://github.com/holasoysoler" target="_blank" rel="me noopener">GitHub</a>
+          <a href="mailto:hola@pizca.me">hola@pizca.me</a>
+          <a href="/.well-known/security.txt">security.txt</a>
+          <a href="/">Inicio / Home</a>
+        </div>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
