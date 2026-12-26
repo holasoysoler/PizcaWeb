@@ -365,3 +365,32 @@ test('CLI smoke test writes dated and latest .md/.json from live local server', 
   assert.ok(badErr && badErr.code !== 0, 'bad token exits non-zero');
   assert.ok(String(badErr.stderr || '').includes('401'), `stderr mentions 401: ${badErr.stderr}`);
 });
+
+test('Markdown tables render pipe-delimited rows with matching column counts', () => {
+  const ev = (over) => ({
+    ts: NOW - HOUR, ipHash: 'a'.repeat(64), ipMasked: '203.0.113.x', country: 'ES', asn: '', method: 'GET',
+    path: '/.env', trapId: 'env', uaShort: 'artex-recon', family: 'ARTEX recon', score: 75, isArtex: true,
+    isCanary: false, isSecretHit: true, isBait: true, isBaseline: false, isMaze: false, isTarpit: false,
+    outcome: 'SEÑUELO', dwell: '—', tarpitMs: 0, reasons: [], ...over,
+  });
+  for (const lang of ['es', 'en']) {
+    const data = buildCtiReportData({ events: [ev(), ev({ ts: NOW - 2 * HOUR, isCanary: true, outcome: 'HONEYTOKEN', method: 'POST' })], nowMs: NOW, windowHours: 24, lang });
+    const md = renderCtiMarkdown(data);
+    const lines = md.split('\n');
+    let checkedTables = 0;
+    for (let i = 0; i < lines.length; i++) {
+      if (/^\|\s*-{3}/.test(lines[i])) {
+        const expectedPipes = lines[i].split(' | ').length;
+        let j = i + 1, rows = 0;
+        while (j < lines.length && lines[j].startsWith('|')) {
+          assert.ok(lines[j].endsWith(' |'), `table row ends with pipe: ${lines[j]}`);
+          assert.equal(lines[j].split(' | ').length, expectedPipes, `row column count matches header: ${lines[j]}`);
+          rows++; j++;
+        }
+        assert.ok(rows >= 1, 'table with observed data has body rows');
+        checkedTables++;
+      }
+    }
+    assert.ok(checkedTables >= 5, `expected multiple populated tables, got ${checkedTables}`);
+  }
+});
