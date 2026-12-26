@@ -9,6 +9,7 @@ import { handleHoneypot } from '../lib/honeypot/handler.mjs';
 import { getStore } from '../lib/honeypot/store.mjs';
 import publicFeedHandler from '../api/public-feed.js';
 import hpLogsHandler from '../api/hp-logs.js';
+import ctiReportHandler from '../api/cti-report.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 function safeDecode(p) { try { return decodeURIComponent(p); } catch { return p; } }
@@ -44,6 +45,9 @@ export async function startServer({ port = Number(process.env.PORT || 4173), hos
       }
       if (pathname === '/api/hp-logs') {
         return hpLogsHandler(req, res);
+      }
+      if (pathname === '/api/cti-report') {
+        return ctiReportHandler(req, res);
       }
 
       // Static file serving for real public files only (never .env, .git, lib/, api/, tests/, package.json).

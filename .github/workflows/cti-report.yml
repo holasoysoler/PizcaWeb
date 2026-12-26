@@ -1,0 +1,113 @@
+name: CTI Report
+
+on:
+  schedule:
+    - cron: '23 7 * * *'
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Ventana en días (1..30)'
+        required: false
+        default: '7'
+        type: string
+      lang:
+        description: 'Idioma del informe (es o en)'
+        required: false
+        default: 'es'
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    env:
+      HONEYPOT_ADMIN_TOKEN: ${{ secrets.HONEYPOT_ADMIN_TOKEN }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Verify HONEYPOT_ADMIN_TOKEN secret
+        run: |
+          if [ -z "${HONEYPOT_ADMIN_TOKEN:-}" ]; then
+            echo "::error::Falta el secreto HONEYPOT_ADMIN_TOKEN en GitHub Actions."
+            echo "Configúralo en: Settings -> Secrets and variables -> Actions -> New repository secret (nombre: HONEYPOT_ADMIN_TOKEN, valor: el mismo token de Vercel)."
+            exit 1
+          fi
+          echo "Secreto HONEYPOT_ADMIN_TOKEN presente."
+
+      - name: Generate CTI report from production
+        env:
+          INPUT_DAYS: ${{ inputs.days || '7' }}
+          INPUT_LANG: ${{ inputs.lang || 'es' }}
+        run: |
+          DAYS="$INPUT_DAYS"
+          if ! [[ "$DAYS" =~ ^[0-9]+([.][0-9]+)?$ ]] || [ "$DAYS" = "0" ]; then
+            DAYS=7
+          fi
+          LANG_CODE="$INPUT_LANG"
+          if [ "$LANG_CODE" != "en" ]; then LANG_CODE="es"; fi
+
+          node scripts/cti-report.mjs \
+            --url https://www.pizca.me \
+            --days "$DAYS" \
+            --lang "$LANG_CODE" \
+            --out /tmp/cti-out \
+            --latest
+
+      - name: Publish reports to cti-reports branch (no main deploys)
+        run: |
+          set -euo pipefail
+          REPO_URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
+          rm -rf /tmp/cti-branch
+          if git ls-remote --exit-code --heads "$REPO_URL" cti-reports >/dev/null 2>&1; then
+            git clone --quiet --depth 1 --branch cti-reports "$REPO_URL" /tmp/cti-branch
+          else
+            git clone --quiet --no-checkout --depth 1 "$REPO_URL" /tmp/cti-branch
+            git -C /tmp/cti-branch checkout --quiet --orphan cti-reports
+          fi
+
+          cd /tmp/cti-branch
+          YEAR=$(date -u +%Y)
+          mkdir -p "archive/$YEAR"
+          cp /tmp/cti-out/cti-*.md /tmp/cti-out/cti-*.json "archive/$YEAR/"
+          cp /tmp/cti-out/latest.md /tmp/cti-out/latest.json .
+
+          node -e '
+            const fs = require("fs");
+            fs.writeFileSync("README.md", [
+              "# Archivo CTI — Honeypot pizca.me",
+              "",
+              "Rama **auto-generada** por GitHub Actions (`.github/workflows/cti-report.yml`).",
+              "No forma parte de la landing ni se despliega en producción (`main`).",
+              "",
+              "- `latest.md` / `latest.json`: último informe generado (7 días por defecto).",
+              "- `archive/<YYYY>/`: histórico diario en Markdown y JSON (`TLP:CLEAR`).",
+              "",
+              "**Privacidad:** las IPs van enmascaradas (`/24`) y los identificadores son hashes",
+              "salados (`source_id`) para correlación interna. Nunca uses los rangos `/24` como",
+              "bloqueos de firewall.",
+              "",
+            ].join("\n"));
+          '
+
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Sin cambios nuevos que publicar."
+          else
+            git commit -m "chore(cti): daily honeypot report $(date -u +%F)"
+            git push "$REPO_URL" HEAD:cti-reports
+          fi
+
+      - name: Upload report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cti-report-${{ github.run_id }}
+          path: /tmp/cti-out
+          if-no-files-found: warn

@@ -132,7 +132,7 @@ test('UpstashRestStore works over HTTP pipeline and falls back to mirror on outa
     const st = await store.getIpState('hash1');
     assert.equal(st.hits, 2);
 
-    for (let i = 0; i < 205; i++) {
+    for (let i = 0; i < 2050; i++) {
       await store.recordEvent({
         ts: now, ipHash: 'hash' + (i % 3), ipMasked: '10.0.0.x', country: 'DE', asn: 'AS1', method: 'GET',
         path: '/.env', trapId: 'env', uaShort: 'artex-recon', family: 'ARTEX recon',
@@ -142,20 +142,21 @@ test('UpstashRestStore works over HTTP pipeline and falls back to mirror on outa
     }
     const agg = await store.getAggregates();
     assert.equal(agg.persistent, true);
-    assert.equal(agg.events.length, 200, 'ring list trimmed to 200');
-    assert.equal(agg.stats.probes, 205);
-    assert.equal(agg.stats.canaries, 21);
-    assert.equal(agg.uas['artex-recon'], 205);
+    assert.equal(agg.events.length, 2000, 'ring list trimmed to MAX_EVENTS=2000 for CTI windows');
+    assert.equal(agg.stats.probes, 2050);
+    assert.equal(agg.stats.canaries, 205);
+    assert.equal(agg.uas['artex-recon'], 2050);
 
-    // Feed through Upstash store
+    // Feed through Upstash store (still only last 12 captures on public feed)
     const feed = await buildPublicFeed(store, { forceFresh: true });
-    assert.equal(feed.summary.probes, 205);
+    assert.equal(feed.summary.probes, 2050);
+    assert.equal(feed.captures.length, 12);
     assert.equal(feed.persistent, true);
 
     // Simulate Upstash going away: must not throw and must serve mirror
     await mock.close();
     const after = await buildPublicFeed(store, { forceFresh: true });
-    assert.equal(after.summary.probes, 205, 'mirror keeps feed alive on Redis outage');
+    assert.equal(after.summary.probes, 2050, 'mirror keeps feed alive on Redis outage');
   } finally {
     await mock.close().catch(() => {});
   }

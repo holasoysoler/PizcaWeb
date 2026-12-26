@@ -70,3 +70,51 @@ npx vercel deploy --prod --yes
 ```
 
 `vercel.json` tiene `cleanUrls: false` (y no fija `trailingSlash`) para que rutas como `/.env` o `.php` no sufran redirecciones previas. La integración Git con GitHub está activa: cualquier `git push` a `main` despliega a producción automáticamente en `pizca.me` y `www.pizca.me`.
+
+## Informes CTI automatizados (0 €, sin cron de Vercel)
+
+Se puede generar un informe CTI en español (por defecto) o inglés a partir de hasta los últimos **2.000** eventos conservados en el honeypot (`MAX_EVENTS` acotado en Redis con `LTRIM`, ~700 KB máx.). Clasificación **`TLP:CLEAR`**: contiene hashes salados (`source_id`) y rangos IP enmascarados `/24`, nunca IPs completas.
+
+### 1. Endpoint HTTP protegido (`/api/cti-report`)
+
+- Solo admite `GET` y `HEAD` (`405` con `Allow: GET, HEAD` en el resto) y envía `Cache-Control: no-store` en todas las respuestas.
+- Autenticación con el secreto `HONEYPOT_ADMIN_TOKEN` mediante cabecera `Authorization: Bearer <token>` o `x-honeypot-token` (comparación en tiempo constante). Respuestas de error: `503` (`admin_token_not_configured`) si falta configurar en Vercel, `401` (`unauthorized`) si el token no coincide.
+- Parámetros de consulta:
+  - `hours`: ventana horaria (por defecto `168` = 7 días, acotada entre `1` y `720`); alternativa `days` (días × 24, también acotada).
+  - `lang`: `es` (defecto) o `en`.
+  - `format`: `md` (defecto, `text/markdown`) o `json` (datos completos: `meta`, `summary`, `insights`, `traps`, `userAgents`, `actors`, `canaryIncidents`, `dockerActivity`, `mitre`, `timeline`, `iocs`).
+  - `download=1`: añade `Content-Disposition: attachment; filename="cti-YYYY-MM-DD.<ext>"`.
+
+Ejemplo manual:
+
+```bash
+curl -fsSL -H "Authorization: Bearer $HONEYPOT_ADMIN_TOKEN" \
+  "https://www.pizca.me/api/cti-report?format=md&days=7&lang=es" -o informe-cti.md
+```
+
+### 2. Generador local por línea de comandos (`npm run report`)
+
+No necesita ninguna dependencia adicional. Pide el JSON al endpoint remoto y renderiza el Markdown en local para que el `.md` y el `.json` coincidan exactamente.
+
+```bash
+npm run report -- --days 7 --latest
+# o directamente:
+node scripts/cti-report.mjs --url https://www.pizca.me --days 7 --lang es --format both --out reports --latest
+```
+
+- Flags: `--url` (defecto `https://www.pizca.me` o `CTI_BASE_URL`), `--token`, `--hours` o `--days`, `--lang es|en`, `--format md|json|both`, `--out` (defecto `reports/`, carpeta ignorada por git), `--latest` (escribe también `latest.md` / `latest.json`), `--no-dated` (solo archivos `latest`).
+- Token: se toma de `--token`, de `process.env.HONEYPOT_ADMIN_TOKEN` o de `HONEYPOT_ADMIN_TOKEN=...` en `~/.config/pizca-honeypot.env` (permisos recomendados `chmod 600`).
+- Errores claros: `401` (token incorrecto), `403` (posible checkpoint/protección de Vercel desafiando la IP de origen) y `503` (secreto no configurado en el servidor). Además `npm run dev` sirve `/api/cti-report` localmente.
+
+### 3. GitHub Action programada (`.github/workflows/cti-report.yml`)
+
+El workflow **CTI Report** corre a diario a las **07:23 UTC** (cron gratuito de GitHub Actions, sin consumir crons de Vercel) y también se puede lanzar a mano desde la pestaña **Actions → CTI Report → Run workflow** (parámetros `days` e `lang`).
+
+1. Añade el secreto en GitHub: **Settings → Secrets and variables → Actions → New repository secret**, nombre **`HONEYPOT_ADMIN_TOKEN`** con el mismo valor que en Vercel. Si falta, la ejecución termina con error y un mensaje explicativo.
+2. La Action genera el informe contra `https://www.pizca.me` y publica los resultados en una rama independiente llamada **`cti-reports`** (usando `permissions: contents: write`):
+   - Raíz de la rama: `latest.md` y `latest.json`, más un `README.md` explicativo.
+   - Histórico diario: `archive/<YYYY>/cti-YYYY-MM-DD_HHmm.md` y `.json`.
+   - **Nunca toca `main` ni desencadena despliegues de producción en Vercel.** Para evitar builds de preview innecesarios en Vercel por pushes a `cti-reports`, puedes excluir esa rama en la configuración de Preview Deployments del proyecto (o ignorarla en Vercel Git settings).
+3. También sube los ficheros como artefacto descargable de la ejecución (`cti-report-<run_id>`).
+
+> **Aviso sobre IOCs:** las subredes `/24` en los informes son solo orientativas y defanged (`185[.]210[.]18[.]0/24`). **No las uses como reglas de bloqueo en firewall** porque bloquearías a usuarios legítimos de ese rango; úsalas solo para correlación y análisis.

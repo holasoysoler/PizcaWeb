@@ -21,6 +21,10 @@
   ],
   "functions": {
     "api/public-feed.js": { "maxDuration": 10 },
-    "api/hp-logs.js": { "maxDuration": 10 }
+    "api/hp-logs.js": { "maxDuration": 10 },
+    "api/cti-report.js": { "maxDuration": 15 }
+  },
+  "git": {
+    "deploymentEnabled": { "cti-reports": false }
   }
 }

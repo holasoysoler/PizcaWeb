@@ -4,3 +4,4 @@ handoff/
 .DS_Store
 .omp/
 node_modules/
+/reports/
