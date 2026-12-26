@@ -1,0 +1,27 @@
+.pxb-card {
+  box-sizing: border-box;
+  background: transparent;
+  padding: 0;
+}
+
+.pxb-in {
+  position: relative;
+  background: transparent;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.pxb-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pxb-cv {
+  display: block;
+  width: 276px;
+  height: 204px;
+  max-width: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
