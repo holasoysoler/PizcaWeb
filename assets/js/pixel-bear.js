@@ -233,24 +233,12 @@
       }
     }
 
-    function drawPixelBorder() {
-      // 2px amber pixel-art frame with connected stepped corners in virtual pixels.
+    function clearBuffer() {
       buf.fill(0);
-      for (var y = 0; y < H; y++) {
-        for (var x = 0; x < W; x++) {
-          var inOuter = (x + y) >= 4 && ((W - 1 - x) + y) >= 4 &&
-                        (x + (H - 1 - y)) >= 4 && ((W - 1 - x) + (H - 1 - y)) >= 4;
-          if (!inOuter) continue;
-          var inInner = x >= 2 && x <= W - 3 && y >= 2 && y <= H - 3 &&
-                        ((x - 2) + (y - 2)) >= 2 && ((W - 3 - x) + (y - 2)) >= 2 &&
-                        ((x - 2) + (H - 3 - y)) >= 2 && ((W - 3 - x) + (H - 3 - y)) >= 2;
-          if (!inInner) buf[y * W + x] = T_AMBER;
-        }
-      }
     }
 
     function drawScene(t) {
-      drawPixelBorder();
+      clearBuffer();
 
       // Warm pixel-dithered honey/lantern glow behind the bear.
       for (var gy = 0; gy < SH; gy++) {
