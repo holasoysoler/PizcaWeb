@@ -79,6 +79,7 @@ test('Path classification and real-site pass-through protection', () => {
   assert.equal(isRealSitePath('GET', '/assets/css/ledger.css'), true);
   assert.equal(isRealSitePath('GET', '/robots.txt'), true);
   assert.equal(isRealSitePath('GET', '/security.html'), true);
+  assert.equal(isRealSitePath('GET', '/reports.html'), true);
   assert.equal(isRealSitePath('GET', '/api/public-feed'), true);
   assert.equal(isRealSitePath('GET', '/.env'), false);
   assert.equal(isRealSitePath('GET', '/.git/config'), false);

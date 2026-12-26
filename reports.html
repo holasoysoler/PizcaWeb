@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Informes CTI · Pablo Soler — Cybersecurity</title>
+  <meta name="description" content="Informes CTI automáticos del honeypot defensivo de pizca.me: actividad de agentes como ARTEX, señuelos, reúso de honeytokens, MITRE ATT&CK e IOCs enmascarados (TLP:CLEAR).">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#131518">
+  <link rel="canonical" href="https://www.pizca.me/reports.html">
+  <link rel="icon" href="/assets/img/favicon.svg?v=1" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/ledger.css?v=6">
+  <link rel="stylesheet" href="/assets/css/reports.css?v=1">
+</head>
+<body>
+  <a class="skip" href="#rpMain" data-rp="skipLink">Saltar al informe</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand-block">
+        <a class="brand" href="/">Pablo Soler</a>
+        <span class="brand-sub">Cybersecurity</span>
+      </div>
+      <nav class="topnav rp-topnav" aria-label="Principal">
+        <a href="/" data-rp="navHome">Inicio</a>
+        <a href="/#telemetry" data-rp="navTelemetry">Telemetría</a>
+        <a href="/reports.html" aria-current="page" data-rp="navReports">Informes</a>
+        <a href="mailto:hola@pizca.me" class="hide-md">hola@pizca.me</a>
+      </nav>
+      <div class="brand-block">
+        <button type="button" class="lang-btn" id="langToggle" aria-label="Switch to English" title="Switch to English">EN</button>
+        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span><span data-rp="pillTlp">TLP:CLEAR · EN VIVO</span></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap rp-main" id="rpMain">
+      <section class="rp-hero">
+        <p class="kicker" data-rp="kicker">INTELIGENCIA DE AMENAZAS · HONEYPOT EN VIVO · TLP:CLEAR</p>
+        <h1 data-rp="title">Informes CTI del honeypot</h1>
+        <p class="sub" data-rp="lead">Informes generados automáticamente sobre capturas reales de este dominio señuelo: perfiles de agentes autónomos (ARTEX y otros), reúso de credenciales falsas, técnica ATT&CK con evidencia e IOCs enmascarados.</p>
+        <div class="rp-links-line">
+          <a href="https://github.com/holasoysoler/PizcaWeb/tree/cti-reports" target="_blank" rel="noopener noreferrer" data-rp="archiveLink">Archivo histórico diario en GitHub (cti-reports) ↗</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <span class="t-muted" data-rp="archiveNote">Generación diaria automática · sin intervención manual</span>
+        </div>
+      </section>
+
+      <section class="access-bar" aria-label="Nivel de acceso">
+        <div class="access-status">
+          <span class="access-dot" id="accessDot" aria-hidden="true"></span>
+          <span id="accessText">Vista pública sanitizada: IDs correlacionales y horas redondeadas a la hora; hashes y comandos ocultos.</span>
+        </div>
+        <div class="access-actions">
+          <button type="button" class="btn-ghost" id="lockBtn" hidden data-rp="lockBtn">Bloquear</button>
+          <button type="button" class="btn-primary" id="openUnlockBtn" data-rp="unlockToggle">Ver informe completo</button>
+        </div>
+      </section>
+
+      <div class="unlock-panel" id="unlockPanel" hidden>
+        <form id="tokenForm" class="token-form" novalidate>
+          <label for="tokenInput" class="token-label" data-rp="tokenLabel">Token de administrador (HONEYPOT_ADMIN_TOKEN)</label>
+          <div class="token-row">
+            <input type="password" id="tokenInput" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Pega tu token aquí…" data-rp-ph="tokenPh">
+            <button type="submit" class="btn-primary" id="unlockSubmit" data-rp="unlockSubmit">Desbloquear</button>
+          </div>
+          <p class="token-hint" id="tokenHint" data-rp="tokenHint">El token se envía únicamente a /api/cti-report de este dominio mediante cabecera Authorization y se recuerda solo en esta pestaña (sessionStorage). Nunca se incluye en URLs ni en almacenamiento permanente.</p>
+          <p class="token-error" id="unlockError" role="alert" hidden></p>
+        </form>
+      </div>
+
+      <div class="controls-bar">
+        <div class="range-group" role="group" aria-label="Ventana temporal" id="rangeGroup">
+          <button type="button" data-days="1">24 h</button>
+          <button type="button" data-days="7" class="active">7 d</button>
+          <button type="button" data-days="30">30 d</button>
+        </div>
+        <div class="controls-right">
+          <button type="button" class="btn-ghost" id="refreshBtn" data-rp="refresh">Actualizar</button>
+          <button type="button" class="btn-ghost" id="dlMdBtn">.md ↓</button>
+          <button type="button" class="btn-ghost" id="dlJsonBtn">.json ↓</button>
+        </div>
+      </div>
+
+      <div class="window-line" id="windowMeta" aria-live="polite"></div>
+      <p class="load-status" id="loadStatus" role="status"></p>
+
+      <nav class="toc-pills" aria-label="Secciones del informe" id="tocPills">
+        <a href="#sec-summary" data-rp="tocSummary">Resumen</a>
+        <a href="#sec-traps" data-rp="tocTraps">Señuelos y clientes</a>
+        <a href="#sec-actors" data-rp="tocActors">Actores</a>
+        <a href="#sec-incidents" data-rp="tocIncidents">Canary y Docker</a>
+        <a href="#sec-mitre" data-rp="tocMitre">MITRE ATT&amp;CK</a>
+        <a href="#sec-iocs" data-rp="tocIocs">IOCs</a>
+      </nav>
+
+      <div id="reportRoot">
+        <noscript>
+          <p class="noscript-note">Esta vista interactiva necesita JavaScript para cargar el informe. Puedes leer el último informe diario generado en Markdown en <a href="https://github.com/holasoysoler/PizcaWeb/blob/cti-reports/latest.md">latest.md (GitHub)</a>.</p>
+        </noscript>
+      </div>
+
+      <footer class="foot">
+        <span data-rp="footerNote">Pablo Soler · Cybersecurity · Informes TLP:CLEAR generados automáticamente</span>
+        <div class="foot-links">
+          <a href="/" data-rp="navHome">Inicio</a>
+          <a href="https://github.com/holasoysoler/PizcaWeb/tree/cti-reports" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="/security.html" data-rp="footerPolicy">Política</a>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script src="/assets/js/reports.js?v=1" defer></script>
+</body>
+</html>

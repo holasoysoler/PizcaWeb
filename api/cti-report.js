@@ -57,6 +57,7 @@ export default async function handler(req, res) {
       lang,
     });
 
+    data.meta.access = 'full';
     const body = format === 'json' ? JSON.stringify(data) : renderCtiMarkdown(data);
     res.statusCode = 200;
     res.setHeader('Content-Type', format === 'json' ? 'application/json; charset=utf-8' : 'text/markdown; charset=utf-8');
