@@ -27,9 +27,9 @@
   <link rel="me" href="https://www.linkedin.com/in/pablo-soler-540a4931/">
   <link rel="preload" href="/assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/JetBrainsMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/ledger.css?v=6">
+  <link rel="stylesheet" href="/assets/css/ledger.css?v=7">
   <link rel="stylesheet" href="/assets/css/pixel-bear.css?v=3">
-  <script src="/assets/js/ledger.js?v=5" defer></script>
+  <script src="/assets/js/ledger.js?v=6" defer></script>
   <script src="/assets/js/pixel-bear.js?v=9" defer></script>
 </head>
 <body>
@@ -168,7 +168,7 @@
       </div>
 
       <div class="grid-sub">
-        <section class="card" aria-labelledby="heatTitle">
+        <section class="card card-heat" aria-labelledby="heatTitle">
           <div class="card-head">
             <div>
               <h2 id="heatTitle" data-i18n="heatTitle">Ritmo de ataques · día × hora (UTC)</h2>
@@ -182,11 +182,11 @@
             <span data-i18n="heatTz">UTC · lun–dom</span>
             <span class="heat-scale">
               <span data-i18n="heatLow">baja</span>
-              <i style="background: rgba(169,196,184,0.12)"></i>
-              <i style="background: rgba(169,196,184,0.32)"></i>
-              <i style="background: rgba(169,196,184,0.55)"></i>
-              <i style="background: rgba(169,196,184,0.8)"></i>
-              <i style="background: rgba(169,196,184,1)"></i>
+              <i class="hs-1" aria-hidden="true"></i>
+              <i class="hs-2" aria-hidden="true"></i>
+              <i class="hs-3" aria-hidden="true"></i>
+              <i class="hs-4" aria-hidden="true"></i>
+              <i class="hs-5" aria-hidden="true"></i>
               <span data-i18n="heatHigh">alta</span>
             </span>
           </div>

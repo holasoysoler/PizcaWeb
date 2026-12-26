@@ -534,9 +534,8 @@
         var v = Number(row[c]);
         if (!isFinite(v)) v = 0;
         v = Math.max(0, Math.min(100, v));
-        var cell = el('span', 'heat-cell');
-        var alpha = v <= 0 ? 0.06 : 0.14 + (v / 100) * 0.84;
-        cell.style.background = 'rgba(169, 196, 184, ' + alpha.toFixed(3) + ')';
+        var tier = v <= 0 ? 0 : v <= 20 ? 1 : v <= 40 ? 2 : v <= 60 ? 3 : v <= 85 ? 4 : 5;
+        var cell = el('span', 'heat-cell hs-' + tier);
         cell.setAttribute('title', daysFull[r] + ' ' + String(c).padStart(2, '0') + ':00 UTC · ' + Math.round(v));
         wrap.appendChild(cell);
       }
