@@ -20,7 +20,8 @@ export function startMockUpstash() {
     const cmd = String(args[0]).toUpperCase();
     const a = args.slice(1).map(String);
     switch (cmd) {
-      case 'GET': return strings.get(a[0]) ?? null;
+      case 'GET': return alive(a[0]) ? (strings.get(a[0]) ?? null) : null;
+      case 'MGET': return a.map(k => (alive(k) ? (strings.get(k) ?? null) : null));
       case 'SET': {
         if (a[2] && a[2].toUpperCase() === 'NX' && strings.has(a[0])) return null;
         strings.set(a[0], a[1]);

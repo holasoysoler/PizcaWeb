@@ -640,8 +640,6 @@
 
       var tdGeo = el('td');
       tdGeo.appendChild(el('span', 'cc-tag', r.cc || '--'));
-      tdGeo.appendChild(document.createTextNode(' '));
-      tdGeo.appendChild(el('span', 't-muted', r.asn || ''));
       tr.appendChild(tdGeo);
 
       var tdUa = el('td');
@@ -873,7 +871,7 @@
       var ts = new Date(Date.now() - offsetSec * 1000);
       var isCanary = rand() < 0.08;
       return {
-        time: utcClock(ts),
+        time: utcClock(ts).slice(0, 5),
         ip: origin.ip,
         cc: origin.cc,
         asn: origin.asn,

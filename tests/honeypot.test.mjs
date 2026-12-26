@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import { classifyPath, identifyClient, scoreRequest, isRealSitePath } from '../lib/honeypot/detect.mjs';
 import { envDecoy, gitDecoy, mazePage, dockerDecoy } from '../lib/honeypot/decoys.mjs';
 import { MemoryStore, UpstashRestStore, setStoreForTests, getStore } from '../lib/honeypot/store.mjs';
-import { handleHoneypot, buildPublicFeed, buildAdminLogs } from '../lib/honeypot/handler.mjs';
+import { handleHoneypot, buildPublicFeed, buildAdminLogs, invalidateFeedCache } from '../lib/honeypot/handler.mjs';
 import { startMockUpstash } from './mock-upstash.mjs';
 import { startServer } from '../scripts/dev-server.mjs';
 import middleware from '../middleware.js';
@@ -109,13 +109,24 @@ test('Decoys are inert, escape HTML and embed tokens/origin', () => {
 test('UpstashRestStore works over HTTP pipeline and falls back to mirror on outage', async () => {
   const mock = await startMockUpstash();
   try {
-    const store = new UpstashRestStore({ url: mock.url, token: 'test-token' });
+    const sentCmds = [];
+    const fetchImpl = async (url, init) => {
+      const b = JSON.parse(init.body);
+      for (const cmd of (Array.isArray(b[0]) ? b : [b])) sentCmds.push(cmd);
+      return fetch(url, init);
+    };
+    const store = new UpstashRestStore({ url: mock.url, token: 'test-token', fetchImpl });
     const now = Date.now();
     await store.putToken('abcdef0123456789abcdef', { ipHash: 'hash1', sourceTrap: 'env' });
     assert.ok(await store.getToken('abcdef0123456789abcdef'));
     const found = await store.findTokensInText('DB_PASSWORD=px_abcdef012345_xyz');
     assert.equal(found.length, 1);
     assert.equal(found[0].token, 'abcdef0123456789abcdef');
+    const fullFound = await store.findTokensInText('token abcdef0123456789abcdef');
+    assert.equal(fullFound.length, 1);
+    assert.ok(!sentCmds.some(c => String(c[0]).toUpperCase() === 'HSET' && c[1] === 'hp:tokmap'), 'no unbounded hp:tokmap hash writes');
+    assert.ok(sentCmds.some(c => c[0] === 'SET' && String(c[1]).startsWith('hp:tag:') && c[c.length - 2] === 'EX' && c[c.length - 1] === '2592000'), 'tag keys use 30d TTL');
+    assert.ok(sentCmds.some(c => String(c[0]).toUpperCase() === 'MGET'), 'token lookup uses MGET');
 
     await store.saveIpState('hash1', { baselineAt: now, baitUAs: { 'env:/.env': ['artex-recon'] }, hits: 2, recentTs: [now], docker: null });
     const st = await store.getIpState('hash1');
@@ -148,6 +159,32 @@ test('UpstashRestStore works over HTTP pipeline and falls back to mirror on outa
   } finally {
     await mock.close().catch(() => {});
   }
+});
+
+test('Public feed 8s cache prevents repeated Upstash aggregation calls', async () => {
+  invalidateFeedCache();
+  let calls = 0;
+  const base = new MemoryStore();
+  const countingStore = { getAggregates: async () => { calls++; return base.getAggregates(); } };
+  await buildPublicFeed(countingStore);
+  await buildPublicFeed(countingStore);
+  assert.equal(calls, 1, 'second call within 8s served from instance cache');
+  await buildPublicFeed(countingStore, { forceFresh: true });
+  assert.equal(calls, 2, 'forceFresh bypasses cache');
+  invalidateFeedCache();
+});
+
+test('displayPath masks 22-character canary tokens in public paths', async () => {
+  const store = new MemoryStore();
+  const tok22 = 'abcdef0123456789abcdef';
+  const out = await handleHoneypot({
+    method: 'GET', pathname: `/ops-backup/${tok22}/`, ip: '198.51.100.14', store, noDelay: true, nowMs: 1700000000000,
+  });
+  assert.equal(out.status, 200);
+  const feed = await buildPublicFeed(store, { forceFresh: true });
+  const row = feed.captures.find(c => c.path.includes('…') || c.path.includes('ops-backup'));
+  assert.ok(row, 'capture recorded');
+  assert.ok(!feed.captures.some(c => c.path.includes(tok22)), '22-char token masked in public path');
 });
 
 test('Vercel middleware intercepts decoys and passes real routes to next()', async () => {
@@ -280,6 +317,16 @@ test('Full HTTP end-to-end against local server (Vercel-equivalent routing + rea
   assert.ok(lines.length >= 5);
   for (const l of lines) JSON.parse(l); // throws if any line isn't valid JSON
   assert.ok(!logs.text.includes(ipA));
+  assert.ok(String(logs.headers['x-content-type-options'] || '').toLowerCase() === 'nosniff');
+
+  // Public feed method hardening + instance cache safe under POST flood
+  for (const m of ['POST', 'PUT', 'PATCH', 'DELETE']) {
+    const r = await rawHttp({ port, path: '/api/public-feed?cb=' + Math.random(), method: m, body: 'x=1' });
+    assert.equal(r.status, 405, `${m} /api/public-feed must return 405`);
+    assert.equal(r.headers.allow, 'GET, HEAD');
+  }
+  const head = await rawHttp({ port, path: '/api/public-feed', method: 'HEAD' });
+  assert.equal(head.status, 200);
 });
 
 test('Admin logs refuse to run when token is not configured', async () => {
