@@ -12,7 +12,8 @@
 
   // Scene is authored in 88x64 coordinates inside a 2px native pixel-art border.
   var SW = 88, SH = 64, OX = 2, OY = 2;
-  var W = SW + OX * 2, H = SH + OY * 2, SCALE = 3; // 92x68 virtual -> 276x204 CSS px
+  var W = SW + OX * 2, H = SH + OY * 2, SCALE = 2; // 92x68 virtual -> 184x136 CSS px (integer 2x pixels)
+  var activeSlot = null, activeCanvas = null, anchorBounds = null;
   var BAYER = [[0.125, 0.625], [0.875, 0.375]];
 
   function mountPixelBear(slot) {
@@ -381,6 +382,10 @@
 
     var tick = 0;
     drawScene(tick);
+    activeSlot = slot;
+    activeCanvas = canvas;
+    anchorBounds = computeAnchorBounds(canvas);
+    scheduleAlign();
 
     function loopFn() {
       if (document.hidden) return;
@@ -401,6 +406,88 @@
     };
     if (!reduceMotion) document.addEventListener('visibilitychange', onVis);
   }
+
+  function findWordRect(sub, word) {
+    var text = sub.textContent || '';
+    var idx = text.indexOf(word);
+    if (idx < 0) return null;
+    var walker = document.createTreeWalker(sub, NodeFilter.SHOW_TEXT);
+    var node, rem = idx;
+    while ((node = walker.nextNode())) {
+      if (rem <= node.textContent.length) {
+        var rg = document.createRange();
+        rg.setStart(node, rem);
+        rg.setEnd(node, rem + word.length);
+        return rg.getBoundingClientRect();
+      }
+      rem -= node.textContent.length;
+    }
+    return null;
+  }
+
+  // Exact frame-0 silhouette bounds (ground/grass bottom row is static across all animation ticks).
+  function computeAnchorBounds(canvas) {
+    var d = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+    var minY = -1, maxY = -1, leftOnMaxY = 0;
+    for (var y = 0; y < canvas.height; y++) {
+      for (var x = 0; x < canvas.width; x++) {
+        if (d[(y * canvas.width + x) * 4 + 3] > 0) {
+          if (minY < 0) minY = y;
+          if (y > maxY) { maxY = y; leftOnMaxY = x; }
+          break;
+        }
+      }
+    }
+    if (minY < 0) { minY = 0; maxY = canvas.height - 1; }
+    return { topRow: Math.max(0, minY - 4), bottomRow: maxY, leftOnBottom: leftOnMaxY };
+  }
+
+  function alignBearToHow() {
+    var slot = activeSlot, canvas = activeCanvas, b = anchorBounds;
+    if (!slot || !canvas || !b || !canvas.isConnected) return;
+    slot.style.position = 'relative';
+    slot.style.left = '0px';
+    slot.style.top = '0px';
+    slot.style.marginBottom = '0px';
+    if (window.innerWidth <= 1120 || document.documentElement.lang !== 'en') return;
+    var sub = document.querySelector('.hero-sub');
+    if (!sub) return;
+    var how = findWordRect(sub, 'how');
+    if (!how) return;
+
+    var full = document.createRange();
+    full.selectNodeContents(sub);
+    var rects = full.getClientRects();
+    var maxTextBottom = how.bottom;
+    for (var i = 0; i < rects.length; i++) {
+      if (rects[i].width > 2) maxTextBottom = Math.max(maxTextBottom, rects[i].bottom);
+    }
+
+    // Bottom-left pixel (corner of bottom-left silhouette band) sits exactly under how.left.
+    var cr = canvas.getBoundingClientRect();
+    var scale = cr.width / canvas.width;
+    var boxLeftTarget = how.left - b.leftOnBottom * scale;
+    var boxTopTarget = (maxTextBottom + 12) - b.topRow * scale;
+    var dx = boxLeftTarget - cr.left;
+    var dy = boxTopTarget - cr.top;
+    slot.style.left = (Math.round(dx * 100) / 100) + 'px';
+    slot.style.top = (Math.round(dy * 100) / 100) + 'px';
+    // Grow hero below bear so it never crosses the hero bottom rule.
+    slot.style.marginBottom = (Math.max(0, dy + 10)) + 'px';
+  }
+
+  var alignTimer = null;
+  function scheduleAlign() {
+    clearTimeout(alignTimer);
+    alignTimer = setTimeout(alignBearToHow, 60);
+    requestAnimationFrame(function () { setTimeout(alignBearToHow, 0); });
+  }
+
+  window.addEventListener('resize', scheduleAlign);
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('#langToggle')) setTimeout(alignBearToHow, 30);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(alignBearToHow, 20); });
 
   var el = document.getElementById('heroBear');
   if (el) mountPixelBear(el);

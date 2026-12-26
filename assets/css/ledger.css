@@ -223,7 +223,7 @@ a:hover { color: var(--sage); }
 /* Hero */
 .hero {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 20px;
   padding: 42px 0 30px;
   border-bottom: 1px solid var(--rule);
