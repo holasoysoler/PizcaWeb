@@ -1,5 +1,6 @@
 import http from 'node:http';
 import fs from 'node:fs/promises';
+import fsSync from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,6 +12,19 @@ import hpLogsHandler from '../api/hp-logs.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 function safeDecode(p) { try { return decodeURIComponent(p); } catch { return p; } }
+
+// Mirror vercel.json response headers locally so CSP and security headers match production.
+const VERCEL_HEADER_RULES = (() => {
+  try { return JSON.parse(fsSync.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')).headers || []; }
+  catch { return []; }
+})();
+function applyVercelHeaders(res, pathname) {
+  for (const rule of VERCEL_HEADER_RULES) {
+    if (rule.source === '/(.*)' || (rule.source === '/assets/(.*)' && pathname.startsWith('/assets/'))) {
+      for (const h of rule.headers || []) res.setHeader(h.key, h.value);
+    }
+  }
+}
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json',
@@ -44,7 +58,7 @@ export async function startServer({ port = Number(process.env.PORT || 4173), hos
             const data = await fs.readFile(full);
             res.statusCode = 200;
             res.setHeader('Content-Type', MIME[path.extname(full)] || 'application/octet-stream');
-            res.setHeader('X-Content-Type-Options', 'nosniff');
+            applyVercelHeaders(res, pathname);
             res.end(req.method === 'HEAD' ? undefined : data);
             return;
           } catch { /* fall through */ }
@@ -82,6 +96,7 @@ export async function startServer({ port = Number(process.env.PORT || 4173), hos
       headers, bodyText, ip, country: headers['x-vercel-ip-country'] || '', asn: '', origin, store: getStore(),
     });
     res.statusCode = out.status;
+    applyVercelHeaders(res, u.pathname);
     for (const [k, v] of Object.entries(out.headers)) res.setHeader(k, v);
     res.end(out.body);
   }

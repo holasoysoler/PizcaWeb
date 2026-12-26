@@ -1,6 +1,12 @@
 (function () {
   'use strict';
 
+  try {
+    var earlyQ = new URLSearchParams(location.search).get('lang');
+    var earlyLang = earlyQ === 'en' || earlyQ === 'es' ? earlyQ : localStorage.getItem('pizca.lang');
+    if (earlyLang === 'en') document.documentElement.lang = 'en';
+  } catch (e) {}
+
   var POLL_MS = 15000;
   var DEMO_POLL_MS = 3000;
   var SVG_NS = 'http://www.w3.org/2000/svg';
@@ -83,7 +89,7 @@
       capEmpty: 'Sin capturas registradas todavía.',
       thUtc: 'UTC',
       thIp: 'IP origen',
-      thCountry: 'País / ASN',
+      thCountry: 'País',
       thClient: 'Cliente detectado',
       thPath: 'Señuelo alcanzado',
       thScore: 'Puntuación',
@@ -92,6 +98,8 @@
       methodLabel: 'Método:',
       methodText: 'Recoger. Verificar. Correlacionar. Atribuir — o decir que no se puede.',
       footerNote: 'Pablo Soler · Cybersecurity · España / remoto',
+      footerPolicy: 'Política',
+      privacyNote: 'Privacidad y retención: solo se registran peticiones a señuelos. Mostramos las últimas 12 capturas con la IP truncada en el último octeto, hora al minuto, país y User-Agent simplificado, sin cookies. El registro operativo conserva hasta 200 eventos y los hashes diarios de IP expiran a los 35 días. Las credenciales mostradas son falsas.',
       syncConnecting: 'Conectando con la telemetría en vivo…',
       syncLive: function (t) { return 'Telemetría en vivo · sync ' + t + ' UTC'; },
       syncAgo: function (s) { return 'última sync hace ' + s + 's · reintentando…'; },
@@ -153,7 +161,7 @@
       capEmpty: 'No captures recorded yet.',
       thUtc: 'UTC',
       thIp: 'Source IP',
-      thCountry: 'Country / ASN',
+      thCountry: 'Country',
       thClient: 'Detected client',
       thPath: 'Decoy reached',
       thScore: 'Score',
@@ -162,6 +170,8 @@
       methodLabel: 'Method:',
       methodText: 'Collect it. Verify it. Correlate it. Attribute it — or say you cannot.',
       footerNote: 'Pablo Soler · Cybersecurity · Spain / remote',
+      footerPolicy: 'Policy',
+      privacyNote: 'Privacy & retention: we only log requests to decoys. We show the latest 12 captures with the last IP octet masked, minute-level timestamps, country and simplified User-Agent, with no cookies. Operational logs keep up to 200 events and daily IP hashes expire after 35 days. Displayed credentials are fake.',
       syncConnecting: 'Connecting to live telemetry…',
       syncLive: function (t) { return 'Live telemetry · synced ' + t + ' UTC'; },
       syncAgo: function (s) { return 'last sync ' + s + 's ago · retrying…'; },

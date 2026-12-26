@@ -963,6 +963,15 @@ tr.row-new {
   animation: rowFlash 1.6s ease-out 1;
 }
 
+.privacy-note {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 14px 4px 4px;
+  max-width: 1120px;
+}
+
 .method-line {
   margin: 34px 0 24px;
   padding: 14px 0;

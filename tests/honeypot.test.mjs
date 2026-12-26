@@ -78,6 +78,7 @@ test('Path classification and real-site pass-through protection', () => {
   assert.equal(isRealSitePath('POST', '/'), false);
   assert.equal(isRealSitePath('GET', '/assets/css/ledger.css'), true);
   assert.equal(isRealSitePath('GET', '/robots.txt'), true);
+  assert.equal(isRealSitePath('GET', '/security.html'), true);
   assert.equal(isRealSitePath('GET', '/api/public-feed'), true);
   assert.equal(isRealSitePath('GET', '/.env'), false);
   assert.equal(isRealSitePath('GET', '/.git/config'), false);
@@ -249,6 +250,22 @@ test('Full HTTP end-to-end against local server (Vercel-equivalent routing + rea
   assert.equal(feed.traps.length, 7);
   assert.equal(feed.heatmap.length, 7);
   assert.ok(feed.captures.some(c => c.outcome === 'HONEYTOKEN'));
+  for (const c of feed.captures) {
+    assert.ok(!('asn' in c), 'public feed must not include ASN');
+    assert.match(c.time, /^\d{2}:\d{2}$/, 'public feed timestamps rounded to minute');
+  }
+
+  // Security headers & policy page package checks
+  const homeHeaders = await rawHttp({ port, path: '/' });
+  assert.ok((homeHeaders.headers['content-security-policy'] || '').includes("script-src 'self'"));
+  assert.ok(!(homeHeaders.headers['content-security-policy'] || '').includes('nonce'));
+  const htmlOnDisk = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  for (const m of htmlOnDisk.matchAll(/<script\b[^>]*>/gi)) assert.ok(/src=/.test(m[0]), 'no inline <script> blocks');
+  const secPage = await rawHttp({ port, path: '/security.html' });
+  assert.equal(secPage.status, 200);
+  assert.ok(secPage.text.includes('honeypot'));
+  const stTxt = await rawHttp({ port, path: '/.well-known/security.txt' });
+  assert.ok(stTxt.text.includes('Policy: https://www.pizca.me/security.html'));
   for (const fullIp of [ipA, '127.77.88.99', '127.99.88.77', dIp]) {
     assert.ok(!feedRes.text.includes(fullIp), `full IP leaked in public feed: ${fullIp}`);
   }
