@@ -118,3 +118,28 @@ El workflow **CTI Report** corre a diario a las **07:23 UTC** (cron gratuito de 
 3. También sube los ficheros como artefacto descargable de la ejecución (`cti-report-<run_id>`).
 
 > **Aviso sobre IOCs:** las subredes `/24` en los informes son solo orientativas y defanged (`185[.]210[.]18[.]0/24`). **No las uses como reglas de bloqueo en firewall** porque bloquearías a usuarios legítimos de ese rango; úsalas solo para correlación y análisis.
+
+## Honeypot para el ecosistema de infostealers (defensivo, 100 % inerte)
+
+Captura la fase de **consumo y monetización de credenciales robadas** (validación de claves, credential stuffing y reúso de cookies de sesión), sin alojar malware, páginas ClickFix, phishing ni C2:
+
+- **A · Claves AWS canary (Canarytokens):** pool de 8 claves miel de IAM gestionado por `canarytokens.org` guardado en Upstash (`hp:aws_pool`), **nunca en git** (evita push protection y exposición en repositorio). Se asignan en `.env` y `/.aws/credentials` por fuente/día. Si alguien las valida contra AWS (`sts:GetCallerIdentity` o APIs), Canarytokens llama por webhook a `POST /api/canary-aws` (validado contra membresía del pool + clave asignada en `hp:tok:<token>` y deduplicado por reintentos) y se registra como `HONEYTOKEN` (`aws_canary_key_used`).
+- **B · Sensor de credential stuffing:** detecta patrones en POST a logins (form, JSON, multipart y `xmlrpc.php` `system.multicall`) distinguiendo *combo lists* (muchas cuentas), *password spraying* y pares credencial reutilizados desde varias IPs. **Privacidad RGPD:** las contraseñas y emails jamás se guardan en claro (ni en eventos ni en logs NDJSON de admin); solo se guardan huellas HMAC con sal rotativa diaria (`HONEYPOT_SECRET` + día UTC, irrecuperables a las 24 h) y dominios. El `detail` de POST de login pasa a ser un resumen estructurado sin claves; los POST no-login conservan `detail` sanitizado en el endpoint privado.
+- **C · Honey-cookies de sesión:** todo POST a login recibe una cookie `session_id` miel única. Si vuelve desde otra IP o User-Agent se registra `session_cookie_replay` (robo/inyección de sesión) y se sirve un panel interno HTML inerte. Además la búsqueda de honeytokens se amplió a cabeceras `Authorization` (incluyendo Basic decodificado), cookies y campos base64 (`auth` de Docker, `Pass` de FileZilla).
+- **D · Señuelos de ficheros típicos:** `/.aws/credentials`, `/.kube/config`, `/.docker/config.json` y `sitemanager.xml` (FileZilla) con tokens miel, más entradas adicionales en `robots.txt` (`Disallow`).
+
+Estos datos se publican en el informe CTI JSON (sección `infostealer`), en el Markdown (tabla dedicada con nota de privacidad), en las técnicas MITRE `T1110.004` (Credential Stuffing), `T1110.003` (Password Spraying) y `T1539` (Steal Web Session Cookie, solo cuando hay evidencia > 0) y en una sección propia en `https://www.pizca.me/reports.html` (métricas y dominios en público; huellas de correlación solo al desbloquear con token).
+
+### Gestión del pool AWS canary
+
+```bash
+# Regenerar 8 claves nuevas en canarytokens.org y guardarlas en Upstash (sin escribir en git):
+npm run canary:aws-pool -- --count 8
+
+# Subir un pool JSON previamente generado desde fichero local:
+npm run canary:aws-pool -- --upload /ruta/local/pool.json
+```
+
+- Requiere `HONEYPOT_ADMIN_TOKEN` (en variable de entorno o `~/.config/pizca-honeypot.env`).
+- Endpoint admin `api/canary-pool.js` protegido con el mismo token (`PUT`/`POST` para guardar, `GET` resumen sin `secretAccessKey`, `DELETE` para vaciar). `POST /api/canary-aws` es público únicamente para recibir webhooks de Canarytokens y solo registra alertas cuyo `token` pertenezca al pool y haya sido asignado a un visitante.
+- Los `auth_token` de gestión de Canarytokens quedan guardados localmente en `~/.config/pizca-canary-aws-manage.json` (`chmod 600`), fuera del repositorio.
