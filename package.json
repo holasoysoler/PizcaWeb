@@ -1,24 +1,18 @@
 {
   "name": "pizcaweb",
-  "version": "1.0.0",
-  "description": "A single-page, dependency-free site for **Pablo Soler** — **OSINT, SIGINT and cyber threat intelligence**: open-source investigation, radio and satellite signal collection, and threat reporting. Dark graphite, one accent, hairline rules, and a work list that expands in place.",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/holasoysoler/PizcaWeb.git"
-  },
-  "keywords": [],
-  "type": "module",
-  "bugs": {
-    "url": "https://github.com/holasoysoler/PizcaWeb/issues"
-  },
-  "homepage": "https://github.com/holasoysoler/PizcaWeb#readme",
+  "version": "2.0.0",
+  "description": "Pablo Soler — Intel Ledger personal landing and defensive ARTEX honeypot on Vercel",
   "private": true,
-  "devDependencies": {
-    "@tanstack/oracles": "^0.0.1",
-    "fast-check": "^4.11.0",
-    "vitest": "^5.1.2"
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check middleware.js && node --check api/public-feed.js && node --check api/hp-logs.js"
+  },
+  "dependencies": {
+    "@vercel/functions": "^4.0.8"
   }
 }

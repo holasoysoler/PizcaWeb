@@ -1,164 +1,343 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Pablo Soler — OSINT, SIGINT &amp; CTI</title>
-  <meta name="description" content="Pablo Soler — OSINT, SIGINT and cyber threat intelligence. Radio and satellite signal collection, open-source investigation, verification and threat reporting.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pablo Soler — Intel Ledger · Sensor CTI</title>
+  <meta name="description" content="Pablo Soler — OSINT, SIGINT y CTI. Telemetría en vivo de un honeypot defensivo en pizca.me: señuelos inertes, honeytokens y agentes autónomos detectados.">
   <meta name="author" content="Pablo Soler">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#131518">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://www.pizca.me/">
-  <link rel="alternate" hreflang="en" href="https://www.pizca.me/?lang=en">
-  <link rel="alternate" hreflang="es" href="https://www.pizca.me/?lang=es">
-
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="pizca.sec">
-  <meta property="og:title" content="Pablo Soler — OSINT, SIGINT &amp; CTI">
-  <meta property="og:description" content="OSINT, SIGINT and cyber threat intelligence: signals, sources and attribution, with the reasoning left in.">
+  <meta property="og:site_name" content="pizca.me">
+  <meta property="og:title" content="Pablo Soler — Intel Ledger · Sensor CTI">
+  <meta property="og:description" content="OSINT, SIGINT y CTI. Telemetría en vivo de un honeypot defensivo: señuelos inertes, honeytokens y agentes autónomos detectados.">
   <meta property="og:url" content="https://www.pizca.me/">
-  <meta property="og:image" content="https://www.pizca.me/assets/img/og.png?v=12">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Pablo Soler — OSINT, SIGINT and CTI">
+  <meta property="og:image" content="https://www.pizca.me/assets/img/og.png?v=1">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pablo Soler — OSINT, SIGINT &amp; CTI">
-  <meta name="twitter:description" content="OSINT, SIGINT and cyber threat intelligence: signals, sources and attribution, with the reasoning left in.">
-  <meta name="twitter:image" content="https://www.pizca.me/assets/img/og.png?v=12">
-  <meta name="twitter:creator" content="@holasoysoler">
-
-  <link rel="icon" href="assets/img/favicon.svg?v=8" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=8">
-  <link rel="manifest" href="site.webmanifest?v=10">
-  <link rel="me" href="https://www.linkedin.com/in/pablo-soler-540a4931/">
+  <meta name="twitter:title" content="Pablo Soler — Intel Ledger · Sensor CTI">
+  <meta name="twitter:description" content="OSINT, SIGINT y CTI. Telemetría en vivo de un honeypot defensivo en pizca.me.">
+  <meta name="twitter:image" content="https://www.pizca.me/assets/img/og.png?v=1">
+  <link rel="icon" href="/assets/img/favicon.svg?v=1" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="me" href="https://github.com/holasoysoler">
-
-  <link rel="preload" href="assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/JetBrainsMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
-  <script>document.documentElement.classList.replace("no-js","js");</script>
-  <link rel="stylesheet" href="assets/css/site.css?v=17">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Pablo Soler",
-    "alternateName": ["soler", "pizca"],
-    "url": "https://www.pizca.me/",
-    "email": "mailto:hola@pizca.me",
-    "jobTitle": "OSINT · SIGINT · CTI Analyst",
-    "description": "OSINT, SIGINT and cyber threat intelligence: radio and satellite signal collection, open-source investigation, verification and threat reporting.",
-    "address": {
-      "@type": "PostalAddress",
-      "addressCountry": "ES"
-    },
-    "sameAs": [
-      "https://www.linkedin.com/in/pablo-soler-540a4931/",
-      "https://github.com/holasoysoler"
-    ],
-    "knowsAbout": ["OSINT", "SIGINT", "CTI", "RTL-SDR", "ADS-B", "AIS", "Radiosondes", "Satellite Imagery", "Geolocation", "Verification", "Infrastructure Mapping", "Threat Intelligence", "ATT&CK", "IOC Analysis", "Technical Writing"]
-  }
+  <link rel="me" href="https://www.linkedin.com/in/pablo-soler-540a4931/">
+  <link rel="preload" href="/assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/JetBrainsMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/ledger.css?v=1">
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        var l = q === 'en' || q === 'es' ? q : localStorage.getItem('pizca.lang');
+        if (l === 'en') document.documentElement.lang = 'en';
+      } catch (e) {}
+    })();
   </script>
+  <script src="/assets/js/ledger.js?v=1" defer></script>
 </head>
 <body>
-  <a class="skip" href="#work">Skip to work</a>
+  <a class="skip" href="#telemetry" data-i18n="skipLink">Saltar a telemetría</a>
 
-  <div class="page">
-    <header class="topbar">
-      <a class="topbar__brand" href="/">pizca.sec</a>
-      <div class="topbar__right">
-        <span id="topRight">hola@pizca.me · Spain</span>
-        <button class="lang" id="langBtn" type="button" aria-label="Cambiar a español" title="cambiar a español">ES</button>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand-block">
+        <a class="brand" href="/">Pablo Soler</a>
+        <span class="brand-sub">OSINT · SIGINT · CTI</span>
       </div>
-    </header>
-
-    <div class="analyzer" id="analyzer" role="region" aria-label="SDR analyzer">
-      <canvas class="sdr-canvas" id="sdrCanvas"></canvas>
-      <div class="sdr-ctl">
-        <span class="sdr-freq" id="sdrFreq" title="Double-click for morse">402.000 MHz</span>
-        <label>Tune <input id="sdrTune" type="number" step="0.001" value="402.000"></label>
-        <label>Mode
-          <select id="sdrMode"><option>NFM</option><option>WFM</option><option>AM</option><option>CW</option></select>
-        </label>
-        <label>Gain <input id="sdrGain" type="range" min="0" max="42" value="20"></label>
-        <span class="sdr-status" id="sdrStatus" data-state="demo"><i></i><span id="sdrStatusText">demo</span></span>
-        <button class="sdr-connect" id="sdrConnect" type="button" data-on="0">CONNECT RTL-SDR</button>
+      <nav class="topnav" aria-label="Principal">
+        <a href="#telemetry" data-i18n="navTelemetry">Telemetría</a>
+        <a href="#traps" data-i18n="navTraps">Trampas</a>
+        <a href="#work" data-i18n="navWork">Proyectos</a>
+        <a href="mailto:hola@pizca.me" class="hide-md">hola@pizca.me</a>
+      </nav>
+      <div class="brand-block">
+        <button type="button" class="lang-btn" id="langToggle" aria-label="Cambiar a inglés" title="Switch to English">EN</button>
+        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span><span data-i18n="statusDecoys">7 SEÑUELOS ACTIVOS</span></span>
       </div>
     </div>
+  </header>
 
-    <main>
-      <section class="hero" aria-labelledby="kicker">
-        <p class="kicker" id="kicker">OSINT · SIGINT · CTI</p>
-        <h1 class="name">Pablo Soler <span class="tail">— <span class="c0" id="tail0">analyst</span>, <span class="c1" id="tail1">collector</span>, <span class="c2" id="tail2">writer</span>.</span></h1>
-        <p class="statement" id="statement">I run radios and antennas, chase open-source leads, and write threat reports that hold up to a second look.</p>
-        <dl class="meta" id="metaList">
-          <div><dt>Based</dt><dd>Spain</dd></div>
-          <div><dt>Languages</dt><dd>Spanish · English · Italian · Chinese basic</dd></div>
-          <div><dt>Status</dt><dd>Open to work</dd></div>
+  <main>
+    <div class="wrap">
+      <div id="demoBanner" class="demo-banner" role="status" hidden>
+        <span data-i18n="demoBanner">MODO DEMO · datos sintéticos de ejemplo (no son ataques reales)</span>
+        <span aria-hidden="true">●</span>
+      </div>
+
+      <section class="hero" aria-labelledby="heroTitle">
+        <div>
+          <p class="kicker" data-i18n="heroKicker">SENSOR CTI ABIERTO · PIZCA.ME · ESPAÑA / GLOBAL</p>
+          <h1 id="heroTitle">
+            <span data-i18n="heroTitleLead">Una landing personal. Un señuelo para</span>
+            <span class="accent" data-i18n="heroTitleAccent">agentes autónomos.</span>
+          </h1>
+          <p class="hero-sub" data-i18n="heroSub">Esta página aloja trampas reales pero inertes — archivos .env falsos, un .git sin código, una API Docker simulada y honeytokens únicos — para observar cómo agentes autónomos de pentesting como ARTEX recorren, explotan y reutilizan credenciales señuelo.</p>
+          <div class="sync-line">
+            <span class="sync-dot" aria-hidden="true"></span>
+            <span id="syncStatus">Conectando con la telemetría en vivo…</span>
+          </div>
+        </div>
+        <dl class="hero-stats">
+          <div class="hero-stat">
+            <dt data-i18n="statTarpit">Tiempo en tarpit</dt>
+            <dd class="sage" id="statTarpit">0.0h</dd>
+          </div>
+          <div class="hero-stat">
+            <dt data-i18n="statCountries">Países de origen</dt>
+            <dd id="statCountries">0</dd>
+          </div>
+          <div class="hero-stat">
+            <dt data-i18n="statTraps">Señuelos en línea</dt>
+            <dd>7/7</dd>
+          </div>
         </dl>
-        <p class="coords" id="coords" title="Click to ping">▸ <b id="coordsLat">41.2167° N</b> · <b id="coordsLon">0.4333° W</b> · <b id="coordsHdg">312°</b></p>
       </section>
+
+      <div id="emptyNote" class="empty-note" hidden>
+        <span class="empty-tag">LIVE</span>
+        <span data-i18n="emptyNote">Las trampas están armadas y escuchando. Los contadores permanecen en cero hasta que lleguen sondas reales: aquí no se simula actividad.</span>
+      </div>
 
       <noscript>
-        <div class="nojs">
-          <h2>Pablo Soler — OSINT · SIGINT · CTI</h2>
-          <p>I run radios and antennas, chase open-source leads, and write threat reports that hold up to a second look.</p>
-          <ul>
-            <li><b>SIGINT / LAB</b> — receive-only station: four bands, home-made antennas, one notes database (2025—)</li>
-            <li><b>RS41 / TRACK</b> — Vaisala radiosondes at 403 MHz (2025—)</li>
-            <li><b>SAT / LRPT</b> — Meteor-M2 and NOAA passes into georeferenced imagery (2025—)</li>
-            <li><b>OSINT / GEO</b> — repeatable geolocation with a source log (2024—)</li>
-            <li><b>CTI / LAB</b> — indicators to report: enrichment, pivoting, ATT&amp;CK mapping (2026—)</li>
-            <li><b>PIZCA.ME</b> — this site: hand-written HTML, CSS and JS (2026)</li>
-          </ul>
-          <p lang="es">Manejo radios y antenas, sigo pistas de fuentes abiertas y escribo informes de amenazas que aguantan una segunda lectura. Con base en España. Abierto a trabajo de OSINT, SIGINT y CTI.</p>
-          <p>hola@pizca.me · github.com/holasoysoler · linkedin.com/in/pablo-soler</p>
-        </div>
+        <div class="noscript-note">Activa JavaScript para ver las gráficas y la actualización en vivo de la telemetría del sensor.</div>
       </noscript>
 
-      <section id="work" aria-labelledby="workHead">
-        <div class="section-head">
-          <h2 id="workHead">Selected work</h2>
-          <span id="workSpan">2020 — 2026</span>
+      <section class="kpis" id="kpis" aria-label="Métricas principales">
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label" data-i18n="kpiSources">Fuentes únicas</span></div>
+          <div class="kpi-num" id="kpiSources">0</div>
+          <div class="kpi-bottom">
+            <span class="kpi-delta" id="deltaSources">—</span>
+            <svg class="spark" id="sparkSources" viewBox="0 0 96 26" aria-hidden="true"></svg>
+          </div>
         </div>
-        <ul class="work" id="workList"></ul>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label" data-i18n="kpiProbes">Sondas a señuelos</span></div>
+          <div class="kpi-num" id="kpiProbes">0</div>
+          <div class="kpi-bottom">
+            <span class="kpi-delta" id="deltaProbes">—</span>
+            <svg class="spark" id="sparkProbes" viewBox="0 0 96 26" aria-hidden="true"></svg>
+          </div>
+        </div>
+        <div class="kpi sage">
+          <div class="kpi-top"><span class="kpi-label" data-i18n="kpiArtex">Agentes IA (score ≥ 60)</span></div>
+          <div class="kpi-num" id="kpiArtex">0</div>
+          <div class="kpi-bottom">
+            <span class="kpi-delta" id="deltaArtex">—</span>
+            <svg class="spark" id="sparkArtex" viewBox="0 0 96 26" aria-hidden="true"></svg>
+          </div>
+        </div>
+        <div class="kpi critical">
+          <div class="kpi-top"><span class="kpi-label" data-i18n="kpiCanaries">Honeytokens activados</span></div>
+          <div class="kpi-num" id="kpiCanaries">0</div>
+          <div class="kpi-bottom">
+            <span class="kpi-delta" id="deltaCanaries">—</span>
+            <svg class="spark" id="sparkCanaries" viewBox="0 0 96 26" aria-hidden="true"></svg>
+          </div>
+        </div>
       </section>
 
-      <section id="discSection" aria-labelledby="discHead">
-        <div class="section-head">
-          <h2 id="discHead">Disciplines</h2>
+      <div class="grid-main" id="telemetry">
+        <section class="card" aria-labelledby="chartTitle">
+          <div class="card-head">
+            <div>
+              <h2 id="chartTitle" data-i18n="chartTitle">Actividad de sondas · últimos 30 días</h2>
+              <p class="card-sub" data-i18n="chartSub">Sondas diarias contra los señuelos (UTC)</p>
+            </div>
+            <div class="legend">
+              <span class="legend-item"><span class="sw sw-sage"></span><span data-i18n="legArtex">ARTEX (IA)</span></span>
+              <span class="legend-item"><span class="sw sw-grey"></span><span data-i18n="legOther">Otras sondas</span></span>
+              <span class="legend-item"><span class="sw sw-coral"></span><span data-i18n="legCanary">Canaries</span></span>
+            </div>
+          </div>
+          <div class="chart-box">
+            <svg id="mainChart" viewBox="0 0 760 270" role="img" aria-label="Gráfica de sondas de 30 días"></svg>
+            <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="funnelTitle">
+          <div class="card-head">
+            <div>
+              <h2 id="funnelTitle" data-i18n="funnelTitle">Embudo de engaño</h2>
+              <p class="card-sub" data-i18n="funnelSub">Conversión por etapa del señuelo</p>
+            </div>
+          </div>
+          <div class="funnel" id="funnel"></div>
+        </section>
+      </div>
+
+      <div class="grid-sub">
+        <section class="card" aria-labelledby="heatTitle">
+          <div class="card-head">
+            <div>
+              <h2 id="heatTitle" data-i18n="heatTitle">Ritmo de ataques · día × hora (UTC)</h2>
+              <p class="card-sub" data-i18n="heatSub">Intensidad de sondas por franja horaria</p>
+            </div>
+          </div>
+          <div class="heatmap-wrap">
+            <div id="heatmap" role="img" aria-label="Mapa de calor día y hora UTC"></div>
+          </div>
+          <div class="heat-foot">
+            <span data-i18n="heatTz">UTC · lun–dom</span>
+            <span class="heat-scale">
+              <span data-i18n="heatLow">baja</span>
+              <i style="background: rgba(169,196,184,0.12)"></i>
+              <i style="background: rgba(169,196,184,0.32)"></i>
+              <i style="background: rgba(169,196,184,0.55)"></i>
+              <i style="background: rgba(169,196,184,0.8)"></i>
+              <i style="background: rgba(169,196,184,1)"></i>
+              <span data-i18n="heatHigh">alta</span>
+            </span>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="uaTitle">
+          <div class="card-head">
+            <div>
+              <h2 id="uaTitle" data-i18n="uaTitle">Firmas de cliente más frecuentes</h2>
+              <p class="card-sub" data-i18n="uaSub">User-Agent normalizado y familia de cliente</p>
+            </div>
+          </div>
+          <div class="ua-list" id="uaList"></div>
+        </section>
+      </div>
+
+      <section class="traps-section" id="traps" aria-labelledby="trapsTitle">
+        <div class="section-bar">
+          <h2 id="trapsTitle" data-i18n="trapsTitle">Señuelos activos en este dominio</h2>
+          <span class="section-meta" data-i18n="trapsMeta">inertes · sin ejecución · solo registro</span>
         </div>
-        <div class="disciplines" id="disciplines"></div>
+        <div class="trap-strip" id="trapStrip">
+          <div class="trap-chip" data-trap-id="env">
+            <div class="trap-top"><span class="trap-on">ON</span><span class="trap-count">0</span></div>
+            <code class="trap-label" title="/.env">/.env</code>
+          </div>
+          <div class="trap-chip" data-trap-id="git">
+            <div class="trap-top"><span class="trap-on">ON</span><span class="trap-count">0</span></div>
+            <code class="trap-label" title="/.git/config">/.git/config</code>
+          </div>
+          <div class="trap-chip" data-trap-id="docker">
+            <div class="trap-top"><span class="trap-on">ON</span><span class="trap-count">0</span></div>
+            <code class="trap-label" title="Docker API">Docker API</code>
+          </div>
+          <div class="trap-chip" data-trap-id="creds">
+            <div class="trap-top"><span class="trap-on">ON</span><span class="trap-count">0</span></div>
+            <code class="trap-label" title="credentials.json">credentials.json</code>
+          </div>
+          <div class="trap-chip" data-trap-id="canary">
+            <div class="trap-top"><span class="trap-on">ON</span><span class="trap-count">0</span></div>
+            <code class="trap-label" title="canary callback">canary callback</code>
+          </div>
+          <div class="trap-chip" data-trap-id="maze">
+            <div class="trap-top"><span class="trap-on">ON</span><span class="trap-count">0</span></div>
+            <code class="trap-label" title="maze / tarpit">maze / tarpit</code>
+          </div>
+          <div class="trap-chip" data-trap-id="login">
+            <div class="trap-top"><span class="trap-on">ON</span><span class="trap-count">0</span></div>
+            <code class="trap-label" title="/admin/login">/admin/login</code>
+          </div>
+        </div>
+        <div class="safety-grid">
+          <div class="safety-item">
+            <div class="safety-title" data-i18n="safe1Title">01 / Señuelos inertes</div>
+            <p class="safety-text" data-i18n="safe1Text">Los archivos y la API Docker son falsos y estáticos. Nada ejecuta comandos ni toca un daemon real: solo registra y puntúa la petición.</p>
+          </div>
+          <div class="safety-item">
+            <div class="safety-title" data-i18n="safe2Title">02 / Honeytokens por visitante</div>
+            <p class="safety-text" data-i18n="safe2Text">Cada secreto expuesto se genera por visitante. Si una credencial vuelve por otro canal o desde otra IP, podemos correlacionar el reúso.</p>
+          </div>
+          <div class="safety-item">
+            <div class="safety-title" data-i18n="safe3Title">03 / IPs enmascaradas y leads</div>
+            <p class="safety-text" data-i18n="safe3Text">El feed público oculta la última parte de la IP y las query strings. Las puntuaciones son pistas heurísticas, nunca atribución definitiva.</p>
+          </div>
+        </div>
       </section>
 
-      <dl class="method">
-        <dt id="methodLabel">Method</dt>
-        <dd id="methodText">Collect it. Verify it. Correlate it. Attribute it — or say you cannot. Then write it down.</dd>
-      </dl>
-    </main>
+      <section class="captures-section" id="captures" aria-labelledby="capTitle">
+        <div class="section-bar">
+          <h2 id="capTitle" data-i18n="capTitle">Registro en vivo de capturas</h2>
+          <span class="live-tag"><span class="status-dot" aria-hidden="true"></span><span data-i18n="capLive">sondeo cada 15s</span></span>
+        </div>
+        <div class="tbl-card">
+          <div class="tbl-wrap">
+            <table class="cap-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="thUtc">UTC</th>
+                  <th scope="col" data-i18n="thIp">IP origen</th>
+                  <th scope="col" data-i18n="thCountry">País / ASN</th>
+                  <th scope="col" data-i18n="thClient">Cliente detectado</th>
+                  <th scope="col" data-i18n="thPath">Señuelo alcanzado</th>
+                  <th scope="col" data-i18n="thScore">Puntuación</th>
+                  <th scope="col" data-i18n="thStatus">Estado</th>
+                  <th scope="col" data-i18n="thLoop">Bucle</th>
+                </tr>
+              </thead>
+              <tbody id="captureRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
-    <footer class="foot">
-      <span id="footerLeft">Open to OSINT, SIGINT and CTI work · remote-friendly</span>
-      <span class="foot__links" id="footerLinks">
-        <a href="https://github.com/holasoysoler" rel="me noopener" target="_blank">GitHub</a>
-        <a href="https://www.linkedin.com/in/pablo-soler-540a4931/" rel="me noopener" target="_blank">LinkedIn</a>
-        <a href="mailto:hola@pizca.me">hola@pizca.me</a>
-      </span>
-    </footer>
+      <section class="work-section" id="work" aria-labelledby="workTitle">
+        <div class="section-bar">
+          <h2 id="workTitle" data-i18n="workTitle">Proyectos seleccionados</h2>
+          <span class="section-meta">Pablo Soler · 2024 — 2026</span>
+        </div>
+        <div class="work-list">
+          <a class="work-row" href="https://github.com/holasoysoler" target="_blank" rel="noopener">
+            <span class="work-title">SIGINT / LAB</span>
+            <span class="work-desc" data-i18n="proj1">Estación de solo recepción: 4 bandas, antenas propias y base de notas.</span>
+            <span class="work-tags">rtl-sdr · 403 / 137 / 1090 MHz</span>
+            <span class="work-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="work-row" href="https://github.com/holasoysoler" target="_blank" rel="noopener">
+            <span class="work-title">RS41 / TRACK</span>
+            <span class="work-desc" data-i18n="proj2">Radiosondas Vaisala en 403 MHz: seguimiento y telemetría.</span>
+            <span class="work-tags">Vaisala RS41 · GFSK · auto_rx</span>
+            <span class="work-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="work-row" href="https://github.com/holasoysoler" target="_blank" rel="noopener">
+            <span class="work-title">SAT / LRPT</span>
+            <span class="work-desc" data-i18n="proj3">Pasadas de Meteor-M2 y NOAA a imágenes georreferenciadas.</span>
+            <span class="work-tags">satdump · LRPT · APT</span>
+            <span class="work-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="work-row" href="https://github.com/holasoysoler" target="_blank" rel="noopener">
+            <span class="work-title">OSINT / GEO</span>
+            <span class="work-desc" data-i18n="proj4">Geolocalización repetible con registro de fuentes verificable.</span>
+            <span class="work-tags">qgis · sentinel · osm</span>
+            <span class="work-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="work-row" href="https://github.com/holasoysoler" target="_blank" rel="noopener">
+            <span class="work-title">CTI / LAB</span>
+            <span class="work-desc" data-i18n="proj5">De indicadores a informe: enriquecimiento y mapeo ATT&amp;CK.</span>
+            <span class="work-tags">misp · stix · attack</span>
+            <span class="work-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
 
-    <div class="rawiq" id="rawiq" aria-hidden="true"><span class="ri-head">// raw iq · illustrative · no antenna attached</span>
-2f 6a 3e 88 d1 47 92 05  33 c0 8d 74 24 18 9f 40
-4a 5c 22 0b 71 e3 a9 1c  f0 6b 12 d9 84 35 c7 e2
-7d 9e 48 2a 15 90 bb 6f  0c 55 a3 77 e8 31 4d b6
-19 8b d0 64 fa 27 58 e3  2a 0f 6c 91 45 d8 73 2e</div>
-  </div>
+        <div class="method-line">
+          <span class="method-label" data-i18n="methodLabel">Método:</span>
+          <span data-i18n="methodText">Recoger. Verificar. Correlacionar. Atribuir — o decir que no se puede.</span>
+        </div>
+      </section>
 
-
-
-  <script src="assets/js/site.js?v=19" type="module"></script>
-  <script src="assets/js/page.js?v=20" type="module"></script>
-  <script src="assets/js/effects.js?v=16" defer></script>
-  <script src="assets/js/sdr.js?v=18" type="module"></script>
+      <footer class="foot">
+        <span data-i18n="footerNote">Pablo Soler · OSINT, SIGINT y CTI · España / remoto</span>
+        <div class="foot-links">
+          <a href="https://github.com/holasoysoler" target="_blank" rel="me noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/pablo-soler-540a4931/" target="_blank" rel="me noopener">LinkedIn</a>
+          <a href="mailto:hola@pizca.me">hola@pizca.me</a>
+          <a href="/.well-known/security.txt" title="Security contact">security.txt</a>
+        </div>
+      </footer>
+    </div>
+  </main>
 </body>
 </html>

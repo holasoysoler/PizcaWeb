@@ -1,175 +1,72 @@
-# pizca.sec — a ledger, not a terminal
+# pizca.sec — Intel Ledger + Honeypot defensivo para ARTEX (100% Vercel)
 
-A single-page, dependency-free site for **Pablo Soler** — **OSINT, SIGINT and cyber threat
-intelligence**: open-source investigation, radio and satellite signal collection, and threat
-reporting. Dark graphite, one accent, hairline rules, and a work list that expands in place.
+Landing personal de **Pablo Soler** (OSINT · SIGINT · CTI) desplegada íntegramente en **Vercel** (sin servidor externo y usando solo capas gratuitas) que actúa además como honeypot activo para agentes autónomos de pentesting (ARTEX y derivados).
 
-**Repository:** https://github.com/holasoysoler/PizcaWeb
-**Live:** https://www.pizca.me/ — Vercel project `pizca` (Framework: Other).
+La portada muestra **telemetría real** de los señuelos. Recién desplegada empieza en ceros con un aviso de "las trampas están armadas y escuchando". Para ver cómo se ve llena sin esperar ataques reales, abre `https://tu-dominio/?demo=1` (muestra un aviso ámbar de **MODO DEMO**).
 
-Design decisions come from how real intelligence tooling reads: 1px rules instead of shadows, mono
-reserved for machine values, one interaction accent, no fake telemetry. The site claims only what the
-records support — every row is a project that exists, with its bands, tools and status.
+## Arquitectura
 
----
+| Pieza | Dónde vive | Función |
+| --- | --- | --- |
+| Landing estática | `index.html`, `assets/css/ledger.css`, `assets/js/ledger.js` | HTML/CSS/JS sin build (Vite no hace falta en producción). Bilingüe ES/EN, responsive desde 360px, mantiene enlaces y proyectos reales de Pablo. |
+| Interceptor de rutas | `middleware.js` (Routing Middleware de Vercel, runtime `nodejs`) | Deja pasar `/`, `/assets/*`, `/robots.txt`, `/.well-known/*` y `/api/*` mediante `next()`. Todo path señuelo (`.env`, `.git`, APIs Docker, `/c/*`, logins, probes) lo procesa el honeypot sin CSRF ni cookies. |
+| Lógica pura | `lib/honeypot/` | `detect.mjs` (marcadores y scoring ARTEX), `decoys.mjs` (señuelos inertes + simulador Docker + maze), `store.mjs` (Upstash REST por `fetch` + respaldo en memoria) y `handler.mjs`. |
+| Feed público | `api/public-feed.js` | JSON con KPIs, 30 días, heatmap, embudo y últimas capturas. Cacheado por la CDN de Vercel (`s-maxage=15`) y con **IPs truncadas** (`a.b.c.x`) y sin query strings. |
+| Logs JSONL | `api/hp-logs.js` | Exporta los últimos 200 eventos en formato NDJSON (`application/x-ndjson`), protegido por token. Además cada evento relevante se emite como JSON en Vercel Runtime Logs. |
+| Preview local | `scripts/dev-server.mjs` | Replica la lógica del middleware + estáticos + `api/*.js` en local con Node puro (`npm run dev`), sin login de Vercel. |
 
-## What is in here
+## Señuelos y seguridad (sin "hack back")
 
-~~~
-PizcaWeb/
-├── index.html                  # shell, meta, JSON-LD, static English first paint, no-JS fallback
-├── assets/
-│   ├── css/site.css            # tokens, layout, accordion, analyzer, responsive, print, reduced motion
-│   ├── js/site.js              # ← EDIT THIS for copy: both languages, one schema
-│   ├── js/page.js              # renders the ledger, language switch, row expansion
-│   ├── js/effects.js           # coordinates, name glitch, ping, raw-IQ reveal
-│   ├── js/sdr.js               # SDR analyzer (spectrum + waterfall + controls)
-│   ├── fonts/                  # self-hosted JetBrains Mono (latin + latin-ext)
-│   └── img/                    # favicon.svg, PNG icons, og.png (1200×630)
-├── tools/rtl-relay/            # local bridge: page -> rtl_tcp -> RTL-SDR dongle
-├── site.webmanifest
-├── sitemap.xml
-├── robots.txt
-├── vercel.json                 # static deploy + cache/security headers
-├── .well-known/security.txt    # security contact (update Expires)
-├── .vercelignore               # keeps docs out of deployments
-└── SPEC.md                     # design contract (internal)
-~~~
+- **Inertes al 100%**: `.git/config` nunca contiene `sshCommand`, `hooksPath`, `fsmonitor` ni filtros; los `.env` y `credentials.json` son strings sintéticos. Nada ejecuta comandos ni se conecta a un demonio Docker real.
+- **API Docker simulada**: `/version`, `/info`, `/containers/json`, `containers/create`, `start`, `exec` y salidas pregrabadas (`ARTEX_OK`, etc.), persistiendo el estado por IP para que la sesión del agente continúe.
+- **Honeytokens únicos por visitante y día**: cada `.env` / `.git/config` / credencial incluye tokens `/c/<token>` y contraseñas con tag único. Si el agente reutiliza ese token o contraseña desde otra IP (callback HTTP o POST de login), se registra un evento `HONEYTOKEN`.
+- **Detección ARTEX**: marcadores de User-Agent (`artex-i*`, `artex-recon`, `norma/0.4`, etc.), secuencia sonda baseline `/zz_artx_bogus_*` (recibe 404 nginx creíble) → secretos en <1 h, doble User-Agent, `Docker-Client` con `zstd` (cabeceras Python), `curl` con `identity`, rotación de identidad y ráfagas. El escáner legítimo `artex-detector` tiene score 0 y nunca recibe tarpit.
+- **Maze y tarpit acotado**: agentes con score alto reciben índices de directorios falsos infinitos (`noindex`, `no-store`) y esperas asíncronas breves (máximo `HONEYPOT_MAX_TARPIT_MS`, 800 ms por defecto).
+- **Privacidad**: las IPs en la base de datos van como hash SHA-256 salado y `ip_masked`; la API pública nunca expone la IP completa ni el hash completo. Las puntuaciones son heurísticas (pistas, no atribución).
 
-## Design language
+## Puesta en marcha local (sin cuenta de Vercel)
 
-| Token | Value | Use |
-|---|---|---|
-| `--bg` | `#131518` | page |
-| `--bg-raise` | `#181b1f` | row hover |
-| `--ink` | `#e9e7e2` | body text |
-| `--ink-soft` | `#b9bfc6` | statements, notes |
-| `--muted` | `#8b9198` | summaries, labels (5.7:1 on bg) |
-| `--faint` | `#838b93` | micro-labels, years (5.3:1 on bg) |
-| `--rule` | `#272b30` | hairlines |
-| `--accent` | `#a9c4b8` | status + focus only |
+Requisitos: Node.js 20+.
 
-- Type: Inter for prose (via the system stack fallback), JetBrains Mono for numbers, years, tags and
-  micro-labels. Mono is a truth signal, not decoration.
-- No shadows, no gradients, no glows, no cards. Radii stay at 0–2px.
-- Accent appears on `ongoing/running/live` statuses, the focus ring, and link underlines. Nowhere else.
-- Only two interactions exist: switch language, expand a project row. Every control does something.
+```bash
+npm install
+npm test        # 8 suites unitarias + integración HTTP + mock de Upstash REST
+npm run dev     # servidor local en http://127.0.0.1:4173 (usa memoria en proceso)
+```
 
-## Editing the copy
+Rutas útiles en local: `http://127.0.0.1:4173/`, `http://127.0.0.1:4173/?demo=1`, `http://127.0.0.1:4173/api/public-feed`.
 
-Both languages live in **assets/js/site.js** under `en` and `es`. Same shape; edit both. Then:
+## Activar persistencia gratuita en Upstash / Vercel KV (recomendado)
 
-~~~bash
-node --check assets/js/site.js
-node --check assets/js/page.js
-~~~
+Sin base de datos el honeypot funciona desde el primer minuto en **modo memoria por instancia** (la landing nunca se rompe), pero cada instancia serverless tiene su propio contador y se reinicia al reciclarse. Para métricas globales persistentes y gratuitas:
 
-Fields:
+1. Entra en Vercel Dashboard → proyecto `pizca` → **Storage** (o **Marketplace**) y crea una base **Upstash Redis** eligiendo el plan **Free**.
+2. Al vincularla a la base de datos, Vercel añade automáticamente las variables `KV_REST_API_URL` y `KV_REST_API_TOKEN` al proyecto (también se aceptan `UPSTASH_REDIS_REST_URL` y `UPSTASH_REDIS_REST_TOKEN` si creas la BD directamente en upstash.com).
+3. Añade los secretos del honeypot (recomendado en producción):
+   ```bash
+   npx vercel env add HONEYPOT_SECRET production
+   npx vercel env add HONEYPOT_ADMIN_TOKEN production
+   # opcional, default 800:
+   npx vercel env add HONEYPOT_MAX_TARPIT_MS production
+   ```
+4. Vuelve a desplegar para que coja las variables (ver siguiente sección).
 
-- `title`, `description` — document title and meta description per language.
-- `kicker`, `name`, `nameTail`, `statement`, `meta[]` — hero.
-- `projects[]` — `id` (hash target), `title`, `years`, `status`, `tone` (`"on"` = accent), `summary`,
-  `tags`, `note` (one paragraph shown on expand), `facts[]` (label/value grid).
-- `disciplines[]`, `methodLabel`, `method`, `footerLeft`, `footerLinks[]`.
-- `langButton` / `langButtonLabel` — the toggle's text and aria-label.
+### Cuota gratuita y consumo (importante para que siga siendo 0 €)
+Cifras oficiales actuales de Upstash (`upstash.com/docs/redis/overall/billing`):
+- **Plan Free de Upstash: 0 $/mes, sin tarjeta, 500.000 comandos/mes, 250 MB y 10 GB/mes de ancho de banda.** (El plan *Pay-As-You-Go* cuesta $0.20 por 100k comandos: elige **Free**, no PAYG.)
+- **Advertencia clave de Upstash**: *"Adding your first payment method moves every free resource on the account to its paid plan"*. Es decir, **no añadas ninguna tarjeta/método de pago en tu cuenta de Upstash**: si lo haces, tu base Free se convierte en de pago. Sin tarjeta registrada, es imposible que te cobren: al llegar al tope de 500k comandos Upstash simplemente empieza a rechazar comandos hasta el siguiente ciclo.
+- **Qué pasa cuando se agota la cuota**: el `UpstashRestStore` ya incluye un espejo en memoria dentro de cada instancia de Vercel; si Upstash devuelve error por cuota, la landing y los honeypots siguen respondiendo sin errores 500.
+- **Cálculo de consumo**: cada petición al honeypot agrupa sus operaciones en un único `POST /pipeline` (~15–22 comandos Redis, que cuentan uno a uno dentro del pipeline) y cada lectura de feed hace otra pipeline cacheada por la CDN de Vercel (`s-maxage=15`). 500k comandos/mes da para del orden de **15.000–20.000 impactos al mes** (más de 500 al día de media), de sobra para una landing personal salvo campañas intensas. Los estáticos (`/assets/*`) ni siquiera pasan por middleware ni consumen KV.
+- **Logs JSONL completos**: `/api/hp-logs` devuelve los últimos 200 eventos. Para archivar historia más allá de los 200 eventos, programa en tu PC una descarga periódica (`curl ... /api/hp-logs >> honeypot.jsonl` — los eventos solapados se pueden deduplicar por `ts`+`id_hash`) o consulta Vercel Runtime Logs.
 
-`index.html` carries a static English first paint and a `<noscript>` fallback. Keep them in sync with
-the hero and the six project one-liners when you change the copy, so search engines and no-JS readers
-see the same site.
+## Despliegue a Vercel (`pizca.me`)
 
-### Identity
+El proyecto Vercel original es **`pizca`** (Framework: **Other**, Node 24.x) y este repo no guarda `.vercel/` en Git:
 
-- Email, GitHub and LinkedIn appear in `site.js`, `index.html` (topbar/JSON-LD/footer) and
-  `noscript`. Keep them consistent. There is no phone number anywhere; do not add one.
-- `Based` is deliberately just **Spain**. Do not reintroduce the town in the chrome.
-
-## Behaviour
-
-- `?lang=en` / `?lang=es` forces a language; the choice persists in `localStorage` (`pizca.lang`).
-- A row expands in place (`aria-expanded` + `aria-controls`), sets `#project-id` in the URL, and
-  closes on `Escape` (focus returns to the row). Opening a second row closes the first.
-- Deep links: `/#cti-lab` opens and expands that project on load.
-- `prefers-reduced-motion` disables the caret rotation; print expands every note and drops controls.
-- No-JS: `html.no-js` hides the JS-only regions and shows the `<noscript>` ledger instead.
-
-## Local preview
-
-~~~bash
-python3 -m http.server 4173
-# http://127.0.0.1:4173/
-# http://127.0.0.1:4173/?lang=es
-# http://127.0.0.1:4173/#sigint-lab
-~~~
-
-## Checks before shipping
-
-~~~bash
-node --check assets/js/site.js && node --check assets/js/page.js
-python3 - <<'EOF'
-import re, pathlib
-for f in ["index.html", "assets/js/site.js"]:
-    print(f, len(pathlib.Path(f).read_text()))
-EOF
-~~~
-
-Then in a browser at 360px, 768px and 1440px: the six rows expand and collapse, `#cti-lab` deep-links,
-ES/EN swaps every string (including title and meta), Escape closes an open row, and there is no
-horizontal scroll. Test once with JavaScript disabled.
-
-## SDR analyzer
-
-The header strip is a small SDR receiver view (spectrum trace + scrolling
-waterfall, frequency axis, tune / mode / gain controls). By default it runs a
-deterministic **demo synthesizer** (labelled `demo`) with a few believable
-signals across the band. It is not live telemetry.
-
-To drive it with a real dongle, run the local bridge once:
-
-~~~bash
-node tools/rtl-relay/server.js     # needs rtl_tcp from the rtl-sdr package
-~~~
-
-then press **CONNECT RTL-SDR** on the page. The bridge proxies `rtl_tcp`
-commands over a local WebSocket; the page FFTs the IQ and draws the real
-spectrum. See `tools/rtl-relay/README.md`. This path is opt-in, local-only and
-has not been tested against hardware from this machine.
-
-### Look & feel
-
-- The analyzer uses the **Segoe UI** stack (SDR#'s UI font) with system
-  fallbacks; the rest of the page keeps Inter + JetBrains Mono.
-- The waterfall colormap is the open-source SDR palette (`#020617 → #082F49 →
-  #0E7490 → #2DD4BF → #FACC15 → #FFF7ED`) and the yellow band label
-  (`IQ 402.000 MHz / 2048 kHz`), both taken from
-  [rafal-dot/opensdr-app](https://github.com/rafal-dot/opensdr-app).
-- Retuning (click the strip or edit TUNE) stamps a new band label into the
-  waterfall, which scrolls away like a real capture.
-
-## Deploy to Vercel
-
-The project is **static** (Framework: Other, Node 24.x), aliased to `pizca.me` and `www.pizca.me`.
-
-~~~bash
-cd PizcaWeb
+```bash
+npx vercel login
+npx vercel link --project pizca
 npx vercel deploy --prod --yes
-~~~
+```
 
-- `vercel.json` revalidates CSS/JS, keeps fonts/images immutable, and sets basic security headers.
-- `index.html` is uncached (`max-age=0, must-revalidate`). Asset links use `?v=` as an extra cache
-  buster — bump it when you change CSS, JS or `og.png`.
-- `.vercelignore` keeps `README.md` and `SPEC.md` out of the deployment.
-- Deploying from the CLI does not involve Git; the GitHub repo is history, not the deploy source.
-
-## Regenerating og.png
-
-1200×630, same tokens as the page: graphite background, name and role, six work rows. Any headless
-browser will do; keep the text identical to the site's hero and first three project statuses.
-
-## Checklist
-
-- [ ] Name, GitHub, LinkedIn, email and languages are current.
-- [ ] Project statuses (`ongoing / running / building / live`) reflect reality; keep self-directed framing.
-- [ ] The telephone number stays removed (content, JSON-LD, noscript).
-- [ ] Update the Expires date in `.well-known/security.txt` (currently 2027-12-31).
-- [ ] Regenerate `og.png` if the name, tail or project list changes.
-- [ ] Update `sitemap.xml` `<lastmod>` if you care about crawlers.
+`vercel.json` tiene `cleanUrls: false` para que rutas como `/.env` o `.php` no sufran redirecciones. La rama de trabajo de estos cambios es `feat/intel-ledger-honeypot` (no se ha tocado `main` ni se ha desplegado nada sin hacer login).
