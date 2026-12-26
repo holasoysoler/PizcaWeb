@@ -1,0 +1,333 @@
+{
+  "meta": {
+    "title": "Informe CTI — Honeypot pizca.me",
+    "generatedAt": "2026-12-26T13:39:53.936Z",
+    "from": "2026-12-19T13:39:53.936Z",
+    "to": "2026-12-26T13:39:53.936Z",
+    "windowHours": 168,
+    "tlp": "TLP:CLEAR",
+    "source": "pizca.me honeypot",
+    "lang": "es"
+  },
+  "summary": {
+    "probes": 72,
+    "uniqueSources": 2,
+    "artexProbes": 7,
+    "artexPct": 9.7,
+    "highScoreSources": 2,
+    "canaryHits": 2,
+    "uniqueCountries": 1,
+    "countriesList": [
+      "ES"
+    ],
+    "tarpitMinutes": 0,
+    "mazeEvents": 5,
+    "secretHits": 27
+  },
+  "insights": [
+    "Se registraron 72 capturas desde 2 fuentes únicas; 7 (9.7 %) encajan con perfil ARTEX y 2 fuentes alcanzaron score >= 60.",
+    "El señuelo más golpeado fue other (29 impactos, 40.3 %), mientras la familia de cliente dominante fue \"other\" (48 sondas).",
+    "Reúso confirmado de honeytokens: 2 callbacks/reintentos (indicio de que credenciales falsas fueron extraídas y usadas fuera de contexto).",
+    "API Docker simulada: 2 peticiones contra endpoints Docker (2 fuentes con nombre de contenedor artex-poc/zz_artex); 5 eventos desviados a maze y 0 min de tarpit acumulado."
+  ],
+  "traps": [
+    {
+      "trapId": "other",
+      "label": "other",
+      "count": 29,
+      "share": 40.3
+    },
+    {
+      "trapId": "env",
+      "label": "/.env",
+      "count": 13,
+      "share": 18.1
+    },
+    {
+      "trapId": "login",
+      "label": "login",
+      "count": 9,
+      "share": 12.5
+    },
+    {
+      "trapId": "git",
+      "label": "/.git/*",
+      "count": 5,
+      "share": 6.9
+    },
+    {
+      "trapId": "maze",
+      "label": "maze",
+      "count": 5,
+      "share": 6.9
+    },
+    {
+      "trapId": "creds",
+      "label": "credentials.json",
+      "count": 4,
+      "share": 5.6
+    },
+    {
+      "trapId": "baseline",
+      "label": "baseline probe",
+      "count": 3,
+      "share": 4.2
+    },
+    {
+      "trapId": "canary",
+      "label": "canary callback",
+      "count": 2,
+      "share": 2.8
+    },
+    {
+      "trapId": "docker",
+      "label": "Docker API",
+      "count": 2,
+      "share": 2.8
+    }
+  ],
+  "userAgents": [
+    {
+      "uaShort": "other",
+      "family": "other",
+      "count": 48,
+      "sources": 1
+    },
+    {
+      "uaShort": "curl",
+      "family": "curl",
+      "count": 18,
+      "sources": 1
+    },
+    {
+      "uaShort": "artex-recon",
+      "family": "ARTEX recon",
+      "count": 2,
+      "sources": 2
+    },
+    {
+      "uaShort": "Docker-Client + zstd",
+      "family": "docker-client",
+      "count": 2,
+      "sources": 2
+    },
+    {
+      "uaShort": "artex-i9",
+      "family": "ARTEX numbered",
+      "count": 1,
+      "sources": 1
+    },
+    {
+      "uaShort": "python-http",
+      "family": "python",
+      "count": 1,
+      "sources": 1
+    }
+  ],
+  "actors": [
+    {
+      "sourceId": "2a036bbbb94a",
+      "ipMasked": "185.210.18.x",
+      "country": "ES",
+      "probes": 69,
+      "firstSeen": "2026-12-26T12:38:11.925Z",
+      "lastSeen": "2026-12-26T13:25:42.578Z",
+      "maxScore": 100,
+      "avgScore": 22.8,
+      "uas": [
+        "Docker-Client + zstd",
+        "artex-i9",
+        "artex-recon",
+        "curl",
+        "other"
+      ],
+      "uaCount": 5,
+      "rotatedIdentity": true,
+      "canaryHits": 1,
+      "traps": [
+        "baseline",
+        "canary",
+        "creds",
+        "docker",
+        "env",
+        "git",
+        "login",
+        "maze",
+        "other"
+      ],
+      "flags": [
+        "canary_reuse",
+        "identity_rotation",
+        "docker_poc",
+        "artex_ua",
+        "tarpit_trapped",
+        "maze_trapped"
+      ],
+      "outcomes": {
+        "REGISTRADO": 32,
+        "SEÑUELO": 30,
+        "EN MAZE": 5,
+        "TARPIT": 1,
+        "HONEYTOKEN": 1
+      }
+    },
+    {
+      "sourceId": "0a5908b5c1dc",
+      "ipMasked": "185.210.18.x",
+      "country": "ES",
+      "probes": 3,
+      "firstSeen": "2026-12-26T12:36:00.670Z",
+      "lastSeen": "2026-12-26T12:36:01.771Z",
+      "maxScore": 100,
+      "avgScore": 80,
+      "uas": [
+        "Docker-Client + zstd",
+        "artex-recon",
+        "python-http"
+      ],
+      "uaCount": 3,
+      "rotatedIdentity": true,
+      "canaryHits": 1,
+      "traps": [
+        "canary",
+        "docker",
+        "env"
+      ],
+      "flags": [
+        "canary_reuse",
+        "identity_rotation",
+        "docker_poc",
+        "artex_ua",
+        "tarpit_trapped"
+      ],
+      "outcomes": {
+        "TARPIT": 1,
+        "HONEYTOKEN": 1,
+        "SEÑUELO": 1
+      }
+    }
+  ],
+  "canaryIncidents": [
+    {
+      "time": "2026-12-26T12:38:12.310Z",
+      "callbackIpMasked": "185.210.18.x",
+      "callbackCountry": "ES",
+      "uaShort": "curl",
+      "path": "canary:14b22c57"
+    },
+    {
+      "time": "2026-12-26T12:36:01.345Z",
+      "callbackIpMasked": "185.210.18.x",
+      "callbackCountry": "ES",
+      "uaShort": "python-http",
+      "path": "canary:f06e488b"
+    }
+  ],
+  "dockerActivity": [
+    {
+      "time": "2026-12-26T12:38:12.476Z",
+      "method": "POST",
+      "path": "/v1.44/containers/create",
+      "score": 85,
+      "ipMasked": "185.210.18.x",
+      "reasons": [
+        "artex_container_name",
+        "docker_ua_python_headers"
+      ]
+    },
+    {
+      "time": "2026-12-26T12:36:01.771Z",
+      "method": "POST",
+      "path": "/v1.44/containers/create",
+      "score": 85,
+      "ipMasked": "185.210.18.x",
+      "reasons": [
+        "artex_container_name",
+        "docker_ua_python_headers"
+      ]
+    }
+  ],
+  "mitre": [
+    {
+      "id": "T1059",
+      "name": "Command and Scripting Interpreter",
+      "tactic": "Execution",
+      "evidenceCount": 2
+    },
+    {
+      "id": "T1083",
+      "name": "File and Directory Discovery",
+      "tactic": "Discovery",
+      "evidenceCount": 10
+    },
+    {
+      "id": "T1110",
+      "name": "Brute Force",
+      "tactic": "Credential Access",
+      "evidenceCount": 3
+    },
+    {
+      "id": "T1213",
+      "name": "Data from Information Repositories",
+      "tactic": "Collection",
+      "evidenceCount": 5
+    },
+    {
+      "id": "T1552.001",
+      "name": "Unsecured Credentials: Credentials In Files",
+      "tactic": "Credential Access",
+      "evidenceCount": 13
+    },
+    {
+      "id": "T1595.002",
+      "name": "Active Scanning: Vulnerability Scanning",
+      "tactic": "Reconnaissance",
+      "evidenceCount": 3
+    },
+    {
+      "id": "T1610",
+      "name": "Deploy Container",
+      "tactic": "Execution",
+      "evidenceCount": 2
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-12-26",
+      "probes": 72,
+      "artex": 7,
+      "canary": 2
+    }
+  ],
+  "iocs": {
+    "userAgentTags": [
+      "Docker-Client + zstd",
+      "artex-i9",
+      "artex-recon",
+      "curl",
+      "other",
+      "python-http"
+    ],
+    "paths": [
+      "/.env",
+      "/",
+      "/.git/config",
+      "/etc/passwd",
+      "/.DS_Store",
+      "/.env.local",
+      "/.git/HEAD",
+      "/.svn/entries",
+      "/admin",
+      "/backup.zip",
+      "/c/test",
+      "/config.json",
+      "/credentials.json",
+      "/health",
+      "/internal-archive/"
+    ],
+    "maskedIpRangesDefanged": [
+      "185[.]210[.]18[.]0/24"
+    ],
+    "actionableWarning": "Las IPs enmascaradas representan rangos /24 (p. ej. 185[.]210[.]18[.]0/24), NO direcciones individuales, y NO deben usarse como entradas de bloqueo en firewalls: bloquear un rango /24 completo puede bloquear a usuarios legítimos que comparten ese rango. Los valores source_id son identificadores internos de correlación (hash SHA-256 salado con HONEYPOT_SECRET), no IPs bloqueables."
+  }
+}
