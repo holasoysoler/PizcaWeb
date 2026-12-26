@@ -403,8 +403,10 @@
     if (!reduceMotion) document.addEventListener('visibilitychange', onVis);
   }
 
-  // Odd-numbered bee swarm (5 bees) flying on an organic S-curve through the free middle zone
-  // of the hero (between left text ink and the right stats+bear column), guiding the eye to the bear.
+  // Odd-numbered bee swarm (5 bees). Normally they glide along an S-curve in the middle gap;
+  // every CYCLE seconds they scatter across the whole hero (allowed to fly over text blocks)
+  // and then smoothly return to their formation spots. Rendered above text (z-index) with
+  // pointer-events: none and integer 2x pixel grid matching the bear.
   function mountBeeTrail(hero) {
     var canvas = document.createElement('canvas');
     canvas.className = 'pxb-trail-cv';
@@ -414,13 +416,29 @@
     var off = document.createElement('canvas');
     var octx = off.getContext('2d');
     var img = null, buf = null;
-    var vw = 0, vh = 0, t = 0, timer = null;
-    var pts = [], cumLen = [], totalLen = 0;
+    var vw = 0, vh = 0, clock = 0, rafId = null, lastMs = 0;
+
+    // Timeline within a 12 s cycle: calm 0-4.2s, scatter 4.2-6.1s, wander 6.1-9.2s, return 9.2-12.0s.
+    var CYCLE = 12, T_SCATTER = 4.2, T_WANDER = 6.1, T_RETURN = 9.2;
+    var uBase = [0.08, 0.26, 0.45, 0.64, 0.83];
     var cp = { p0: { x: 10, y: 40 }, p1: { x: 40, y: 4 }, p2: { x: 100, y: 120 }, p3: { x: 180, y: 90 } };
+    var pts = [], cumLen = [], totalLen = 0;
+    var bees = [];
+    // Five dispersal sectors spread across the whole hero (including over title and paragraph).
+    var SECTORS = [
+      [0.03, 0.25, 0.12, 0.52],  // over H1 title lines
+      [0.04, 0.26, 0.56, 0.88],  // over paragraph body
+      [0.26, 0.50, 0.05, 0.40],  // upper-middle air
+      [0.22, 0.48, 0.62, 0.90],  // lower-middle over sync line
+      [0.52, 0.80, 0.06, 0.34]   // upper-right air above stats
+    ];
+
+    for (var i = 0; i < 5; i++) {
+      bees.push({ x: 0, y: 0, vx: 0, vy: 0, facing: true, tx: 0, ty: 0, nextWp: 0, inited: false, hist: [] });
+    }
 
     function bezier(u) {
-      var p0 = cp.p0, p1 = cp.p1, p2 = cp.p2, p3 = cp.p3;
-      var iu = 1 - u;
+      var p0 = cp.p0, p1 = cp.p1, p2 = cp.p2, p3 = cp.p3, iu = 1 - u;
       return {
         x: iu * iu * iu * p0.x + 3 * iu * iu * u * p1.x + 3 * iu * u * u * p2.x + u * u * u * p3.x,
         y: iu * iu * iu * p0.y + 3 * iu * iu * u * p1.y + 3 * iu * u * u * p2.y + u * u * u * p3.y
@@ -431,8 +449,8 @@
       pts = []; cumLen = [0]; totalLen = 0;
       var N = 120, prev = bezier(0);
       pts.push(prev);
-      for (var i = 1; i <= N; i++) {
-        var p = bezier(i / N);
+      for (var k = 1; k <= N; k++) {
+        var p = bezier(k / N);
         totalLen += Math.hypot(p.x - prev.x, p.y - prev.y);
         pts.push(p); cumLen.push(totalLen);
         prev = p;
@@ -447,10 +465,38 @@
         var mid = (lo + hi) >> 1;
         if (cumLen[mid] < s) lo = mid + 1; else hi = mid;
       }
-      var i = Math.max(1, lo);
-      var span = cumLen[i] - cumLen[i - 1] || 1;
-      var f = (s - cumLen[i - 1]) / span;
-      return { x: pts[i - 1].x + (pts[i].x - pts[i - 1].x) * f, y: pts[i - 1].y + (pts[i].y - pts[i - 1].y) * f };
+      var k = Math.max(1, lo), span = cumLen[k] - cumLen[k - 1] || 1;
+      var f = (s - cumLen[k - 1]) / span;
+      return { x: pts[k - 1].x + (pts[k].x - pts[k - 1].x) * f, y: pts[k - 1].y + (pts[k].y - pts[k - 1].y) * f };
+    }
+
+    // Formation target for bee bi at time seconds (virtual px, identical to calm formation position).
+    function formationPos(bi, secs) {
+      var u = uBase[bi] + Math.cos(secs * 2.26 + bi * 1.7) * 0.008;
+      var p = pointAtLength(u * totalLen);
+      return { x: p.x, y: p.y + Math.sin(secs * 9.5 + bi * 2.1) * 2.2, facing: true };
+    }
+
+    function pickWaypoint(bi, cycleIdx, minDist) {
+      var b = bees[bi];
+      var sector = SECTORS[(bi + cycleIdx * 2) % SECTORS.length];
+      var bestX = b.tx, bestY = b.ty;
+      for (var tries = 0; tries < 12; tries++) {
+        var x = Math.max(16, Math.min(vw - 16, (sector[0] + Math.random() * (sector[1] - sector[0])) * vw));
+        var y = Math.max(14, Math.min(vh - 14, (sector[2] + Math.random() * (sector[3] - sector[2])) * vh));
+        bestX = x; bestY = y;
+        if (Math.hypot(x - b.x, y - b.y) >= (minDist || 40)) break;
+      }
+      b.tx = bestX; b.ty = bestY;
+    }
+
+    function smooth01(v) { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); }
+
+    function formationWeight(cycleT) {
+      if (cycleT < T_SCATTER) return 1;
+      if (cycleT < T_SCATTER + 0.9) return 1 - smooth01((cycleT - T_SCATTER) / 0.9);
+      if (cycleT < T_RETURN - 0.3) return 0;
+      return smooth01((cycleT - (T_RETURN - 0.3)) / (CYCLE - (T_RETURN - 0.3)));
     }
 
     function applyLayout() {
@@ -465,7 +511,7 @@
       function maxInkRight(el) {
         var r = document.createRange(); r.selectNodeContents(el);
         var rs = r.getClientRects(), m = 0;
-        for (var i = 0; i < rs.length; i++) if (rs[i].width > 1) m = Math.max(m, rs[i].right);
+        for (var k = 0; k < rs.length; k++) if (rs[k].width > 1) m = Math.max(m, rs[k].right);
         return m || el.getBoundingClientRect().right;
       }
       var hr = hero.getBoundingClientRect();
@@ -473,83 +519,103 @@
       var statsRect = stats.getBoundingClientRect();
       var bearCv = col.querySelector('canvas');
       var bearRect = bearCv ? bearCv.getBoundingClientRect() : col.getBoundingClientRect();
-      var zoneLeft = textRight + 24;
-      // Horizontal reach extends to just left of the bear (the space below stats is also free).
-      var zoneRight = bearRect.left - 26;
-      var zoneTop = kicker ? kicker.getBoundingClientRect().top - 4 : hr.top + 10;
-      var zoneBottom = Math.min(hr.bottom - 14, bearRect.bottom + 10);
 
-      if (zoneRight - zoneLeft < 210 || zoneBottom - zoneTop < 140) {
+      // Full-hero overlay so bees can fly freely over text blocks during dispersal.
+      var newVw = Math.ceil(hr.width / SCALE), newVh = Math.ceil(hr.height / SCALE);
+      var zoneLeft = (textRight + 24 - (hr.left + hero.clientLeft)) / SCALE;
+      var zoneRight = (bearRect.left - 26 - (hr.left + hero.clientLeft)) / SCALE;
+      var zoneTop = (kicker ? kicker.getBoundingClientRect().top - 4 : hr.top + 10) - (hr.top + hero.clientTop);
+      var zoneBottom = Math.min(hr.bottom - hr.top - 14, (bearRect.bottom + 10) - (hr.top + hero.clientTop));
+      var zt = zoneTop / SCALE, zb = zoneBottom / SCALE;
+
+      if (zoneRight - zoneLeft < 210 * 0.5 || zb - zt < 70) {
         canvas.style.display = 'none';
         return;
       }
-      vw = Math.floor((zoneRight - zoneLeft) / SCALE);
-      vh = Math.floor((zoneBottom - zoneTop) / SCALE);
+
       canvas.style.display = 'block';
-      canvas.style.left = Math.round(zoneLeft - hr.left) + 'px';
-      canvas.style.top = Math.round(zoneTop - hr.top) + 'px';
-      canvas.style.width = (vw * SCALE) + 'px';
-      canvas.style.height = (vh * SCALE) + 'px';
-      canvas.width = vw;
-      canvas.height = vh;
+      canvas.style.left = '0px';
+      canvas.style.top = '0px';
+      canvas.style.width = (newVw * SCALE) + 'px';
+      canvas.style.height = (newVh * SCALE) + 'px';
+      canvas.width = newVw; canvas.height = newVh;
+      vw = newVw; vh = newVh;
       off.width = vw; off.height = vh;
       octx.imageSmoothingEnabled = false;
       ctx.imageSmoothingEnabled = false;
       img = octx.createImageData(vw, vh);
       buf = new Uint8Array(vw * vh);
 
-      // S-curve in virtual px: lift gently on left, dip below stats block, then sweep into bear's left side.
-      var sxLimit = (statsRect.left - zoneLeft - 22) / SCALE;
-      var statsBotRel = (statsRect.bottom - zoneTop + 14) / SCALE;
-      var cw = vw, ch = vh;
+      var sxLimit = ((statsRect.left - (hr.left + hero.clientLeft)) / SCALE) - 11 - zoneLeft;
+      var statsBotRel = (((statsRect.bottom - (hr.top + hero.clientTop)) / SCALE) + 7) - zt;
+      var cw = zoneRight - zoneLeft, ch = zb - zt;
       cp = {
-        p0: { x: 10, y: ch * 0.34 },
-        p1: { x: cw * 0.24, y: 3 },
-        p2: { x: Math.max(cw * 0.36, sxLimit * 0.82), y: ch - 6 },
-        p3: { x: cw - 8, y: (bearRect.top - zoneTop + (bearRect.height * 0.52)) / SCALE }
+        p0: { x: zoneLeft + 10, y: zt + ch * 0.34 },
+        p1: { x: zoneLeft + cw * 0.24, y: zt + 3 },
+        p2: { x: zoneLeft + Math.max(cw * 0.36, sxLimit * 0.82), y: zt + ch - 6 },
+        p3: { x: zoneLeft + cw - 8, y: ((bearRect.top + bearRect.height * 0.52 - (hr.top + hero.clientTop)) / SCALE) }
       };
-      // Guard: curve must pass below stats bottom before crossing stats.left horizontal line.
       for (var iter = 0; iter < 24; iter++) {
         var crossY = Infinity;
         for (var uu = 0; uu <= 1.0001; uu += 0.01) {
           var bp = bezier(uu);
-          if (bp.x >= sxLimit && bp.y < crossY) crossY = bp.y;
+          if (bp.x >= zoneLeft + sxLimit && bp.y < crossY) crossY = bp.y;
         }
-        if (crossY >= statsBotRel) break;
-        cp.p2.x = Math.max(cw * 0.24, cp.p2.x - 5);
-        cp.p1.y = Math.max(2, cp.p1.y - 1);
+        if (crossY >= zt + statsBotRel) break;
+        cp.p2.x = Math.max(zoneLeft + cw * 0.24, cp.p2.x - 5);
+        cp.p1.y = Math.max(zt + 2, cp.p1.y - 1);
       }
-
       buildPath();
-      drawFrame();
+
+      for (var bi = 0; bi < bees.length; bi++) {
+        if (!bees[bi].inited || reduceMotion) {
+          var fp = formationPos(bi, clock);
+          bees[bi].x = fp.x; bees[bi].y = fp.y; bees[bi].vx = 0; bees[bi].vy = 0;
+          bees[bi].facing = true; bees[bi].hist = []; bees[bi].inited = true;
+        }
+      }
+      render();
     }
 
-    function drawFrame() {
-      if (!canvas.style.display || canvas.style.display === 'none' || !buf) return;
+    function render() {
+      if (canvas.style.display === 'none' || !buf) return;
+      var cycleT = clock % CYCLE;
+      var fw = formationWeight(cycleT);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Pixel dotted flight trail along the S-curve (1 virtual px = 2 CSS px, same grain as bee sprite).
-      ctx.fillStyle = 'rgba(240, 197, 59, 0.45)';
-      var spacing = 4.5;
-      for (var s = 4; s < totalLen - 4; s += spacing) {
-        var dp = pointAtLength(s);
-        ctx.fillRect(Math.round(dp.x), Math.round(dp.y), 1, 1);
+      // Static S-curve trail (visible in calm formation, fades smoothly out during dispersal).
+      if (fw > 0.01) {
+        ctx.fillStyle = 'rgba(240, 197, 59, ' + (0.45 * fw).toFixed(3) + ')';
+        for (var s = 4; s < totalLen - 4; s += 4.5) {
+          var dp = pointAtLength(s);
+          ctx.fillRect(Math.round(dp.x), Math.round(dp.y), 1, 1);
+        }
       }
 
-      // 5 bees (odd number) along the curve with gentle phase-shifted bobbing.
-      var uBase = [0.08, 0.26, 0.45, 0.64, 0.83];
+      // Per-bee dotted wake during free flight over the hero.
+      var wakeAlpha = (1 - fw) * 0.5;
+      if (wakeAlpha > 0.03) {
+        for (var wi = 0; wi < bees.length; wi++) {
+          var hist = bees[wi].hist;
+          if (hist.length > 1) {
+            ctx.fillStyle = 'rgba(240, 197, 59, ' + (wakeAlpha * 0.6).toFixed(3) + ')';
+            for (var hi = 0; hi < hist.length; hi += 2) ctx.fillRect(hist[hi].x, hist[hi].y, 1, 1);
+            ctx.fillStyle = 'rgba(240, 197, 59, ' + Math.min(0.65, wakeAlpha + 0.12).toFixed(3) + ')';
+            var lastP = hist[hist.length - 1];
+            ctx.fillRect(lastP.x, lastP.y, 1, 1);
+          }
+        }
+      }
+
       buf.fill(0);
       function set(x, y, c) {
         x = x | 0; y = y | 0;
         if (x >= 0 && x < vw && y >= 0 && y < vh) buf[y * vw + x] = c;
       }
-      for (var bi = 0; bi < uBase.length; bi++) {
-        var u = uBase[bi] + Math.cos(t * 0.045 + bi * 1.7) * 0.008;
-        var p = pointAtLength(u * totalLen);
-        var q = pointAtLength(Math.min(totalLen, u * totalLen + 3));
-        var bob = Math.sin(t * 0.19 + bi * 2.1) * 2.2;
-        var facingRight = q.x >= p.x;
-        drawBeeSprite(set, p.x, p.y + bob, facingRight, (t + bi) & 1);
+      var flapTick = cycleT < T_SCATTER || cycleT >= CYCLE - 0.3 ? Math.floor(clock * 8) : Math.floor(clock * 22);
+      for (var bi = 0; bi < bees.length; bi++) {
+        var b = bees[bi];
+        drawBeeSprite(set, b.x, b.y, b.facing, (flapTick + bi) & 1);
       }
 
       var data = img.data;
@@ -561,24 +627,96 @@
       ctx.drawImage(off, 0, 0, vw, vh, 0, 0, canvas.width, canvas.height);
     }
 
+    function step(ms) {
+      if (rafId === null) return;
+      var dt = lastMs ? Math.min(0.05, Math.max(0.001, (ms - lastMs) / 1000)) : 0.016;
+      lastMs = ms;
+      clock += dt;
+      rafId = requestAnimationFrame(step);
+      if (canvas.style.display === 'none') return;
+
+      var prevCycleT = (clock - dt) % CYCLE;
+      var cycleT = clock % CYCLE;
+      var cycleIdx = Math.floor(clock / CYCLE);
+
+      for (var bi = 0; bi < bees.length; bi++) {
+        var b = bees[bi];
+        var target = null, k = 50, d = 13, wobbleAmp = 0, facingFromCurve = false;
+
+        if (cycleT < T_SCATTER) {
+          // Calm formation on S-curve.
+          target = formationPos(bi, clock);
+          k = 60; d = 14; wobbleAmp = 0;
+          b.tx = target.x; b.ty = target.y;
+          facingFromCurve = true;
+        } else if (cycleT < T_RETURN) {
+          // Scatter & wander freely across the whole hero (can fly over text blocks).
+          if (prevCycleT < T_SCATTER) {
+            // Just triggered dispersal: burst outward in distinct directions.
+            b.tx = 0; b.ty = 0; b.nextWp = clock + 1.0 + bi * 0.16;
+            pickWaypoint(bi, cycleIdx, 90);
+            b.hist = [{ x: Math.round(b.x), y: Math.round(b.y) }];
+          }
+          if (clock >= b.nextWp || Math.hypot(b.tx - b.x, b.ty - b.y) < 14) {
+            pickWaypoint(bi, cycleIdx, 60);
+            b.nextWp = clock + 1.15 + Math.random() * 0.55;
+          }
+          target = { x: b.tx, y: b.ty };
+          var scat = cycleT < T_WANDER;
+          k = scat ? 30 : 16;
+          d = scat ? 7.2 : 5.6;
+          wobbleAmp = scat ? 4.5 : 3.2;
+        } else {
+          // Return smoothly to formation position on curve.
+          target = formationPos(bi, clock);
+          k = 52; d = 13; wobbleAmp = 0.4 * (1 - (cycleT - T_RETURN) / (CYCLE - T_RETURN));
+          b.tx = target.x; b.ty = target.y;
+          facingFromCurve = false;
+        }
+
+        var wx = wobbleAmp * Math.sin(clock * 6.3 + bi * 1.9);
+        var wy = wobbleAmp * Math.cos(clock * 5.1 + bi * 2.7);
+        b.vx += ((target.x + wx - b.x) * k - b.vx * d) * dt;
+        b.vy += ((target.y + wy - b.y) * k - b.vy * d) * dt;
+        b.x = Math.max(8, Math.min(vw - 8, b.x + b.vx * dt));
+        b.y = Math.max(8, Math.min(vh - 8, b.y + b.vy * dt));
+
+        // Direction with hysteresis to avoid sprite flicker when hovering vertically.
+        if (facingFromCurve) b.facing = true;
+        else if (b.vx > 0.9) b.facing = true;
+        else if (b.vx < -0.9) b.facing = false;
+
+        if (cycleT >= T_SCATTER && cycleT < T_RETURN - 0.5) {
+          var last = b.hist.length ? b.hist[b.hist.length - 1] : null;
+          if (!last || Math.hypot(Math.round(b.x) - last.x, Math.round(b.y) - last.y) >= 2.4) {
+            b.hist.push({ x: Math.round(b.x), y: Math.round(b.y) });
+            if (b.hist.length > 16) b.hist.shift();
+          }
+        } else if (b.hist.length) {
+          b.hist.length = 0;
+        }
+      }
+      render();
+    }
+
     var reduceMotion = false;
     try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    function startTimer() {
-      if (timer || document.hidden || reduceMotion) return;
-      timer = setInterval(function () {
-        t++;
-        drawFrame();
-      }, 128);
+
+    function startLoop() {
+      if (reduceMotion || rafId !== null || document.hidden) return;
+      lastMs = 0;
+      rafId = requestAnimationFrame(step);
+    }
+    function stopLoop() {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      rafId = null;
+      lastMs = 0;
     }
 
     applyLayout();
-    startTimer();
+    startLoop();
     document.addEventListener('visibilitychange', function () {
-      if (document.hidden) {
-        clearInterval(timer); timer = null;
-      } else {
-        startTimer();
-      }
+      if (document.hidden) stopLoop(); else startLoop();
     });
 
     var rt = null;
