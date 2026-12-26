@@ -4,5 +4,12 @@ Disallow: /ops-backup/
 Disallow: /internal-archive/
 Disallow: /.git/
 Disallow: /.env
+Disallow: /.env.production
+Disallow: /.aws/credentials
+Disallow: /.kube/config
+Disallow: /.docker/config.json
+Disallow: /sitemanager.xml
+Disallow: /xmlrpc.php
+Disallow: /internal-api-docs/
 
 Sitemap: https://www.pizca.me/sitemap.xml

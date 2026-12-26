@@ -226,6 +226,10 @@
 .metric-val.coral { color: var(--coral); }
 .metric-sub { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 5px; }
 
+.metric-grid.metric-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 960px) { .metric-grid.metric-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .metric-grid.metric-grid-4 { grid-template-columns: 1fr; } }
+
 .insight-card {
   margin-top: 12px;
   background: var(--raise);

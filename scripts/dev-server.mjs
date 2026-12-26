@@ -11,6 +11,7 @@ import publicFeedHandler from '../api/public-feed.js';
 import hpLogsHandler from '../api/hp-logs.js';
 import ctiReportHandler from '../api/cti-report.js';
 import publicReportHandler from '../api/public-report.js';
+import canaryAwsHandler from '../api/canary-aws.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 function safeDecode(p) { try { return decodeURIComponent(p); } catch { return p; } }
@@ -52,6 +53,9 @@ export async function startServer({ port = Number(process.env.PORT || 4173), hos
       }
       if (pathname === '/api/public-report') {
         return publicReportHandler(req, res);
+      }
+      if (pathname === '/api/canary-aws') {
+        return canaryAwsHandler(req, res);
       }
 
       // Static file serving for real public files only (never .env, .git, lib/, api/, tests/, package.json).
@@ -97,7 +101,8 @@ export async function startServer({ port = Number(process.env.PORT || 4173), hos
       req.on('error', resolve);
     });
     const bodyText = Buffer.concat(chunks).toString('utf8');
-    const ip = String(req.socket.remoteAddress || '127.0.0.1');
+    const xff = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+    const ip = xff || String(req.socket.remoteAddress || '127.0.0.1');
     const origin = `http://${req.headers.host || `${u.hostname}:${u.port}`}`;
     const out = await handleHoneypot({
       method: req.method || 'GET', pathname: safeDecode(u.pathname), queryString: u.search.replace(/^\?/, ''),

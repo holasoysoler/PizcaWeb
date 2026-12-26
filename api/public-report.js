@@ -40,6 +40,15 @@ export function sanitizePublicReport(data, lang = 'es') {
     return out;
   });
 
+  if (pub.infostealer && typeof pub.infostealer === 'object') {
+    pub.infostealer.topReplayPairs = (pub.infostealer.topReplayPairs || []).map(p => ({
+      domain: p.domain || '', sources: p.sources || 0,
+    }));
+    pub.infostealer.recentSignals = (pub.infostealer.recentSignals || []).map(s => ({
+      ...s, time: toHourIso(s.time),
+    }));
+  }
+
   if (pub.iocs) {
     pub.iocs.actionableWarning = es
       ? 'Vista pública sanitizada: los identificadores (actor-N) son correlacionales solo para este informe y los hashes originales, horas exactas y comandos detallados requieren token. Los rangos /24 enmascarados NO deben usarse como bloqueo en firewalls (bloquearían usuarios legítimos).'

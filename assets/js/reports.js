@@ -11,7 +11,7 @@
       archiveLink: 'Archivo histórico diario en GitHub (cti-reports) ↗', archiveNote: 'Generación diaria automática · sin intervención manual',
       lockBtn: 'Bloquear', unlockToggle: 'Ver informe completo', tokenLabel: 'Token de administrador (HONEYPOT_ADMIN_TOKEN)',
       tokenPh: 'Pega tu token aquí…', unlockSubmit: 'Desbloquear', refresh: 'Actualizar', tocSummary: 'Resumen',
-      tocTraps: 'Señuelos y clientes', tocActors: 'Actores', tocIncidents: 'Canary y Docker', tocMitre: 'MITRE ATT&CK', tocIocs: 'IOCs',
+      tocTraps: 'Señuelos y clientes', tocActors: 'Actores', tocIncidents: 'Canary y Docker', tocInfostealer: 'Infostealers', tocMitre: 'MITRE ATT&CK', tocIocs: 'IOCs',
       footerNote: 'Pablo Soler · Cybersecurity · Informes TLP:CLEAR generados automáticamente', footerPolicy: 'Política',
       tokenHint: 'El token se envía únicamente a /api/cti-report de este dominio mediante cabecera Authorization y se recuerda solo en esta pestaña (sessionStorage). Nunca se incluye en URLs ni en almacenamiento permanente.',
       accessPub: 'Vista pública sanitizada: IDs correlacionales y horas redondeadas a la hora; hashes y comandos ocultos.',
@@ -41,6 +41,17 @@
       evidences: 'evidencias', activeDays: 'días activos', dateCol: 'Fecha (UTC)', artexCol: 'Perfil ARTEX', canaryCol: 'Canary',
       iocUa: 'Etiquetas User-Agent sospechosas o frecuentes', iocPaths: 'Rutas más sondeadas',
       iocRanges: 'Rangos /24 observados (defanged · NO bloquear)', noRows: 'Sin registros en esta ventana.',
+      secInfostealer: 'Infostealers: credential stuffing y robo de sesión',
+      infPrivacyNote: 'Correlación por HMAC con sal diaria; jamás contraseñas ni emails en claro.',
+      infAttempts: 'Intentos de clave en login', infAccounts: 'Cuentas (huella diaria)', infStuffingSrc: 'Fuentes combo-list', infSpray: 'Claves en spray',
+      infCrossIp: 'Reúso desde varias IPs', infXmlrpc: 'Claves en XML-RPC', infCookies: 'Cookies reutilizadas', infAws: 'Canary AWS usadas',
+      infDomainsTitle: 'Dominios de correo objetivo (sin local-part)', infDomainsCol: 'Dominio', infEventsCol: 'Eventos',
+      infReplayTitle: 'Credenciales reutilizadas desde ≥2 IPs', infAccountCol: 'Cuenta (huella)', infPassCol: 'Huella clave (HMAC)', infSrcCol: 'IPs distintas',
+      infRecentTitle: 'Últimas señales de robo/reúso de credenciales', infSignalCol: 'Señal', infDomainCol: 'Dominio',
+      sigKinds: {
+        credential_reuse: 'Reúso honeytoken login', token_reuse_transport: 'Honeytoken en cabecera/body',
+        cookie_replay: 'Cookie sesión reutilizada', aws_canary: 'Clave AWS canary usada', credential_stuffing: 'Lote credential stuffing',
+      },
       lockedHiddenDetail: 'Vista pública: columnas de comandos y hashes ocultas. Usa «Ver informe completo» para verlas.',
       flags: {
         canary_reuse: 'Reúso canary', identity_rotation: 'Rotación UA', docker_poc: 'Docker PoC',
@@ -56,7 +67,7 @@
       archiveLink: 'Daily historical archive on GitHub (cti-reports) ↗', archiveNote: 'Daily automated generation · zero manual steps',
       lockBtn: 'Lock', unlockToggle: 'View full report', tokenLabel: 'Admin token (HONEYPOT_ADMIN_TOKEN)',
       tokenPh: 'Paste your token here…', unlockSubmit: 'Unlock', refresh: 'Refresh', tocSummary: 'Summary',
-      tocTraps: 'Decoys & clients', tocActors: 'Actors', tocIncidents: 'Canary & Docker', tocMitre: 'MITRE ATT&CK', tocIocs: 'IOCs',
+      tocTraps: 'Decoys & clients', tocActors: 'Actors', tocIncidents: 'Canary & Docker', tocInfostealer: 'Infostealers', tocMitre: 'MITRE ATT&CK', tocIocs: 'IOCs',
       footerNote: 'Pablo Soler · Cybersecurity · Automatically generated TLP:CLEAR reports', footerPolicy: 'Policy',
       tokenHint: 'The token is sent only to this domain’s /api/cti-report via the Authorization header and remembered only in this tab (sessionStorage). It is never placed in URLs or persistent storage.',
       accessPub: 'Sanitized public view: correlational IDs and hour-rounded timestamps; hashes and commands hidden.',
@@ -86,6 +97,17 @@
       evidences: 'evidence items', activeDays: 'active days', dateCol: 'Date (UTC)', artexCol: 'ARTEX profile', canaryCol: 'Canary',
       iocUa: 'Suspicious or frequent User-Agent tags', iocPaths: 'Most-probed paths',
       iocRanges: 'Observed /24 ranges (defanged · DO NOT block)', noRows: 'No records in this window.',
+      secInfostealer: 'Infostealers: credential stuffing & session theft',
+      infPrivacyNote: 'Daily-salted HMAC correlation only; never plaintext passwords or emails.',
+      infAttempts: 'Login password attempts', infAccounts: 'Accounts (daily fp)', infStuffingSrc: 'Combo-list sources', infSpray: 'Spray passwords',
+      infCrossIp: 'Cross-IP credential replay', infXmlrpc: 'XML-RPC packed creds', infCookies: 'Cookies replayed', infAws: 'AWS canaries hit',
+      infDomainsTitle: 'Targeted email domains (local-part stripped)', infDomainsCol: 'Domain', infEventsCol: 'Events',
+      infReplayTitle: 'Credentials replayed from >=2 IPs', infAccountCol: 'Account (fingerprint)', infPassCol: 'Password fp (HMAC)', infSrcCol: 'Distinct IPs',
+      infRecentTitle: 'Latest credential theft / replay signals', infSignalCol: 'Signal', infDomainCol: 'Domain',
+      sigKinds: {
+        credential_reuse: 'Honeytoken login reuse', token_reuse_transport: 'Honeytoken in header/body',
+        cookie_replay: 'Session cookie replay', aws_canary: 'AWS canary key used', credential_stuffing: 'Credential stuffing batch',
+      },
       lockedHiddenDetail: 'Public view: command and hash columns are hidden. Use “View full report” to reveal them.',
       flags: {
         canary_reuse: 'Canary reuse', identity_rotation: 'Identity rotation', docker_poc: 'Docker PoC',
@@ -325,6 +347,53 @@
 
     secInc.appendChild(grid);
     root.appendChild(secInc);
+
+    // Infostealer-ecosystem patterns (HMAC fingerprints only)
+    if (data.infostealer) {
+      const inf = data.infostealer;
+      const secInf = sectionHead('sec-infostealer', d.secInfostealer, d.infPrivacyNote);
+      const im = h('div', 'metric-grid');
+      im.appendChild(metricCard(d.infAttempts, num(inf.loginAttempts)));
+      im.appendChild(metricCard(d.infAccounts, num(inf.uniqueAccountFps)));
+      im.appendChild(metricCard(d.infStuffingSrc, num(inf.stuffingSourceCount), null, inf.stuffingSourceCount ? 'amber' : ''));
+      im.appendChild(metricCard(d.infSpray, num(inf.sprayingPasswordCount)));
+      im.appendChild(metricCard(d.infCrossIp, num(inf.crossIpCredentialReplayCount)));
+      im.appendChild(metricCard(d.infXmlrpc, num(inf.xmlrpcPackedCredentials), `${num(inf.xmlrpcMulticallRequests)} req`));
+      im.appendChild(metricCard(d.infCookies, num(inf.cookieReplays), `${num(inf.cookieIssued)} ${state.lang === 'es' ? 'emitidas' : 'issued'}`, inf.cookieReplays ? 'coral' : ''));
+      im.appendChild(metricCard(d.infAws, num(inf.awsHits), `${num(inf.awsAssigned)} pool`, inf.awsHits ? 'coral' : ''));
+      im.classList.add('metric-grid-4');
+      secInf.appendChild(im);
+
+      const ig = h('div', 'rp-2col');
+      ig.style.marginTop = '12px';
+      const domBlock = h('div', 'rp-inc-block');
+      domBlock.appendChild(h('h3', 'rp-inc-title', d.infDomainsTitle));
+      domBlock.appendChild(makeTable([d.infDomainsCol, d.infEventsCol], (inf.topDomains || []).map(x => [codeNode(x.domain), num(x.count)]), 'rp-narrow'));
+      ig.appendChild(domBlock);
+
+      const repBlock = h('div', 'rp-inc-block');
+      repBlock.appendChild(h('h3', 'rp-inc-title', d.infReplayTitle));
+      const repRows = (inf.topReplayPairs || []).map(p => state.unlocked
+        ? [codeNode(p.userHint || '—'), p.domain || '—', codeNode(p.passFp || '—'), num(p.sources)]
+        : [p.domain || '—', num(p.sources)]);
+      repBlock.appendChild(makeTable(
+        state.unlocked ? [d.infAccountCol, d.infDomainsCol, d.infPassCol, d.infSrcCol] : [d.infDomainsCol, d.infSrcCol],
+        repRows, 'rp-narrow',
+      ));
+      ig.appendChild(repBlock);
+      secInf.appendChild(ig);
+
+      const sigBlock = h('div', 'rp-inc-block');
+      sigBlock.style.marginTop = '12px';
+      sigBlock.appendChild(h('h3', 'rp-inc-title', d.infRecentTitle));
+      sigBlock.appendChild(makeTable(
+        [d.timeCol, d.ipMaskedCol, d.country, d.infSignalCol, d.infDomainCol],
+        (inf.recentSignals || []).map(s => [fmtIso(s.time), s.ipMasked || '—', s.country || '—', (d.sigKinds[s.kind] || s.kind), s.domain || '—']),
+        'rp-fit',
+      ));
+      secInf.appendChild(sigBlock);
+      root.appendChild(secInf);
+    }
 
     // MITRE
     const secMit = sectionHead('sec-mitre', d.secMitre);

@@ -178,32 +178,44 @@ test('Empty window produces honest zero-event report with no phantom MITRE techn
   assert.ok(data.summary.probes < 6, 'narrow window filtered older in-set events');
 });
 
-test('detail is captured sanitized for non-GET, present in admin logs/CTI, NEVER leaked in public feed', async () => {
+test('non-login POST detail sanitized in private logs; login passwords NEVER stored raw; nothing in public feed', async () => {
   const store = new MemoryStore();
   const prevToken = process.env.HONEYPOT_ADMIN_TOKEN;
   process.env.HONEYPOT_ADMIN_TOKEN = 'cti-privacy-token';
   try {
     const marker = 'TOP_SECRET_MARKER_424242';
+    const loginPass = 'VictimSecretLoginPass_987654';
+    await handleHoneypot({
+      method: 'POST', pathname: '/v1.44/containers/create',
+      bodyText: `{"Cmd":["${marker}"]}\nwith\ttabs\x00and\r\nnewlines ${'x'.repeat(300)}`,
+      ip: '198.51.100.77', country: 'NL', store, noDelay: true, nowMs: Date.now(),
+      headers: { 'user-agent': 'curl/8.0', 'content-type': 'application/json' },
+    });
     await handleHoneypot({
       method: 'POST', pathname: '/admin/login',
-      bodyText: `username=admin&password=${marker}\nwith\ttabs\x00and\r\nnewlines ${'x'.repeat(300)}`,
-      ip: '198.51.100.77', country: 'NL', store, noDelay: true, nowMs: Date.now(),
-      headers: { 'user-agent': 'curl/8.0' },
+      bodyText: `username=admin&password=${loginPass}\nwith\ttabs\x00and\r\nnewlines`,
+      ip: '198.51.100.78', country: 'NL', store, noDelay: true, nowMs: Date.now(),
+      headers: { 'user-agent': 'curl/8.0', 'content-type': 'application/x-www-form-urlencoded' },
     });
 
     const agg = await store.getAggregates();
-    assert.ok(agg.events[0].detail.includes(marker), 'detail stored on internal event');
-    assert.ok(agg.events[0].detail.length <= 140, 'detail capped to 140 chars');
-    assert.ok(!/[\r\n\x00\t]/.test(agg.events[0].detail), 'control chars/newlines stripped from detail');
+    const dockerEv = agg.events.find(e => e.trapId === 'docker');
+    const loginEv = agg.events.find(e => e.trapId === 'login');
+    assert.ok(dockerEv && dockerEv.detail.includes(marker), 'non-login detail stored on internal event');
+    assert.ok(dockerEv.detail.length <= 140, 'detail capped to 140 chars');
+    assert.ok(!/[\r\n\x00\t]/.test(dockerEv.detail), 'control chars/newlines stripped from detail');
+    assert.ok(loginEv && loginEv.detail.includes('login_attempts=1'), 'login detail is credential fingerprint summary');
+    assert.ok(!JSON.stringify(agg.events).includes(loginPass), 'login password never stored raw in events');
 
     const admin = await buildAdminLogs(store, { tokenHeader: 'cti-privacy-token' });
     assert.equal(admin.status, 200);
-    assert.ok(admin.body.includes(marker), 'admin NDJSON includes detail');
+    assert.ok(admin.body.includes(marker), 'admin NDJSON includes non-login detail');
+    assert.ok(!admin.body.includes(loginPass), 'admin NDJSON never exposes raw login password');
     for (const line of admin.body.trim().split('\n')) JSON.parse(line);
     assert.ok(admin.body.includes('"detail":'));
 
     const feed = await buildPublicFeed(store, { forceFresh: true });
-    assert.ok(!JSON.stringify(feed).includes(marker), 'detail marker never leaks to public feed');
+    assert.ok(!JSON.stringify(feed).includes(marker) && !JSON.stringify(feed).includes(loginPass), 'detail marker never leaks to public feed');
     for (const cap of feed.captures) assert.ok(!('detail' in cap), 'public capture has no detail key');
   } finally {
     if (prevToken === undefined) delete process.env.HONEYPOT_ADMIN_TOKEN;
@@ -387,7 +399,8 @@ test('Markdown tables render pipe-delimited rows with matching column counts', (
           assert.equal(lines[j].split(' | ').length, expectedPipes, `row column count matches header: ${lines[j]}`);
           rows++; j++;
         }
-        assert.ok(rows >= 1, 'table with observed data has body rows');
+        const hasEmptyNote = lines.slice(i + 1, i + 4).some(l => /^_.+_$/.test(l || ''));
+        assert.ok(rows >= 1 || hasEmptyNote, 'table has either body rows or an italic empty-state note');
         checkedTables++;
       }
     }
