@@ -1,6 +1,6 @@
 # pizca.sec — Intel Ledger + Honeypot defensivo para ARTEX (100% Vercel)
 
-Landing personal de **Pablo Soler** (OSINT · SIGINT · CTI) desplegada íntegramente en **Vercel** (sin servidor externo y usando solo capas gratuitas) que actúa además como honeypot activo para agentes autónomos de pentesting (ARTEX y derivados).
+Landing personal de **Pablo Soler** (Cybersecurity) desplegada íntegramente en **Vercel** (sin servidor externo y usando solo capas gratuitas) que actúa además como honeypot activo para agentes autónomos de pentesting (ARTEX y derivados).
 
 La portada muestra **telemetría real** de los señuelos. Recién desplegada empieza en ceros con un aviso de "las trampas están armadas y escuchando". Para ver cómo se ve llena sin esperar ataques reales, abre `https://tu-dominio/?demo=1` (muestra un aviso ámbar de **MODO DEMO**).
 
@@ -69,4 +69,4 @@ npx vercel link --project pizca
 npx vercel deploy --prod --yes
 ```
 
-`vercel.json` tiene `cleanUrls: false` para que rutas como `/.env` o `.php` no sufran redirecciones. La rama de trabajo de estos cambios es `feat/intel-ledger-honeypot` (no se ha tocado `main` ni se ha desplegado nada sin hacer login).
+`vercel.json` tiene `cleanUrls: false` (y no fija `trailingSlash`) para que rutas como `/.env` o `.php` no sufran redirecciones previas. La integración Git con GitHub está activa: cualquier `git push` a `main` despliega a producción automáticamente en `pizca.me` y `www.pizca.me`.
