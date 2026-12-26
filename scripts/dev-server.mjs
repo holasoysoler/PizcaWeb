@@ -12,6 +12,7 @@ import hpLogsHandler from '../api/hp-logs.js';
 import ctiReportHandler from '../api/cti-report.js';
 import publicReportHandler from '../api/public-report.js';
 import canaryAwsHandler from '../api/canary-aws.js';
+import canaryPoolHandler from '../api/canary-pool.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 function safeDecode(p) { try { return decodeURIComponent(p); } catch { return p; } }
@@ -56,6 +57,9 @@ export async function startServer({ port = Number(process.env.PORT || 4173), hos
       }
       if (pathname === '/api/canary-aws') {
         return canaryAwsHandler(req, res);
+      }
+      if (pathname === '/api/canary-pool') {
+        return canaryPoolHandler(req, res);
       }
 
       // Static file serving for real public files only (never .env, .git, lib/, api/, tests/, package.json).

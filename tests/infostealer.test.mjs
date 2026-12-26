@@ -8,7 +8,7 @@ import { parseCredentialAttempts, buildCredentialMeta, dailyHmacHex } from '../l
 import { buildCtiReportData, renderCtiMarkdown } from '../lib/cti/report.mjs';
 import { sanitizePublicReport, resetPublicReportCache } from '../api/public-report.js';
 import { handleAwsCanaryWebhook } from '../lib/honeypot/aws-canary.mjs';
-import { AWS_CANARY_POOL } from '../lib/honeypot/aws-canary-pool.mjs';
+import { setAwsPool, invalidateAwsPoolCache } from '../lib/honeypot/aws-canary-pool.mjs';
 import { startServer } from '../scripts/dev-server.mjs';
 
 function rawHttp({ port, path: reqPath = '/', method = 'GET', headers = {}, body = '' }) {
@@ -176,31 +176,42 @@ test('honeypot decoys, transport token reuse, session cookie replay and credenti
   }
 });
 
-test('AWS canary webhook verifies pool membership, dedups and ignores probes', async () => {
+test('AWS pool admin API and canary webhook membership, dedup and probes', async () => {
   const prevStore = process.env.KV_REST_API_URL;
   delete process.env.KV_REST_API_URL;
   const prevTok = process.env.KV_REST_API_TOKEN;
   delete process.env.KV_REST_API_TOKEN;
-  const backupPool = AWS_CANARY_POOL.slice();
+  const prevAdmin = process.env.HONEYPOT_ADMIN_TOKEN;
+  process.env.HONEYPOT_ADMIN_TOKEN = 'pool-admin-test-token';
   const store = new MemoryStore();
   setStoreForTests(store);
+  invalidateAwsPoolCache();
   resetPublicReportCache();
   const server = await startServer({ port: 0 });
   const port = server.address().port;
 
   try {
-    // Method guard
+    // Pool admin endpoint auth & upload via HTTP
+    assert.equal((await rawHttp({ port, path: '/api/canary-pool' })).status, 401);
+    const poolTok = 'aabbccdd001122334455667788';
+    const testPoolItem = { poolId: 'p-test', token: poolTok, accessKeyId: 'AKIAIOSFODNN7EXAMPLE', secretAccessKey: 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY' };
+    const put = await rawHttp({
+      port, path: '/api/canary-pool', method: 'PUT',
+      headers: { 'content-type': 'application/json', authorization: 'Bearer pool-admin-test-token' },
+      body: JSON.stringify({ pool: [testPoolItem, { bad: 'row' }] }),
+    });
+    assert.equal(put.status, 200);
+    assert.equal(JSON.parse(put.text).count, 1, 'invalid rows dropped by sanitizer');
+    const sum = await rawHttp({ port, path: '/api/canary-pool', headers: { authorization: 'Bearer pool-admin-test-token' } });
+    assert.ok(!sum.text.includes('wJalrXUtnFEMI'), 'pool summary never exposes secretAccessKey');
+
+    // Method guard on webhook
     const g = await rawHttp({ port, path: '/api/canary-aws' });
     assert.equal(g.status, 405);
 
     // Unknown/probe token (like canarytokens validate_webhook test POST) -> 200, nothing recorded
-    const poolTok = AWS_CANARY_POOL[0] ? AWS_CANARY_POOL[0].token : 'test_awspool_token_0123456789';
-    const testPool = [{ poolId: 'p-test', token: poolTok, accessKeyId: 'AKIATESTPOOLKEY00001', secretAccessKey: 'testsecretonly' }];
-    const probe = await handleAwsCanaryWebhook(store, { token: 'dummy_validation_probe_123', token_type: 'aws_keys' }, { pool: testPool, dedup: new Map() });
+    const probe = await handleAwsCanaryWebhook(store, { token: 'dummy_validation_probe_123', token_type: 'aws_keys' }, { pool: [testPoolItem], dedup: new Map() });
     assert.equal(probe.recorded, false);
-
-    // Register test token into the live pool module so api/canary-aws.js recognizes it
-    AWS_CANARY_POOL.splice(0, AWS_CANARY_POOL.length, { poolId: 'p-test', token: poolTok, accessKeyId: 'AKIATESTPOOLKEY00001', secretAccessKey: 'testsecretonly' });
 
     // Assign pool key to a simulated visitor
     await store.putToken(poolTok, { kind: 'aws_pool', poolId: 'p-test', sourcePath: '/.env', ipHash: 'visitorhash' });
@@ -234,21 +245,24 @@ test('AWS canary webhook verifies pool membership, dedups and ignores probes', a
     assert.equal(data.infostealer.awsHits, 1);
     assert.ok(data.infostealer.recentSignals.some(s => s.kind === 'aws_canary'));
   } finally {
-    AWS_CANARY_POOL.splice(0, AWS_CANARY_POOL.length, ...backupPool);
+    invalidateAwsPoolCache();
     server.close();
     setStoreForTests(null);
     resetPublicReportCache();
     if (prevStore !== undefined) process.env.KV_REST_API_URL = prevStore;
     if (prevTok !== undefined) process.env.KV_REST_API_TOKEN = prevTok;
+    if (prevAdmin !== undefined) process.env.HONEYPOT_ADMIN_TOKEN = prevAdmin;
+    else delete process.env.HONEYPOT_ADMIN_TOKEN;
   }
 });
 
 test('AWS canary pool assignment embeds pool keys and registers kind=aws_pool', async () => {
-  const backupPool = AWS_CANARY_POOL.slice();
-  const dummy = { poolId: 'test-unit-pool', token: 'unittestawstok0000001abc', accessKeyId: 'AKIAUNITTESTPOOLKEY1', secretAccessKey: 'unitTestSecretKeyOnlyDoNotUse0001' };
-  AWS_CANARY_POOL.splice(0, AWS_CANARY_POOL.length, dummy);
+  const dummy = { poolId: 'test-unit-pool', token: 'unittestawstok0000001abc', accessKeyId: 'AKIAIOSFODNN7EXAMPLE', secretAccessKey: 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY' };
   try {
     const store = new MemoryStore();
+    await setAwsPool(store, [dummy]);
+    invalidateAwsPoolCache();
+    await setAwsPool(store, [dummy]);
     const T0 = Date.UTC(2026, 0, 10, 12, 0, 0);
     const out = await handleHoneypot({ method: 'GET', pathname: '/.env', ip: '203.0.113.88', store, noDelay: true, nowMs: T0, headers: { 'user-agent': 'artex-recon' } });
     assert.ok(out.body.includes(`AWS_ACCESS_KEY_ID=${dummy.accessKeyId}`), 'env serves real pool access key id');
@@ -262,6 +276,6 @@ test('AWS canary pool assignment embeds pool keys and registers kind=aws_pool', 
     const data = buildCtiReportData({ events: agg.events, nowMs: T0 + 1000, windowHours: 1, lang: 'es' });
     assert.equal(data.infostealer.awsAssigned, 1, 'assignment reason counted in CTI summary');
   } finally {
-    AWS_CANARY_POOL.splice(0, AWS_CANARY_POOL.length, ...backupPool);
+    invalidateAwsPoolCache();
   }
 });
