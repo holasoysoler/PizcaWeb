@@ -13,8 +13,32 @@
   // Scene is authored in 88x64 coordinates inside a 2px native pixel-art border.
   var SW = 88, SH = 64, OX = 2, OY = 2;
   var W = SW + OX * 2, H = SH + OY * 2, SCALE = 2; // 92x68 virtual -> 184x136 CSS px (integer 2x pixels)
-  var activeSlot = null, activeCanvas = null, anchorBounds = null;
   var BAYER = [[0.125, 0.625], [0.875, 0.375]];
+
+  // Shared pixel bee sprite (8x7 virtual pixels) used around the pot and in the central flight trail.
+  function drawBeeSprite(set, bx, by, facingRight, flap) {
+    bx = Math.round(bx); by = Math.round(by);
+    var dir = facingRight ? 1 : -1;
+    function bset(dx, dy, c) { set(bx + dx * dir, by + dy, c); }
+    if (flap === 0) {
+      bset(-3, -4, T_HONEY); bset(-3, -3, T_HONEY);
+      bset(1, -4, T_HONEY); bset(1, -3, T_HONEY);
+    } else {
+      bset(-4, -3, T_HONEY); bset(-3, -3, T_HONEY);
+      bset(1, -3, T_HONEY); bset(2, -3, T_HONEY);
+    }
+    for (var dx = -4; dx <= 3; dx++) {
+      if (dx >= -3 && dx <= 2) { bset(dx, -2, T_INK); bset(dx, 2, T_INK); }
+      for (var dy = -1; dy <= 1; dy++) {
+        var c;
+        if (dx === -4 || dx === 3 || dx === -2 || dx === 1) c = T_INK;
+        else if (dx === 2 && dy === -1) c = T_INK;
+        else if (dy === 1 && dx !== 2) c = T_AMBER;
+        else c = T_HONEY;
+        bset(dx, dy, c);
+      }
+    }
+  }
 
   function mountPixelBear(slot) {
     if (!slot) return;
@@ -195,30 +219,6 @@
       set(cx + toeDir * 1, cy + 1, T_INK);
     }
 
-    function drawBee(bx, by, facingRight, flap) {
-      bx = Math.round(bx); by = Math.round(by);
-      var dir = facingRight ? 1 : -1;
-      function bset(dx, dy, c) { set(bx + dx * dir, by + dy, c); }
-      if (flap === 0) {
-        bset(-3, -4, T_HONEY); bset(-3, -3, T_HONEY);
-        bset(1, -4, T_HONEY); bset(1, -3, T_HONEY);
-      } else {
-        bset(-4, -3, T_HONEY); bset(-3, -3, T_HONEY);
-        bset(1, -3, T_HONEY); bset(2, -3, T_HONEY);
-      }
-      for (var dx = -4; dx <= 3; dx++) {
-        if (dx >= -3 && dx <= 2) { bset(dx, -2, T_INK); bset(dx, 2, T_INK); }
-        for (var dy = -1; dy <= 1; dy++) {
-          var c;
-          if (dx === -4 || dx === 3 || dx === -2 || dx === 1) c = T_INK;
-          else if (dx === 2 && dy === -1) c = T_INK;
-          else if (dy === 1 && dx !== 2) c = T_AMBER;
-          else c = T_HONEY;
-          bset(dx, dy, c);
-        }
-      }
-    }
-
     function drawSparkle(x, y, phase) {
       if (phase === 0) {
         set(x, y, T_HONEY);
@@ -366,7 +366,7 @@
         var x = b.bx + b.ax * Math.cos(tt * b.sx);
         var y = b.by + b.ay * Math.sin(tt * b.sy);
         var xp = b.bx + b.ax * Math.cos((tt - 1) * b.sx);
-        drawBee(x, y, x >= xp, (t + bi) & 1);
+        drawBeeSprite(set, x, y, x >= xp, (t + bi) & 1);
       }
 
       var data = img.data;
@@ -382,10 +382,6 @@
 
     var tick = 0;
     drawScene(tick);
-    activeSlot = slot;
-    activeCanvas = canvas;
-    anchorBounds = computeAnchorBounds(canvas);
-    scheduleAlign();
 
     function loopFn() {
       if (document.hidden) return;
@@ -407,88 +403,199 @@
     if (!reduceMotion) document.addEventListener('visibilitychange', onVis);
   }
 
-  function findWordRect(sub, word) {
-    var text = sub.textContent || '';
-    var idx = text.indexOf(word);
-    if (idx < 0) return null;
-    var walker = document.createTreeWalker(sub, NodeFilter.SHOW_TEXT);
-    var node, rem = idx;
-    while ((node = walker.nextNode())) {
-      if (rem <= node.textContent.length) {
-        var rg = document.createRange();
-        rg.setStart(node, rem);
-        rg.setEnd(node, rem + word.length);
-        return rg.getBoundingClientRect();
-      }
-      rem -= node.textContent.length;
-    }
-    return null;
-  }
+  // Odd-numbered bee swarm (5 bees) flying on an organic S-curve through the free middle zone
+  // of the hero (between left text ink and the right stats+bear column), guiding the eye to the bear.
+  function mountBeeTrail(hero) {
+    var canvas = document.createElement('canvas');
+    canvas.className = 'pxb-trail-cv';
+    canvas.setAttribute('aria-hidden', 'true');
+    hero.appendChild(canvas);
+    var ctx = canvas.getContext('2d');
+    var off = document.createElement('canvas');
+    var octx = off.getContext('2d');
+    var img = null, buf = null;
+    var vw = 0, vh = 0, t = 0, timer = null;
+    var pts = [], cumLen = [], totalLen = 0;
+    var cp = { p0: { x: 10, y: 40 }, p1: { x: 40, y: 4 }, p2: { x: 100, y: 120 }, p3: { x: 180, y: 90 } };
 
-  // Exact frame-0 silhouette bounds (ground/grass bottom row is static across all animation ticks).
-  function computeAnchorBounds(canvas) {
-    var d = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
-    var minY = -1, maxY = -1, leftOnMaxY = 0;
-    for (var y = 0; y < canvas.height; y++) {
-      for (var x = 0; x < canvas.width; x++) {
-        if (d[(y * canvas.width + x) * 4 + 3] > 0) {
-          if (minY < 0) minY = y;
-          if (y > maxY) { maxY = y; leftOnMaxY = x; }
-          break;
+    function bezier(u) {
+      var p0 = cp.p0, p1 = cp.p1, p2 = cp.p2, p3 = cp.p3;
+      var iu = 1 - u;
+      return {
+        x: iu * iu * iu * p0.x + 3 * iu * iu * u * p1.x + 3 * iu * u * u * p2.x + u * u * u * p3.x,
+        y: iu * iu * iu * p0.y + 3 * iu * iu * u * p1.y + 3 * iu * u * u * p2.y + u * u * u * p3.y
+      };
+    }
+
+    function buildPath() {
+      pts = []; cumLen = [0]; totalLen = 0;
+      var N = 120, prev = bezier(0);
+      pts.push(prev);
+      for (var i = 1; i <= N; i++) {
+        var p = bezier(i / N);
+        totalLen += Math.hypot(p.x - prev.x, p.y - prev.y);
+        pts.push(p); cumLen.push(totalLen);
+        prev = p;
+      }
+    }
+
+    function pointAtLength(s) {
+      if (s <= 0) return pts[0];
+      if (s >= totalLen) return pts[pts.length - 1];
+      var lo = 0, hi = cumLen.length - 1;
+      while (lo < hi) {
+        var mid = (lo + hi) >> 1;
+        if (cumLen[mid] < s) lo = mid + 1; else hi = mid;
+      }
+      var i = Math.max(1, lo);
+      var span = cumLen[i] - cumLen[i - 1] || 1;
+      var f = (s - cumLen[i - 1]) / span;
+      return { x: pts[i - 1].x + (pts[i].x - pts[i - 1].x) * f, y: pts[i - 1].y + (pts[i].y - pts[i - 1].y) * f };
+    }
+
+    function applyLayout() {
+      if (window.innerWidth <= 1120) { canvas.style.display = 'none'; return; }
+      var h1 = document.getElementById('heroTitle');
+      var sub = hero.querySelector('.hero-sub');
+      var kicker = hero.querySelector('.kicker');
+      var col = hero.querySelector('.hero-bear-col');
+      var stats = hero.querySelector('.hero-stats');
+      if (!h1 || !sub || !col || !stats) return;
+
+      function maxInkRight(el) {
+        var r = document.createRange(); r.selectNodeContents(el);
+        var rs = r.getClientRects(), m = 0;
+        for (var i = 0; i < rs.length; i++) if (rs[i].width > 1) m = Math.max(m, rs[i].right);
+        return m || el.getBoundingClientRect().right;
+      }
+      var hr = hero.getBoundingClientRect();
+      var textRight = Math.max(maxInkRight(h1), maxInkRight(sub));
+      var statsRect = stats.getBoundingClientRect();
+      var bearCv = col.querySelector('canvas');
+      var bearRect = bearCv ? bearCv.getBoundingClientRect() : col.getBoundingClientRect();
+      var zoneLeft = textRight + 24;
+      // Horizontal reach extends to just left of the bear (the space below stats is also free).
+      var zoneRight = bearRect.left - 26;
+      var zoneTop = kicker ? kicker.getBoundingClientRect().top - 4 : hr.top + 10;
+      var zoneBottom = Math.min(hr.bottom - 14, bearRect.bottom + 10);
+
+      if (zoneRight - zoneLeft < 210 || zoneBottom - zoneTop < 140) {
+        canvas.style.display = 'none';
+        return;
+      }
+      vw = Math.floor((zoneRight - zoneLeft) / SCALE);
+      vh = Math.floor((zoneBottom - zoneTop) / SCALE);
+      canvas.style.display = 'block';
+      canvas.style.left = Math.round(zoneLeft - hr.left) + 'px';
+      canvas.style.top = Math.round(zoneTop - hr.top) + 'px';
+      canvas.style.width = (vw * SCALE) + 'px';
+      canvas.style.height = (vh * SCALE) + 'px';
+      canvas.width = vw;
+      canvas.height = vh;
+      off.width = vw; off.height = vh;
+      octx.imageSmoothingEnabled = false;
+      ctx.imageSmoothingEnabled = false;
+      img = octx.createImageData(vw, vh);
+      buf = new Uint8Array(vw * vh);
+
+      // S-curve in virtual px: lift gently on left, dip below stats block, then sweep into bear's left side.
+      var sxLimit = (statsRect.left - zoneLeft - 22) / SCALE;
+      var statsBotRel = (statsRect.bottom - zoneTop + 14) / SCALE;
+      var cw = vw, ch = vh;
+      cp = {
+        p0: { x: 10, y: ch * 0.34 },
+        p1: { x: cw * 0.24, y: 3 },
+        p2: { x: Math.max(cw * 0.36, sxLimit * 0.82), y: ch - 6 },
+        p3: { x: cw - 8, y: (bearRect.top - zoneTop + (bearRect.height * 0.52)) / SCALE }
+      };
+      // Guard: curve must pass below stats bottom before crossing stats.left horizontal line.
+      for (var iter = 0; iter < 24; iter++) {
+        var crossY = Infinity;
+        for (var uu = 0; uu <= 1.0001; uu += 0.01) {
+          var bp = bezier(uu);
+          if (bp.x >= sxLimit && bp.y < crossY) crossY = bp.y;
         }
+        if (crossY >= statsBotRel) break;
+        cp.p2.x = Math.max(cw * 0.24, cp.p2.x - 5);
+        cp.p1.y = Math.max(2, cp.p1.y - 1);
       }
-    }
-    if (minY < 0) { minY = 0; maxY = canvas.height - 1; }
-    return { topRow: Math.max(0, minY - 4), bottomRow: maxY, leftOnBottom: leftOnMaxY };
-  }
 
-  function alignBearToHow() {
-    var slot = activeSlot, canvas = activeCanvas, b = anchorBounds;
-    if (!slot || !canvas || !b || !canvas.isConnected) return;
-    slot.style.position = 'relative';
-    slot.style.left = '0px';
-    slot.style.top = '0px';
-    slot.style.marginBottom = '0px';
-    if (window.innerWidth <= 1120 || document.documentElement.lang !== 'en') return;
-    var sub = document.querySelector('.hero-sub');
-    if (!sub) return;
-    var how = findWordRect(sub, 'how');
-    if (!how) return;
-
-    var full = document.createRange();
-    full.selectNodeContents(sub);
-    var rects = full.getClientRects();
-    var maxTextBottom = how.bottom;
-    for (var i = 0; i < rects.length; i++) {
-      if (rects[i].width > 2) maxTextBottom = Math.max(maxTextBottom, rects[i].bottom);
+      buildPath();
+      drawFrame();
     }
 
-    // Bottom-left pixel (corner of bottom-left silhouette band) sits exactly under how.left.
-    var cr = canvas.getBoundingClientRect();
-    var scale = cr.width / canvas.width;
-    var boxLeftTarget = how.left - b.leftOnBottom * scale;
-    var boxTopTarget = (maxTextBottom + 12) - b.topRow * scale;
-    var dx = boxLeftTarget - cr.left;
-    var dy = boxTopTarget - cr.top;
-    slot.style.left = (Math.round(dx * 100) / 100) + 'px';
-    slot.style.top = (Math.round(dy * 100) / 100) + 'px';
-    // Grow hero below bear so it never crosses the hero bottom rule.
-    slot.style.marginBottom = (Math.max(0, dy + 10)) + 'px';
-  }
+    function drawFrame() {
+      if (!canvas.style.display || canvas.style.display === 'none' || !buf) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  var alignTimer = null;
-  function scheduleAlign() {
-    clearTimeout(alignTimer);
-    alignTimer = setTimeout(alignBearToHow, 60);
-    requestAnimationFrame(function () { setTimeout(alignBearToHow, 0); });
-  }
+      // Pixel dotted flight trail along the S-curve (1 virtual px = 2 CSS px, same grain as bee sprite).
+      ctx.fillStyle = 'rgba(240, 197, 59, 0.45)';
+      var spacing = 4.5;
+      for (var s = 4; s < totalLen - 4; s += spacing) {
+        var dp = pointAtLength(s);
+        ctx.fillRect(Math.round(dp.x), Math.round(dp.y), 1, 1);
+      }
 
-  window.addEventListener('resize', scheduleAlign);
-  document.addEventListener('click', function (e) {
-    if (e.target && e.target.closest && e.target.closest('#langToggle')) setTimeout(alignBearToHow, 30);
-  });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(alignBearToHow, 20); });
+      // 5 bees (odd number) along the curve with gentle phase-shifted bobbing.
+      var uBase = [0.08, 0.26, 0.45, 0.64, 0.83];
+      buf.fill(0);
+      function set(x, y, c) {
+        x = x | 0; y = y | 0;
+        if (x >= 0 && x < vw && y >= 0 && y < vh) buf[y * vw + x] = c;
+      }
+      for (var bi = 0; bi < uBase.length; bi++) {
+        var u = uBase[bi] + Math.cos(t * 0.045 + bi * 1.7) * 0.008;
+        var p = pointAtLength(u * totalLen);
+        var q = pointAtLength(Math.min(totalLen, u * totalLen + 3));
+        var bob = Math.sin(t * 0.19 + bi * 2.1) * 2.2;
+        var facingRight = q.x >= p.x;
+        drawBeeSprite(set, p.x, p.y + bob, facingRight, (t + bi) & 1);
+      }
+
+      var data = img.data;
+      for (var i = 0, j = 0; i < vw * vh; i++, j += 4) {
+        var rgba = RGB[buf[i]];
+        data[j] = rgba[0]; data[j + 1] = rgba[1]; data[j + 2] = rgba[2]; data[j + 3] = rgba[3];
+      }
+      octx.putImageData(img, 0, 0);
+      ctx.drawImage(off, 0, 0, vw, vh, 0, 0, canvas.width, canvas.height);
+    }
+
+    var reduceMotion = false;
+    try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    function startTimer() {
+      if (timer || document.hidden || reduceMotion) return;
+      timer = setInterval(function () {
+        t++;
+        drawFrame();
+      }, 128);
+    }
+
+    applyLayout();
+    startTimer();
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        clearInterval(timer); timer = null;
+      } else {
+        startTimer();
+      }
+    });
+
+    var rt = null;
+    function scheduleLayout() {
+      clearTimeout(rt);
+      rt = setTimeout(applyLayout, 60);
+    }
+    window.addEventListener('resize', scheduleLayout);
+    window.addEventListener('load', scheduleLayout);
+    document.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('#langToggle')) setTimeout(applyLayout, 80);
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(applyLayout, 20); });
+  }
 
   var el = document.getElementById('heroBear');
   if (el) mountPixelBear(el);
+  var heroEl = document.querySelector('.hero');
+  if (heroEl && el) mountBeeTrail(heroEl);
 })();
