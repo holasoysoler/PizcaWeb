@@ -642,13 +642,6 @@ a:hover { color: var(--sage); }
 .hs-4, .heat-cell.hs-4 { background: #e2a12d; box-shadow: none; }
 .hs-5, .heat-cell.hs-5 { background: #f5c53b; box-shadow: none; }
 
-.card-heat {
-  border-color: rgba(208, 125, 30, 0.26);
-}
-.card-heat #heatTitle { color: #f5c53b; }
-.card-heat .heat-day,
-.card-heat .heat-hour { color: #b59874; }
-
 .heat-hour {
   font-family: var(--mono);
   font-size: 9px;
