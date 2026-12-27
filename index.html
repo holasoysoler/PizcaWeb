@@ -27,9 +27,10 @@
   <link rel="me" href="https://www.linkedin.com/in/pablo-soler-540a4931/">
   <link rel="preload" href="/assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/JetBrainsMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/ledger.css?v=8">
+  <link rel="stylesheet" href="/assets/css/ledger.css?v=9">
   <link rel="stylesheet" href="/assets/css/pixel-bear.css?v=3">
-  <script src="/assets/js/ledger.js?v=6" defer></script>
+  <script src="/assets/js/ledger.js?v=7" defer></script>
+  <script src="/assets/js/ledger-drilldown.js?v=1" defer></script>
   <script src="/assets/js/pixel-bear.js?v=9" defer></script>
 </head>
 <body>
@@ -78,15 +79,15 @@
           <div id="heroBear" class="hero-bear" role="img" aria-label="Oso pixel art con un tarro de miel rodeado de abejas"></div>
         </div>
         <dl class="hero-stats">
-          <div class="hero-stat">
+          <div class="hero-stat is-clickable" data-hero-stat="tarpit" role="button" tabindex="0">
             <dt data-i18n="statTarpit">Tiempo en tarpit</dt>
             <dd class="sage" id="statTarpit">0.0h</dd>
           </div>
-          <div class="hero-stat">
+          <div class="hero-stat is-clickable" data-hero-stat="countries" role="button" tabindex="0">
             <dt data-i18n="statCountries">Países de origen</dt>
             <dd id="statCountries">0</dd>
           </div>
-          <div class="hero-stat">
+          <div class="hero-stat is-clickable" data-hero-stat="traps" role="button" tabindex="0">
             <dt data-i18n="statTraps">Señuelos en línea</dt>
             <dd>7/7</dd>
           </div>
@@ -103,7 +104,7 @@
       </noscript>
 
       <section class="kpis" id="kpis" aria-label="Métricas principales">
-        <div class="kpi">
+        <div class="kpi is-clickable" data-kpi="sources" role="button" tabindex="0">
           <div class="kpi-top"><span class="kpi-label" data-i18n="kpiSources">Fuentes únicas</span></div>
           <div class="kpi-num" id="kpiSources">0</div>
           <div class="kpi-bottom">
@@ -111,7 +112,7 @@
             <svg class="spark" id="sparkSources" viewBox="0 0 96 26" aria-hidden="true"></svg>
           </div>
         </div>
-        <div class="kpi">
+        <div class="kpi is-clickable" data-kpi="probes" role="button" tabindex="0">
           <div class="kpi-top"><span class="kpi-label" data-i18n="kpiProbes">Sondas a señuelos</span></div>
           <div class="kpi-num" id="kpiProbes">0</div>
           <div class="kpi-bottom">
@@ -119,7 +120,7 @@
             <svg class="spark" id="sparkProbes" viewBox="0 0 96 26" aria-hidden="true"></svg>
           </div>
         </div>
-        <div class="kpi sage">
+        <div class="kpi sage is-clickable" data-kpi="ai" role="button" tabindex="0">
           <div class="kpi-top"><span class="kpi-label" data-i18n="kpiArtex">Agentes IA (score ≥ 60)</span></div>
           <div class="kpi-num" id="kpiArtex">0</div>
           <div class="kpi-bottom">
@@ -127,7 +128,7 @@
             <svg class="spark" id="sparkArtex" viewBox="0 0 96 26" aria-hidden="true"></svg>
           </div>
         </div>
-        <div class="kpi critical">
+        <div class="kpi critical is-clickable" data-kpi="canaries" role="button" tabindex="0">
           <div class="kpi-top"><span class="kpi-label" data-i18n="kpiCanaries">Honeytokens activados</span></div>
           <div class="kpi-num" id="kpiCanaries">0</div>
           <div class="kpi-bottom">
@@ -298,5 +299,28 @@
       </footer>
     </div>
   </main>
+
+  <dialog id="ledgerModal" class="ledger-modal" aria-labelledby="ledgerModalTitle">
+    <div class="lm-head">
+      <div class="lm-head-text">
+        <p class="lm-kicker" id="ledgerModalKicker">DETALLE TELEMETRÍA · DATOS EN VIVO</p>
+        <h2 id="ledgerModalTitle" class="lm-title">Detalle</h2>
+        <p class="lm-sub" id="ledgerModalSub"></p>
+      </div>
+      <button type="button" class="lm-close" id="ledgerModalClose" aria-label="Cerrar">×</button>
+    </div>
+    <div class="lm-bar" id="ledgerModalBar">
+      <button type="button" class="lm-back" id="ledgerModalBack" hidden>← Volver</button>
+      <div class="lm-tabs" id="ledgerModalTabs" role="group" aria-label="Vista de detalle">
+        <button type="button" data-lm-view="events" class="lm-tab active">Capturas</button>
+        <button type="button" data-lm-view="sources" class="lm-tab">Fuentes</button>
+        <button type="button" data-lm-view="countries" class="lm-tab">Países</button>
+        <button type="button" data-lm-view="traps" class="lm-tab">Señuelos</button>
+      </div>
+    </div>
+    <div class="lm-chips" id="ledgerModalChips"></div>
+    <div class="lm-body" id="ledgerModalBody" aria-live="polite"></div>
+    <div class="lm-foot" id="ledgerModalFoot"></div>
+  </dialog>
 </body>
 </html>

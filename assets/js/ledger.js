@@ -502,7 +502,10 @@
     var labels = FUNNEL_LABELS[lang] || FUNNEL_LABELS.es;
     var rows = Array.isArray(funnel) ? funnel.slice(0, 5) : [];
     rows.forEach(function (row, i) {
-      var item = el('div', 'funnel-row');
+      var item = el('div', 'funnel-row is-clickable');
+      item.setAttribute('tabindex', '0');
+      item.setAttribute('role', 'button');
+      item.setAttribute('data-funnel-idx', String(i));
       var meta = el('div', 'funnel-meta');
       meta.appendChild(el('span', 'funnel-label', labels[i] || row.label || ''));
       var val = el('span', 'funnel-val');
@@ -565,7 +568,10 @@
     rows.forEach(function (u) { maxShare = Math.max(maxShare, Number(u.share) || 0); });
     rows.forEach(function (u) {
       var share = Number(u.share) || 0;
-      var item = el('div', 'ua-row');
+      var item = el('div', 'ua-row is-clickable');
+      item.setAttribute('tabindex', '0');
+      item.setAttribute('role', 'button');
+      item.setAttribute('data-ua-label', u.label || '');
       var meta = el('div', 'ua-meta');
       var name = el('span', 'ua-name', u.label || '—');
       if (u.family) name.title = u.family;
@@ -590,7 +596,9 @@
     if (!wrap || !Array.isArray(traps)) return;
     while (wrap.firstChild) wrap.removeChild(wrap.firstChild);
     traps.slice(0, 7).forEach(function (trap) {
-      var chip = el('div', 'trap-chip');
+      var chip = el('div', 'trap-chip is-clickable');
+      chip.setAttribute('tabindex', '0');
+      chip.setAttribute('role', 'button');
       chip.setAttribute('data-trap-id', trap.id || '');
       var top = el('div', 'trap-top');
       top.appendChild(el('span', 'trap-on', 'ON'));
@@ -633,8 +641,11 @@
       return;
     }
 
-    rows.forEach(function (r) {
-      var tr = el('tr');
+    rows.forEach(function (r, rowIdx) {
+      var tr = el('tr', 'is-clickable');
+      tr.setAttribute('tabindex', '0');
+      tr.setAttribute('role', 'button');
+      tr.setAttribute('data-cap-idx', String(rowIdx));
       var sig = rowSignature(r);
       if (canFlash && !prevSigs.has(sig)) tr.classList.add('row-new');
 
@@ -1033,6 +1044,7 @@
 
   window.PizcaLedger = Object.freeze({
     render: renderFeed,
-    escapeHtml: escapeHtml
+    escapeHtml: escapeHtml,
+    getFeed: function () { return lastFeed; }
   });
 })();

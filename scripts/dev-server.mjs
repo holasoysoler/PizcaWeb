@@ -14,6 +14,7 @@ import publicReportHandler from '../api/public-report.js';
 import canaryAwsHandler from '../api/canary-aws.js';
 import canaryPoolHandler from '../api/canary-pool.js';
 import ctiConfigHandler from '../api/cti-config.js';
+import publicCapturesHandler from '../api/public-captures.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 function safeDecode(p) { try { return decodeURIComponent(p); } catch { return p; } }
@@ -64,6 +65,9 @@ export async function startServer({ port = Number(process.env.PORT || 4173), hos
       }
       if (pathname === '/api/cti-config') {
         return ctiConfigHandler(req, res);
+      }
+      if (pathname === '/api/public-captures') {
+        return publicCapturesHandler(req, res);
       }
 
       // Static file serving for real public files only (never .env, .git, lib/, api/, tests/, package.json).
