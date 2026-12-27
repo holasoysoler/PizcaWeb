@@ -25,7 +25,8 @@
     "api/cti-report.js": { "maxDuration": 15 },
     "api/public-report.js": { "maxDuration": 10 },
     "api/canary-aws.js": { "maxDuration": 10 },
-    "api/canary-pool.js": { "maxDuration": 10 }
+    "api/canary-pool.js": { "maxDuration": 10 },
+    "api/cti-config.js": { "maxDuration": 10 }
   },
   "git": {
     "deploymentEnabled": { "cti-reports": false }

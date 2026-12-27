@@ -48,6 +48,7 @@
       infDomainsTitle: 'Dominios de correo objetivo (sin local-part)', infDomainsCol: 'Dominio', infEventsCol: 'Eventos',
       infReplayTitle: 'Credenciales reutilizadas desde ≥2 IPs', infAccountCol: 'Cuenta (huella)', infPassCol: 'Huella clave (HMAC)', infSrcCol: 'IPs distintas',
       infRecentTitle: 'Últimas señales de robo/reúso de credenciales', infSignalCol: 'Señal', infDomainCol: 'Dominio',
+      includeSelfTestLabel: 'Incluir mis pruebas de verificación', selfTestsExcludedLabel: 'pruebas propias excluidas',
       sigKinds: {
         credential_reuse: 'Reúso honeytoken login', token_reuse_transport: 'Honeytoken en cabecera/body',
         cookie_replay: 'Cookie sesión reutilizada', aws_canary: 'Clave AWS canary usada', credential_stuffing: 'Lote credential stuffing',
@@ -104,6 +105,7 @@
       infDomainsTitle: 'Targeted email domains (local-part stripped)', infDomainsCol: 'Domain', infEventsCol: 'Events',
       infReplayTitle: 'Credentials replayed from >=2 IPs', infAccountCol: 'Account (fingerprint)', infPassCol: 'Password fp (HMAC)', infSrcCol: 'Distinct IPs',
       infRecentTitle: 'Latest credential theft / replay signals', infSignalCol: 'Signal', infDomainCol: 'Domain',
+      includeSelfTestLabel: 'Include my verification self-tests', selfTestsExcludedLabel: 'self-tests excluded',
       sigKinds: {
         credential_reuse: 'Honeytoken login reuse', token_reuse_transport: 'Honeytoken in header/body',
         cookie_replay: 'Session cookie replay', aws_canary: 'AWS canary key used', credential_stuffing: 'Credential stuffing batch',
@@ -130,7 +132,7 @@
   let savedToken = '';
   try { savedToken = sessionStorage.getItem('pizca.hp.token') || ''; } catch { /* ignore */ }
 
-  const state = { lang: initialLang, days: initialDays, token: savedToken, unlocked: false, data: null };
+  const state = { lang: initialLang, days: initialDays, token: savedToken, unlocked: false, data: null, excludeSelfTest: true };
   let reqSeq = 0;
   const t = () => STR[state.lang] || STR.es;
 
@@ -249,7 +251,8 @@
     root.textContent = '';
     const d = t();
 
-    $('windowMeta').textContent = `${d.windowFrom} ${fmtIso(data.meta.from)} → ${fmtIso(data.meta.to)} · ${d.windowGen} ${fmtIso(data.meta.generatedAt)} · ${d.windowRetention}`;
+    const exclNote = data.meta && data.meta.excludeSelfTest ? ` · ${data.meta.selfTestsExcluded || 0} ${d.selfTestsExcludedLabel}` : '';
+    $('windowMeta').textContent = `${d.windowFrom} ${fmtIso(data.meta.from)} → ${fmtIso(data.meta.to)} · ${d.windowGen} ${fmtIso(data.meta.generatedAt)} · ${d.windowRetention}${exclNote}`;
 
     // Summary metrics
     const s = data.summary || {};
@@ -465,7 +468,7 @@
     const ep = unlocked ? '/api/cti-report' : '/api/public-report';
     const headers = { Accept: 'application/json' };
     if (unlocked) headers.Authorization = `Bearer ${state.token}`;
-    return fetch(`${ep}?format=json&days=${state.days}&lang=${state.lang}`, { headers, cache: 'no-store' });
+    return fetch(`${ep}?format=json&days=${state.days}&lang=${state.lang}&excludeSelfTest=${state.excludeSelfTest ? '1' : '0'}`, { headers, cache: 'no-store' });
   }
 
   async function loadReport() {
@@ -512,7 +515,7 @@
     const headers = {};
     if (state.unlocked) headers.Authorization = `Bearer ${state.token}`;
     try {
-      const r = await fetch(`${ep}?format=${format}&days=${state.days}&lang=${state.lang}&download=1`, { headers });
+      const r = await fetch(`${ep}?format=${format}&days=${state.days}&lang=${state.lang}&download=1&excludeSelfTest=${state.excludeSelfTest ? '1' : '0'}`, { headers });
       if (!r.ok) throw new Error('http ' + r.status);
       const blob = await r.blob();
       const day = (state.data && state.data.meta.generatedAt || '').slice(0, 10) || new Date().toISOString().slice(0, 10);
@@ -552,6 +555,10 @@
   });
 
   $('refreshBtn').addEventListener('click', () => loadReport());
+  $('includeSelfTest').addEventListener('change', (e) => {
+    state.excludeSelfTest = !e.target.checked;
+    loadReport();
+  });
   $('dlMdBtn').addEventListener('click', () => downloadFormat('md'));
   $('dlJsonBtn').addEventListener('click', () => downloadFormat('json'));
 

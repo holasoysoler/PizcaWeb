@@ -143,3 +143,19 @@ npm run canary:aws-pool -- --upload /ruta/local/pool.json
 - Requiere `HONEYPOT_ADMIN_TOKEN` (en variable de entorno o `~/.config/pizca-honeypot.env`).
 - Endpoint admin `api/canary-pool.js` protegido con el mismo token (`PUT`/`POST` para guardar, `GET` resumen sin `secretAccessKey`, `DELETE` para vaciar). `POST /api/canary-aws` es público únicamente para recibir webhooks de Canarytokens y solo registra alertas cuyo `token` pertenezca al pool y haya sido asignado a un visitante.
 - Los `auth_token` de gestión de Canarytokens quedan guardados localmente en `~/.config/pizca-canary-aws-manage.json` (`chmod 600`), fuera del repositorio.
+
+### Excluir pruebas propias (tráfico orgánico)
+
+Para que las verificaciones propias no se confundan con actividad real de atacantes:
+
+- **Marcado anti-suplantación:** cualquier petición con cabecera `X-Honeypot-Selftest: <HONEYPOT_ADMIN_TOKEN>` que coincida en tiempo constante con `HONEYPOT_ADMIN_TOKEN` queda guardada con `selfTest: true`. Si el token es incorrecto (o falta), el header se ignora: un atacante no puede ocultar su actividad marcándola como prueba nuestra. Ejemplo de sonda propia:
+  ```bash
+  curl -H "X-Honeypot-Selftest: $HONEYPOT_ADMIN_TOKEN" https://www.pizca.me/.env
+  ```
+- **Fuentes propias históricas en Upstash:** además de la bandera, el servidor guarda en `hp:selftest_sources` una lista de `ipHash` (hashes internos, nunca IPs completas) para excluir también pruebas antiguas ya guardadas sin bandera. Se gestiona con el endpoint admin `api/cti-config.js` (`PUT`/`POST` con `{ "sourceHashes": [...] }`, `GET` consulta, `DELETE` borra; requiere `Authorization: Bearer $HONEYPOT_ADMIN_TOKEN`).
+- **Dónde filtrar:**
+  - **Web `/reports.html`:** casilla «Incluir mis pruebas de verificación» (desmarcada por defecto → solo tráfico orgánico, e indica cuántas pruebas propias se han excluido).
+  - **Endpoint público `/api/public-report`:** excluye self-tests por defecto (`excludeSelfTest=0` para incluirlos).
+  - **Endpoint privado `/api/cti-report`:** añade `excludeSelfTest=1` (por defecto `0` muestra todo; con filtro las descargas llevan prefijo `cti-organic-`).
+  - **CLI:** `npm run report -- --days 7 --latest --exclude-self-test` (alias `--organic`).
+  - **Informes automáticos de GitHub Actions:** ya se generan con `--exclude-self-test` (orgánicos), indicando dentro del propio Markdown cuántas pruebas propias se excluyeron.

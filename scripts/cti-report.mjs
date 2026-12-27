@@ -11,7 +11,7 @@ import { renderCtiMarkdown } from '../lib/cti/report.mjs';
 
 function parseArgs(argv) {
   const opts = {};
-  const boolFlags = new Set(['latest', 'no-dated', 'help']);
+  const boolFlags = new Set(['latest', 'no-dated', 'help', 'exclude-self-test', 'organic']);
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (!arg.startsWith('--')) continue;
@@ -41,7 +41,7 @@ function tokenFromEnvFile() {
 export async function main(argv = process.argv.slice(2)) {
   const opts = parseArgs(argv);
   if (opts.help) {
-    console.log('Usage: node scripts/cti-report.mjs [--url https://www.pizca.me] [--token TOKEN] [--hours 168 | --days 7] [--lang es|en] [--format md|json|both] [--out reports] [--latest] [--no-dated]');
+    console.log('Usage: node scripts/cti-report.mjs [--url https://www.pizca.me] [--token TOKEN] [--hours 168 | --days 7] [--lang es|en] [--format md|json|both] [--out reports] [--latest] [--no-dated] [--exclude-self-test | --organic]');
     return;
   }
 
@@ -59,9 +59,10 @@ export async function main(argv = process.argv.slice(2)) {
 
   const lang = opts.lang === 'en' ? 'en' : 'es';
   const format = ['md', 'json', 'both'].includes(opts.format) ? opts.format : 'both';
+  const excludeSelfTest = Boolean(opts['exclude-self-test'] || opts.organic);
   const outDir = path.resolve(opts.out || 'reports');
 
-  const endpoint = `${baseUrl}/api/cti-report?format=json&hours=${encodeURIComponent(hours)}&lang=${encodeURIComponent(lang)}`;
+  const endpoint = `${baseUrl}/api/cti-report?format=json&hours=${encodeURIComponent(hours)}&lang=${encodeURIComponent(lang)}${excludeSelfTest ? '&excludeSelfTest=1' : ''}`;
   let res;
   try {
     res = await fetch(endpoint, { headers: { Authorization: `Bearer ${token}`, Accept: 'application/json' } });
@@ -119,6 +120,7 @@ export async function main(argv = process.argv.slice(2)) {
   const s = data.summary;
   console.log(`Informe CTI generado (ventana ${data.meta.windowHours} h, idioma ${data.meta.lang}, TLP:CLEAR)`);
   console.log(`  Capturas: ${s.probes} | Fuentes únicas: ${s.uniqueSources} | Canary: ${s.canaryHits} | ARTEX: ${s.artexPct} %`);
+  if (excludeSelfTest) console.log(`  Filtro orgánico activo: ${data.meta.selfTestsExcluded || 0} pruebas propias excluidas.`);
   for (const f of written) console.log(`  Escrito: ${f}`);
 }
 

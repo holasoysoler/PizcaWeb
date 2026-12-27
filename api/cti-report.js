@@ -1,6 +1,7 @@
 import { buildCtiReportData, renderCtiMarkdown } from '../lib/cti/report.mjs';
 import { timingSafeMatch } from '../lib/honeypot/handler.mjs';
 import { getStore } from '../lib/honeypot/store.mjs';
+import { getSelfTestSources } from '../lib/honeypot/selftest.mjs';
 
 function sendJson(res, status, obj) {
   res.statusCode = status;
@@ -48,13 +49,18 @@ export default async function handler(req, res) {
     const lang = q.get('lang') === 'en' ? 'en' : 'es';
     const format = q.get('format') === 'json' ? 'json' : 'md';
     const download = q.get('download') === '1';
+    const excludeSelfTest = q.get('excludeSelfTest') === '1' || q.get('excludeSelfTest') === 'true';
 
-    const agg = await getStore().getAggregates();
+    const store = getStore();
+    const agg = await store.getAggregates();
+    const selfTestSources = excludeSelfTest ? await getSelfTestSources(store) : [];
     const data = buildCtiReportData({
       events: Array.isArray(agg.events) ? agg.events : [],
       nowMs: Date.now(),
       windowHours: hours,
       lang,
+      excludeSelfTest,
+      selfTestSources,
     });
 
     data.meta.access = 'full';
@@ -65,7 +71,8 @@ export default async function handler(req, res) {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     if (download) {
       const day = data.meta.generatedAt.slice(0, 10);
-      res.setHeader('Content-Disposition', `attachment; filename="cti-${day}.${format}"`);
+      const prefix = excludeSelfTest ? 'cti-organic' : 'cti';
+      res.setHeader('Content-Disposition', `attachment; filename="${prefix}-${day}.${format}"`);
     }
     res.end(method === 'HEAD' ? undefined : body);
   } catch {

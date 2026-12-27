@@ -75,7 +75,8 @@ jobs:
             --days "$DAYS" \
             --lang "$LANG_CODE" \
             --out /tmp/cti-out \
-            --latest
+            --latest \
+            --exclude-self-test
 
       - name: Publish reports to cti-reports branch (no main deploys)
         if: steps.dedup.outputs.skip != 'true'

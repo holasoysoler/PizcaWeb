@@ -1,5 +1,6 @@
 import { buildCtiReportData, renderCtiMarkdown } from '../lib/cti/report.mjs';
 import { getStore } from '../lib/honeypot/store.mjs';
+import { getSelfTestSources } from '../lib/honeypot/selftest.mjs';
 
 const CACHE_TTL_MS = 180_000; // 3 min server-side cache protects Upstash quota
 let cache = { store: null, key: '', at: 0, data: null };
@@ -89,17 +90,21 @@ export default async function handler(req, res) {
     const lang = q.get('lang') === 'en' ? 'en' : 'es';
     const format = q.get('format') === 'md' ? 'md' : 'json';
     const download = q.get('download') === '1';
+    const excludeSelfTest = q.get('excludeSelfTest') !== '0' && q.get('excludeSelfTest') !== 'false';
     const store = getStore();
-    const key = `${days}:${lang}`;
+    const key = `${days}:${lang}:${excludeSelfTest}`;
     const now = Date.now();
 
     if (!cache.data || cache.store !== store || cache.key !== key || now - cache.at > CACHE_TTL_MS) {
       const agg = await store.getAggregates();
+      const selfTestSources = excludeSelfTest ? await getSelfTestSources(store) : [];
       const full = buildCtiReportData({
         events: Array.isArray(agg.events) ? agg.events : [],
         nowMs: now,
         windowHours: hours,
         lang,
+        excludeSelfTest,
+        selfTestSources,
       });
       cache = { store, key, at: now, data: sanitizePublicReport(full, lang) };
     }
