@@ -1,103 +1,113 @@
 {
   "meta": {
     "title": "Informe CTI — Honeypot pizca.me",
-    "generatedAt": "2026-12-26T13:39:53.936Z",
-    "from": "2026-12-19T13:39:53.936Z",
-    "to": "2026-12-26T13:39:53.936Z",
-    "windowHours": 168,
+    "generatedAt": "2026-12-27T09:32:42.070Z",
+    "from": "2026-12-26T09:32:42.070Z",
+    "to": "2026-12-27T09:32:42.070Z",
+    "windowHours": 24,
     "tlp": "TLP:CLEAR",
     "source": "pizca.me honeypot",
-    "lang": "es"
+    "lang": "es",
+    "access": "full"
   },
   "summary": {
-    "probes": 72,
-    "uniqueSources": 2,
-    "artexProbes": 7,
-    "artexPct": 9.7,
+    "probes": 135,
+    "uniqueSources": 5,
+    "artexProbes": 11,
+    "artexPct": 8.1,
     "highScoreSources": 2,
-    "canaryHits": 2,
-    "uniqueCountries": 1,
+    "canaryHits": 6,
+    "uniqueCountries": 4,
     "countriesList": [
-      "ES"
+      "ES",
+      "DE",
+      "LT",
+      "UA"
     ],
     "tarpitMinutes": 0,
-    "mazeEvents": 5,
-    "secretHits": 27
+    "mazeEvents": 7,
+    "secretHits": 40
   },
   "insights": [
-    "Se registraron 72 capturas desde 2 fuentes únicas; 7 (9.7 %) encajan con perfil ARTEX y 2 fuentes alcanzaron score >= 60.",
-    "El señuelo más golpeado fue other (29 impactos, 40.3 %), mientras la familia de cliente dominante fue \"other\" (48 sondas).",
-    "Reúso confirmado de honeytokens: 2 callbacks/reintentos (indicio de que credenciales falsas fueron extraídas y usadas fuera de contexto).",
-    "API Docker simulada: 2 peticiones contra endpoints Docker (2 fuentes con nombre de contenedor artex-poc/zz_artex); 5 eventos desviados a maze y 0 min de tarpit acumulado."
+    "Se registraron 135 capturas desde 5 fuentes únicas; 11 (8.1 %) encajan con perfil ARTEX y 2 fuentes alcanzaron score >= 60.",
+    "El señuelo más golpeado fue other (67 impactos, 49.6 %), mientras la familia de cliente dominante fue \"other\" (95 sondas).",
+    "Reúso confirmado de honeytokens: 6 callbacks/reintentos (indicio de que credenciales falsas fueron extraídas y usadas fuera de contexto).",
+    "API Docker simulada: 2 peticiones contra endpoints Docker (2 fuentes con nombre de contenedor artex-poc/zz_artex); 7 eventos desviados a maze y 0 min de tarpit acumulado."
   ],
   "traps": [
     {
       "trapId": "other",
       "label": "other",
-      "count": 29,
-      "share": 40.3
-    },
-    {
-      "trapId": "env",
-      "label": "/.env",
-      "count": 13,
-      "share": 18.1
+      "count": 67,
+      "share": 49.6
     },
     {
       "trapId": "login",
       "label": "login",
-      "count": 9,
-      "share": 12.5
+      "count": 19,
+      "share": 14.1
     },
     {
-      "trapId": "git",
-      "label": "/.git/*",
-      "count": 5,
-      "share": 6.9
-    },
-    {
-      "trapId": "maze",
-      "label": "maze",
-      "count": 5,
-      "share": 6.9
+      "trapId": "env",
+      "label": "/.env",
+      "count": 16,
+      "share": 11.9
     },
     {
       "trapId": "creds",
       "label": "credentials.json",
-      "count": 4,
-      "share": 5.6
+      "count": 9,
+      "share": 6.7
+    },
+    {
+      "trapId": "maze",
+      "label": "maze",
+      "count": 7,
+      "share": 5.2
+    },
+    {
+      "trapId": "canary",
+      "label": "canary callback",
+      "count": 6,
+      "share": 4.4
+    },
+    {
+      "trapId": "git",
+      "label": "/.git/*",
+      "count": 6,
+      "share": 4.4
     },
     {
       "trapId": "baseline",
       "label": "baseline probe",
       "count": 3,
-      "share": 4.2
-    },
-    {
-      "trapId": "canary",
-      "label": "canary callback",
-      "count": 2,
-      "share": 2.8
+      "share": 2.2
     },
     {
       "trapId": "docker",
       "label": "Docker API",
       "count": 2,
-      "share": 2.8
+      "share": 1.5
     }
   ],
   "userAgents": [
     {
       "uaShort": "other",
       "family": "other",
-      "count": 48,
-      "sources": 1
+      "count": 95,
+      "sources": 2
     },
     {
       "uaShort": "curl",
       "family": "curl",
-      "count": 18,
+      "count": 20,
       "sources": 1
+    },
+    {
+      "uaShort": "browser",
+      "family": "browser",
+      "count": 13,
+      "sources": 3
     },
     {
       "uaShort": "artex-recon",
@@ -112,14 +122,14 @@
       "sources": 2
     },
     {
-      "uaShort": "artex-i9",
-      "family": "ARTEX numbered",
-      "count": 1,
-      "sources": 1
-    },
-    {
       "uaShort": "python-http",
       "family": "python",
+      "count": 2,
+      "sources": 2
+    },
+    {
+      "uaShort": "artex-i9",
+      "family": "ARTEX numbered",
       "count": 1,
       "sources": 1
     }
@@ -129,21 +139,23 @@
       "sourceId": "2a036bbbb94a",
       "ipMasked": "185.210.18.x",
       "country": "ES",
-      "probes": 69,
+      "probes": 125,
       "firstSeen": "2026-12-26T12:38:11.925Z",
-      "lastSeen": "2026-12-26T13:25:42.578Z",
+      "lastSeen": "2026-12-26T16:12:40.000Z",
       "maxScore": 100,
-      "avgScore": 22.8,
+      "avgScore": 19,
       "uas": [
         "Docker-Client + zstd",
         "artex-i9",
         "artex-recon",
+        "browser",
         "curl",
-        "other"
+        "other",
+        "python-http"
       ],
-      "uaCount": 5,
+      "uaCount": 7,
       "rotatedIdentity": true,
-      "canaryHits": 1,
+      "canaryHits": 5,
       "traps": [
         "baseline",
         "canary",
@@ -164,11 +176,11 @@
         "maze_trapped"
       ],
       "outcomes": {
-        "REGISTRADO": 32,
-        "SEÑUELO": 30,
-        "EN MAZE": 5,
-        "TARPIT": 1,
-        "HONEYTOKEN": 1
+        "HONEYTOKEN": 5,
+        "REGISTRADO": 71,
+        "SEÑUELO": 41,
+        "EN MAZE": 7,
+        "TARPIT": 1
       }
     },
     {
@@ -205,9 +217,64 @@
         "HONEYTOKEN": 1,
         "SEÑUELO": 1
       }
+    },
+    {
+      "sourceId": "3e88e4b8b34f",
+      "ipMasked": "88.198.43.x",
+      "country": "DE",
+      "probes": 3,
+      "firstSeen": "2026-12-26T17:13:25.921Z",
+      "lastSeen": "2026-12-26T17:23:24.967Z",
+      "maxScore": 0,
+      "avgScore": 0,
+      "uas": [
+        "browser"
+      ],
+      "uaCount": 1,
+      "rotatedIdentity": false,
+      "canaryHits": 0,
+      "traps": [
+        "creds"
+      ],
+      "flags": [],
+      "outcomes": {
+        "SEÑUELO": 3
+      }
     }
   ],
   "canaryIncidents": [
+    {
+      "time": "2026-12-26T16:12:40.000Z",
+      "callbackIpMasked": "185.210.18.x",
+      "callbackCountry": "",
+      "uaShort": "other",
+      "path": "canary:8swlf3v7",
+      "detail": "AWS canary alert; GetCallerIdentity leak_source=/.env"
+    },
+    {
+      "time": "2026-12-26T16:12:28.703Z",
+      "callbackIpMasked": "185.210.18.x",
+      "callbackCountry": "ES",
+      "uaShort": "python-http",
+      "path": "canary:c4da9982",
+      "detail": "session cookie replayed from a different IP or User-Agent"
+    },
+    {
+      "time": "2026-12-26T16:09:26.984Z",
+      "callbackIpMasked": "185.210.18.x",
+      "callbackCountry": "ES",
+      "uaShort": "browser",
+      "path": "canary:14b22c57",
+      "detail": "canary token (env) reused in login body/header"
+    },
+    {
+      "time": "2026-12-26T16:09:09.297Z",
+      "callbackIpMasked": "185.210.18.x",
+      "callbackCountry": "ES",
+      "uaShort": "browser",
+      "path": "canary:14b22c57",
+      "detail": "canary token (env) reused in login body/header"
+    },
     {
       "time": "2026-12-26T12:38:12.310Z",
       "callbackIpMasked": "185.210.18.x",
@@ -247,6 +314,59 @@
       ]
     }
   ],
+  "infostealer": {
+    "loginAttempts": 10,
+    "loginEvents": 4,
+    "uniqueAccountFps": 6,
+    "stuffingSourceCount": 1,
+    "sprayingPasswordCount": 4,
+    "crossIpCredentialReplayCount": 0,
+    "xmlrpcMulticallRequests": 2,
+    "xmlrpcPackedCredentials": 8,
+    "cookieIssued": 4,
+    "cookieReplays": 1,
+    "awsAssigned": 3,
+    "awsHits": 1,
+    "tokenReuseHits": 2,
+    "headerBodyReuseHits": 0,
+    "topDomains": [
+      {
+        "domain": "target-example.es",
+        "count": 2
+      }
+    ],
+    "topReplayPairs": [],
+    "recentSignals": [
+      {
+        "time": "2026-12-26T16:12:40.000Z",
+        "ipMasked": "185.210.18.x",
+        "country": "",
+        "kind": "aws_canary",
+        "domain": ""
+      },
+      {
+        "time": "2026-12-26T16:12:28.703Z",
+        "ipMasked": "185.210.18.x",
+        "country": "ES",
+        "kind": "cookie_replay",
+        "domain": ""
+      },
+      {
+        "time": "2026-12-26T16:09:26.984Z",
+        "ipMasked": "185.210.18.x",
+        "country": "ES",
+        "kind": "credential_reuse",
+        "domain": ""
+      },
+      {
+        "time": "2026-12-26T16:09:09.297Z",
+        "ipMasked": "185.210.18.x",
+        "country": "ES",
+        "kind": "credential_reuse",
+        "domain": ""
+      }
+    ]
+  },
   "mitre": [
     {
       "id": "T1059",
@@ -255,28 +375,52 @@
       "evidenceCount": 2
     },
     {
+      "id": "T1078",
+      "name": "Valid Accounts",
+      "tactic": "Credential Access",
+      "evidenceCount": 2
+    },
+    {
       "id": "T1083",
       "name": "File and Directory Discovery",
       "tactic": "Discovery",
-      "evidenceCount": 10
+      "evidenceCount": 13
     },
     {
       "id": "T1110",
       "name": "Brute Force",
       "tactic": "Credential Access",
-      "evidenceCount": 3
+      "evidenceCount": 7
+    },
+    {
+      "id": "T1110.003",
+      "name": "Brute Force: Password Spraying",
+      "tactic": "Credential Access",
+      "evidenceCount": 4
+    },
+    {
+      "id": "T1110.004",
+      "name": "Brute Force: Credential Stuffing",
+      "tactic": "Credential Access",
+      "evidenceCount": 1
     },
     {
       "id": "T1213",
       "name": "Data from Information Repositories",
       "tactic": "Collection",
-      "evidenceCount": 5
+      "evidenceCount": 6
+    },
+    {
+      "id": "T1539",
+      "name": "Steal Web Session Cookie",
+      "tactic": "Credential Access",
+      "evidenceCount": 1
     },
     {
       "id": "T1552.001",
       "name": "Unsecured Credentials: Credentials In Files",
       "tactic": "Credential Access",
-      "evidenceCount": 13
+      "evidenceCount": 16
     },
     {
       "id": "T1595.002",
@@ -294,9 +438,9 @@
   "timeline": [
     {
       "date": "2026-12-26",
-      "probes": 72,
-      "artex": 7,
-      "canary": 2
+      "probes": 135,
+      "artex": 11,
+      "canary": 6
     }
   ],
   "iocs": {
@@ -304,29 +448,33 @@
       "Docker-Client + zstd",
       "artex-i9",
       "artex-recon",
+      "browser",
       "curl",
       "other",
       "python-http"
     ],
     "paths": [
       "/.env",
-      "/",
-      "/.git/config",
-      "/etc/passwd",
-      "/.DS_Store",
-      "/.env.local",
-      "/.git/HEAD",
-      "/.svn/entries",
       "/admin",
-      "/backup.zip",
-      "/c/test",
-      "/config.json",
       "/credentials.json",
+      "/.git/config",
+      "/package.json",
+      "/vercel.json",
+      "/",
+      "/admin/login",
+      "/backup.zip",
+      "/etc/passwd",
       "/health",
-      "/internal-archive/"
+      "/internal-archive/",
+      "/metrics",
+      "/ops-backup/",
+      "/phpinfo.php"
     ],
     "maskedIpRangesDefanged": [
-      "185[.]210[.]18[.]0/24"
+      "185[.]210[.]18[.]0/24",
+      "88[.]198[.]43[.]0/24",
+      "88[.]216[.]93[.]0/24",
+      "91[.]218[.]50[.]0/24"
     ],
     "actionableWarning": "Las IPs enmascaradas representan rangos /24 (p. ej. 185[.]210[.]18[.]0/24), NO direcciones individuales, y NO deben usarse como entradas de bloqueo en firewalls: bloquear un rango /24 completo puede bloquear a usuarios legítimos que comparten ese rango. Los valores source_id son identificadores internos de correlación (hash SHA-256 salado con HONEYPOT_SECRET), no IPs bloqueables."
   }
