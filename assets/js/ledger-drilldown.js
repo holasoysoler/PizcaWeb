@@ -383,7 +383,7 @@
       });
   }
 
-  function renderSingleView(ev, related, extraNote) {
+  function renderSingleView(ev, related, extraNote, relatedLoading) {
     var d = t();
     state.lastSingleData = { ev: ev, related: related || [] };
     if (ev && ev.eid) cacheByEidPut(ev);
@@ -449,7 +449,7 @@
 
     bodyEl.appendChild(h('h3', 'lm-subhead', d.relatedTitle(ev && ev.ip ? ev.ip : '')));
     if (extraNote) bodyEl.appendChild(h('p', 't-muted', extraNote));
-    bodyEl.appendChild(renderEventsListView(related || [], d.noRelated));
+    bodyEl.appendChild(renderEventsListView(related || [], relatedLoading ? d.loading : d.noRelated));
 
     footEl.textContent = d.privacyFoot;
   }
@@ -464,9 +464,8 @@
 
     var cached = eid && state.cacheByEid[eid];
     var baseEv = cached || fallbackEv;
-    if (baseEv) renderSingleView(baseEv, state.lastSingleData && state.lastSingleData.ev && state.lastSingleData.ev.eid === eid ? state.lastSingleData.related : [], '');
+    if (baseEv) renderSingleView(baseEv, state.lastSingleData && state.lastSingleData.ev && state.lastSingleData.ev.eid === eid ? state.lastSingleData.related : [], '', Boolean(eid));
     else {
-      tabsEl.style.display = 'none';
       barEl.classList.remove('lm-hidden');
       bodyEl.textContent = '';
       bodyEl.appendChild(h('p', 'lm-status', t().loading));
