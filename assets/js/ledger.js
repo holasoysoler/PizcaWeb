@@ -13,14 +13,14 @@
 
   var FUNNEL_LABELS = {
     es: [
-      'Sondas baseline (/zz_artx_bogus_*)',
+      'Sondeo base (rutas inexistentes)',
       'Escaneo de secretos (.env / .git)',
       'Desvío a maze + tarpit',
       'Descarga de señuelos con honeytoken',
       'Callback canary / reúso de credencial'
     ],
     en: [
-      'Baseline probes (/zz_artx_bogus_*)',
+      'Baseline probes (nonexistent paths)',
       'Secret scanning (.env / .git)',
       'Diverted to maze + tarpit',
       'Honeytoken decoy download',
@@ -40,20 +40,31 @@
     es: {
       title: 'Pablo Soler — Cybersecurity',
       description: 'Pablo Soler — Cybersecurity. Telemetría en vivo de un honeypot defensivo en pizca.me: señuelos inertes, honeytokens y agentes autónomos detectados.',
-      skipLink: 'Saltar a telemetría',
+      skipLink: 'Saltar al contenido',
       navTelemetry: 'Telemetría',
-      navTraps: 'Trampas',
+      navTraps: 'Señuelos',
+      navCaptures: 'Capturas',
       navReports: 'Informes',
       statusDecoys: '7 SEÑUELOS ACTIVOS',
+      statusDemo: 'MODO DEMO',
+      statusOffline: 'TELEMETRÍA SIN CONEXIÓN',
       demoBanner: 'MODO DEMO · datos sintéticos de ejemplo (no son ataques reales)',
-      heroKicker: 'CYBERSECURITY · PIZCA.ME · HONEYPOT EN VIVO',
-      heroTitleLead: 'Una landing personal. Un señuelo para',
+      heroKicker: 'CYBERSECURITY · PIZCA.ME · HONEYPOT DEFENSIVO',
+      heroTitleLead: 'Telemetría real de un señuelo para',
       heroTitleAccent: 'agentes autónomos.',
+      ctaReports: 'Ver informes CTI →',
+      emptyShowCharts: 'Ver gráficos vacíos',
+      emptyHideCharts: 'Ocultar gráficos vacíos',
+      chartDataToggle: 'Ver tabla de datos diarios',
+      heatDataToggle: 'Ver tabla completa del mapa de calor',
+      heatScaleNote: 'Escala dorada relativa a la hora de mayor actividad (100 = máximo).',
+      thAction: 'Detalle',
+      trapActiveLabel: 'Señuelo activo',
       heroSub: 'Esta página aloja trampas reales pero inertes — archivos .env falsos, un .git sin código, una API Docker simulada y honeytokens únicos — para observar cómo agentes autónomos de pentesting como ARTEX recorren, explotan y reutilizan credenciales señuelo.',
       statTarpit: 'Tiempo en tarpit',
       statCountries: 'Países de origen',
       statTraps: 'Señuelos en línea',
-      emptyNote: 'Las trampas están armadas y escuchando. Los contadores permanecen en cero hasta que lleguen sondas reales: aquí no se simula actividad.',
+      emptyNote: 'Las trampas están armadas y escuchando. No hay sondas registradas en la ventana de 30 días: los contadores permanecen en cero y aquí nunca se simula actividad.',
       kpiSources: 'Fuentes únicas',
       kpiProbes: 'Sondas a señuelos',
       kpiArtex: 'Agentes IA (score ≥ 60)',
@@ -113,20 +124,31 @@
     en: {
       title: 'Pablo Soler — Cybersecurity',
       description: 'Pablo Soler — Cybersecurity. Live telemetry from a defensive honeypot on pizca.me: inert decoys, honeytokens and detected autonomous agents.',
-      skipLink: 'Skip to telemetry',
+      skipLink: 'Skip to content',
       navTelemetry: 'Telemetry',
-      navTraps: 'Traps',
+      navTraps: 'Decoys',
+      navCaptures: 'Captures',
       navReports: 'Reports',
       statusDecoys: '7 DECOYS LIVE',
+      statusDemo: 'DEMO MODE',
+      statusOffline: 'TELEMETRY OFFLINE',
       demoBanner: 'DEMO MODE · synthetic sample data (not real attacks)',
-      heroKicker: 'CYBERSECURITY · PIZCA.ME · LIVE HONEYPOT',
-      heroTitleLead: 'A personal landing page. A decoy for',
+      heroKicker: 'CYBERSECURITY · PIZCA.ME · DEFENSIVE HONEYPOT',
+      heroTitleLead: 'Live telemetry from a decoy built for',
       heroTitleAccent: 'autonomous agents.',
+      ctaReports: 'View CTI reports →',
+      emptyShowCharts: 'Show empty charts',
+      emptyHideCharts: 'Hide empty charts',
+      chartDataToggle: 'Show daily data table',
+      heatDataToggle: 'Show full heatmap data table',
+      heatScaleNote: 'Golden scale relative to the busiest hour (100 = peak).',
+      thAction: 'Detail',
+      trapActiveLabel: 'Decoy active',
       heroSub: 'This site hosts real but inert traps — fake .env files, a code-free .git, a simulated Docker API and unique honeytokens — to observe how autonomous pentesting agents like ARTEX crawl, exploit and reuse decoy credentials.',
       statTarpit: 'Tarpit dwell time',
       statCountries: 'Origin countries',
       statTraps: 'Decoys online',
-      emptyNote: 'The traps are armed and listening. Counters stay at zero until real probes arrive: no simulated activity is ever shown here.',
+      emptyNote: 'The traps are armed and listening. No probes recorded in the 30-day window: counters stay at zero and activity is never simulated here.',
       kpiSources: 'Unique sources',
       kpiProbes: 'Decoy probes',
       kpiArtex: 'AI agents (score ≥ 60)',
@@ -193,6 +215,12 @@
   var lastSyncOk = true;
   var inFlight = false;
   var prevSigs = null;
+  var emptyChartsExpanded = false;
+  var pinnedChartIdx = -1;
+  var chartCursorIdx = 0;
+  var lastDaily = [];
+  var heatTipTimer = null;
+  var demoEventsPool = [];
 
   function resolveInitialLang() {
     var q = params.get('lang');
@@ -324,6 +352,45 @@
     } else {
       node.textContent = lastSyncOk ? dict.syncConnecting : dict.syncNever;
     }
+    var line = node.closest ? node.closest('.sync-line') : null;
+    if (line) line.classList.toggle('is-offline', !lastSyncOk);
+    renderStatusPill();
+  }
+
+  function renderStatusPill() {
+    var dict = t();
+    var pill = document.getElementById('statusPill');
+    var txt = document.getElementById('statusPillText');
+    var statOnline = document.getElementById('statTrapsOnline');
+    var trapsCount = (lastFeed && Array.isArray(lastFeed.traps) && lastFeed.traps.length) ? lastFeed.traps.length : 7;
+    if (pill && txt) {
+      pill.classList.remove('is-demo', 'is-offline');
+      if (isDemo) {
+        pill.classList.add('is-demo');
+        txt.textContent = dict.statusDemo;
+      } else if (!lastSyncOk) {
+        pill.classList.add('is-offline');
+        txt.textContent = dict.statusOffline;
+      } else {
+        txt.textContent = dict.statusDecoys.replace(/^7/, String(trapsCount));
+      }
+    }
+    if (statOnline) {
+      statOnline.textContent = (!isDemo && !lastSyncOk) ? '—' : (trapsCount + '/' + trapsCount);
+    }
+  }
+
+  function renderEmptyState(isEmpty) {
+    var panel = document.getElementById('emptyPanel');
+    var block = document.getElementById('analyticsBlock');
+    var btn = document.getElementById('toggleEmptyCharts');
+    var showCharts = !isEmpty || emptyChartsExpanded;
+    if (panel) panel.hidden = !isEmpty;
+    if (block) block.hidden = !showCharts;
+    if (btn) {
+      btn.setAttribute('aria-expanded', isEmpty && emptyChartsExpanded ? 'true' : 'false');
+      btn.textContent = emptyChartsExpanded ? t().emptyHideCharts : t().emptyShowCharts;
+    }
   }
 
   function drawSpark(id, values, color) {
@@ -371,6 +438,8 @@
     while (svg.firstChild) svg.removeChild(svg.firstChild);
 
     var data = Array.isArray(daily) ? daily : [];
+    lastDaily = data;
+    if (chartCursorIdx >= data.length) chartCursorIdx = 0;
     var W = 760, H = 270;
     var padL = 46, padR = 12, padT = 18, padB = 32;
     var plotW = W - padL - padR;
@@ -418,7 +487,7 @@
         svg.appendChild(svgEl('rect', {
           x: x.toFixed(2), y: (bottom - hP).toFixed(2),
           width: barW.toFixed(2), height: hGrey.toFixed(2),
-          fill: '#3c434b'
+          fill: '#6b7480'
         }));
       }
       if (hA > 0) {
@@ -454,13 +523,64 @@
         width: slot.toFixed(2), height: plotH,
         fill: 'transparent', 'data-idx': i
       });
-      hit.style.cursor = 'crosshair';
-      hit.addEventListener('mouseenter', function () { showTooltip(i, d, cx, hP); });
+      hit.style.cursor = 'pointer';
+      hit.addEventListener('mouseenter', function () {
+        chartCursorIdx = i;
+        if (pinnedChartIdx < 0 || pinnedChartIdx === i) showTooltip(i, d, cx, hP);
+      });
       hit.addEventListener('mouseleave', function () {
-        if (tooltip) tooltip.hidden = true;
+        if (tooltip && pinnedChartIdx < 0) tooltip.hidden = true;
+      });
+      hit.addEventListener('click', function (ev) {
+        if (ev) ev.stopPropagation();
+        pinnedChartIdx = pinnedChartIdx === i ? -1 : i;
+        if (pinnedChartIdx < 0) {
+          if (tooltip) tooltip.hidden = true;
+        } else {
+          chartCursorIdx = i;
+          showChartAt(i);
+        }
       });
       svg.appendChild(hit);
     });
+    renderChartDataTable(data);
+  }
+
+  function showChartAt(idx) {
+    if (!lastDaily.length || idx < 0 || idx >= lastDaily.length) return;
+    var maxRaw = 0;
+    lastDaily.forEach(function (d) { maxRaw = Math.max(maxRaw, Number(d.probes) || 0); });
+    var maxY = niceMax(maxRaw) || 1;
+    var W = 760, padL = 46, padR = 12, padT = 18, plotH = 270 - 18 - 32;
+    var slot = (W - padL - padR) / (lastDaily.length || 1);
+    var cx = padL + slot * idx + slot / 2;
+    var hP = (Number(lastDaily[idx].probes) || 0) / maxY * plotH;
+    showTooltip(idx, lastDaily[idx], cx, hP);
+  }
+
+  function renderChartDataTable(data) {
+    var table = document.getElementById('chartDataTable');
+    if (!table) return;
+    table.textContent = '';
+    var thead = el('thead');
+    var htr = el('tr');
+    [lang === 'es' ? 'Día' : 'Day', t().ttProbes, t().legArtex, t().legCanary].forEach(function (label) {
+      var th = el('th', null, label);
+      th.setAttribute('scope', 'col');
+      htr.appendChild(th);
+    });
+    thead.appendChild(htr);
+    table.appendChild(thead);
+    var tbody = el('tbody');
+    data.forEach(function (d) {
+      var tr = el('tr');
+      tr.appendChild(el('td', null, d.label || '—'));
+      tr.appendChild(el('td', null, fmtInt(d.probes)));
+      tr.appendChild(el('td', null, fmtInt(d.artex)));
+      tr.appendChild(el('td', null, fmtInt(d.canary)));
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
   }
 
   function showTooltip(idx, d, cx, hP) {
@@ -503,8 +623,6 @@
     var rows = Array.isArray(funnel) ? funnel.slice(0, 5) : [];
     rows.forEach(function (row, i) {
       var item = el('div', 'funnel-row is-clickable');
-      item.setAttribute('tabindex', '0');
-      item.setAttribute('role', 'button');
       item.setAttribute('data-funnel-idx', String(i));
       var meta = el('div', 'funnel-meta');
       meta.appendChild(el('span', 'funnel-label', labels[i] || row.label || ''));
@@ -523,23 +641,49 @@
     });
   }
 
-  function renderHeatmap(matrix) {
+  var lastHeatMatrix = [];
+  var lastHeatCounts = null;
+
+  function formatHeatTip(r, c, cnt, pct) {
+    var unit = lang === 'es' ? 'sondas' : 'probes';
+    var ofPeak = lang === 'es' ? ' del pico' : ' of peak';
+    return t().daysFull[r] + ' · ' + String(c).padStart(2, '0') + ':00 UTC — ' + fmtInt(cnt) + ' ' + unit + ' (' + Math.round(pct) + '%' + ofPeak + ')';
+  }
+
+  function renderHeatmap(matrix, heatCounts) {
     var wrap = document.getElementById('heatmap');
     if (!wrap) return;
     while (wrap.firstChild) wrap.removeChild(wrap.firstChild);
     var days = t().days;
     var daysFull = t().daysFull;
+    lastHeatMatrix = Array.isArray(matrix) ? matrix : [];
+    lastHeatCounts = Array.isArray(heatCounts) ? heatCounts : null;
+
+    var peak = { r: 0, c: 0, cnt: -1 };
+    var maxCnt = 0;
+    for (var pr = 0; pr < 7; pr++) {
+      for (var pc = 0; pc < 24; pc++) {
+        var pv = Number((lastHeatMatrix[pr] || [])[pc]) || 0;
+        var pcnt = lastHeatCounts && Array.isArray(lastHeatCounts[pr]) ? (Number(lastHeatCounts[pr][pc]) || 0) : Math.round(pv);
+        if (pcnt > maxCnt) maxCnt = pcnt;
+        if (pcnt > peak.cnt) peak = { r: pr, c: pc, cnt: pcnt };
+      }
+    }
 
     for (var r = 0; r < 7; r++) {
       wrap.appendChild(el('span', 'heat-day', days[r]));
-      var row = Array.isArray(matrix && matrix[r]) ? matrix[r] : [];
+      var row = Array.isArray(lastHeatMatrix[r]) ? lastHeatMatrix[r] : [];
       for (var c = 0; c < 24; c++) {
         var v = Number(row[c]);
         if (!isFinite(v)) v = 0;
         v = Math.max(0, Math.min(100, v));
+        var cnt = lastHeatCounts && Array.isArray(lastHeatCounts[r]) ? (Number(lastHeatCounts[r][c]) || 0) : Math.round(v);
         var tier = v <= 0 ? 0 : v <= 20 ? 1 : v <= 40 ? 2 : v <= 60 ? 3 : v <= 85 ? 4 : 5;
         var cell = el('span', 'heat-cell hs-' + tier);
-        cell.setAttribute('title', daysFull[r] + ' ' + String(c).padStart(2, '0') + ':00 UTC · ' + Math.round(v));
+        cell.setAttribute('data-r', String(r));
+        cell.setAttribute('data-c', String(c));
+        cell.setAttribute('aria-hidden', 'true');
+        cell.setAttribute('title', formatHeatTip(r, c, cnt, v));
         wrap.appendChild(cell);
       }
     }
@@ -549,6 +693,68 @@
       var lbl = el('span', 'heat-hour', h % 3 === 0 ? String(h).padStart(2, '0') : '');
       wrap.appendChild(lbl);
     }
+
+    var summarySuffix = maxCnt > 0
+      ? (lang === 'es' ? ' Hora pico: ' : ' Peak slot: ') + daysFull[peak.r] + ' ' + String(peak.c).padStart(2, '0') + ':00 UTC, ' + fmtInt(peak.cnt) + ' ' + (lang === 'es' ? 'sondas.' : 'probes.')
+      : '';
+    wrap.setAttribute('aria-label', t().heatAria + '.' + summarySuffix);
+    renderHeatDataTable();
+  }
+
+  function renderHeatDataTable() {
+    var table = document.getElementById('heatDataTable');
+    if (!table) return;
+    table.textContent = '';
+    var thead = el('thead');
+    var htr = el('tr');
+    var thDay = el('th', null, lang === 'es' ? 'Día / hora' : 'Day / hour');
+    thDay.setAttribute('scope', 'col');
+    htr.appendChild(thDay);
+    for (var h = 0; h < 24; h++) {
+      var th = el('th', null, String(h).padStart(2, '0'));
+      th.setAttribute('scope', 'col');
+      htr.appendChild(th);
+    }
+    thead.appendChild(htr);
+    table.appendChild(thead);
+    var tbody = el('tbody');
+    for (var r = 0; r < 7; r++) {
+      var tr = el('tr');
+      tr.appendChild(el('td', null, t().daysFull[r]));
+      for (var c = 0; c < 24; c++) {
+        var pv = Number((lastHeatMatrix[r] || [])[c]) || 0;
+        var cnt = lastHeatCounts && Array.isArray(lastHeatCounts[r]) ? (Number(lastHeatCounts[r][c]) || 0) : Math.round(pv);
+        tr.appendChild(el('td', null, fmtInt(cnt)));
+      }
+      tbody.appendChild(tr);
+    }
+    table.appendChild(tbody);
+  }
+
+  function hideHeatTip() {
+    var tip = document.getElementById('heatTip');
+    if (tip) tip.hidden = true;
+  }
+
+  function showHeatTipForCell(cell) {
+    var tip = document.getElementById('heatTip');
+    var wrap = document.getElementById('heatmap');
+    var box = wrap ? wrap.parentElement : null;
+    if (!tip || !wrap || !box) return;
+    var r = Number(cell.getAttribute('data-r'));
+    var c = Number(cell.getAttribute('data-c'));
+    var pv = Number((lastHeatMatrix[r] || [])[c]) || 0;
+    var cnt = lastHeatCounts && Array.isArray(lastHeatCounts[r]) ? (Number(lastHeatCounts[r][c]) || 0) : Math.round(pv);
+    tip.textContent = formatHeatTip(r, c, cnt, pv);
+    tip.hidden = false;
+    var cr = cell.getBoundingClientRect();
+    var br = box.getBoundingClientRect();
+    var left = cr.left - br.left + cr.width / 2 - tip.offsetWidth / 2;
+    left = Math.max(0, Math.min(left, box.clientWidth - tip.offsetWidth));
+    var top = cr.top - br.top - tip.offsetHeight - 6;
+    if (top < 0) top = cr.bottom - br.top + 6;
+    tip.style.left = Math.round(left) + 'px';
+    tip.style.top = Math.round(top) + 'px';
   }
 
   function isArtexUa(family, label) {
@@ -569,8 +775,6 @@
     rows.forEach(function (u) {
       var share = Number(u.share) || 0;
       var item = el('div', 'ua-row is-clickable');
-      item.setAttribute('tabindex', '0');
-      item.setAttribute('role', 'button');
       item.setAttribute('data-ua-label', u.label || '');
       var meta = el('div', 'ua-meta');
       var name = el('span', 'ua-name', u.label || '—');
@@ -596,17 +800,20 @@
     if (!wrap || !Array.isArray(traps)) return;
     while (wrap.firstChild) wrap.removeChild(wrap.firstChild);
     traps.slice(0, 7).forEach(function (trap) {
-      var chip = el('div', 'trap-chip is-clickable');
-      chip.setAttribute('tabindex', '0');
-      chip.setAttribute('role', 'button');
+      var chip = el('button', 'trap-chip is-clickable');
+      chip.type = 'button';
       chip.setAttribute('data-trap-id', trap.id || '');
-      var top = el('div', 'trap-top');
-      top.appendChild(el('span', 'trap-on', 'ON'));
-      top.appendChild(el('span', 'trap-count', fmtInt(trap.count)));
-      chip.appendChild(top);
+      chip.setAttribute('aria-haspopup', 'dialog');
       var label = el('code', 'trap-label', trap.label || trap.id || '');
       label.title = trap.label || '';
+      var bottom = el('span', 'trap-bottom');
+      bottom.appendChild(el('span', 'trap-count', fmtInt(trap.count)));
+      var dot = el('span', 'trap-state-dot');
+      dot.title = t().trapActiveLabel;
+      dot.setAttribute('aria-hidden', 'true');
+      bottom.appendChild(dot);
       chip.appendChild(label);
+      chip.appendChild(bottom);
       wrap.appendChild(chip);
     });
   }
@@ -634,7 +841,7 @@
     if (!rows.length) {
       var trEmpty = el('tr');
       var tdEmpty = el('td', 'cap-empty-cell', t().capEmpty);
-      tdEmpty.colSpan = 8;
+      tdEmpty.colSpan = 9;
       trEmpty.appendChild(tdEmpty);
       tbody.appendChild(trEmpty);
       prevSigs = nextSigs;
@@ -643,8 +850,6 @@
 
     rows.forEach(function (r, rowIdx) {
       var tr = el('tr', 'is-clickable');
-      tr.setAttribute('tabindex', '0');
-      tr.setAttribute('role', 'button');
       tr.setAttribute('data-cap-idx', String(rowIdx));
       var sig = rowSignature(r);
       if (canFlash && !prevSigs.has(sig)) tr.classList.add('row-new');
@@ -688,6 +893,13 @@
       tr.appendChild(tdOut);
 
       tr.appendChild(el('td', 't-muted', r.dwell || '—'));
+      var tdAct = el('td', 'td-act');
+      var openBtn = el('button', 'row-open', '›');
+      openBtn.type = 'button';
+      openBtn.setAttribute('data-cap-open', String(rowIdx));
+      openBtn.setAttribute('aria-label', (lang === 'es' ? 'Ver detalle: ' : 'View detail: ') + (r.time || '') + ' ' + (r.ip || '') + ' ' + (r.path || ''));
+      tdAct.appendChild(openBtn);
+      tr.appendChild(tdAct);
       tbody.appendChild(tr);
     });
 
@@ -723,12 +935,12 @@
     var countriesEl = document.getElementById('statCountries');
     if (countriesEl) countriesEl.textContent = fmtInt(summary.countries);
 
-    var emptyNote = document.getElementById('emptyNote');
-    if (emptyNote) emptyNote.hidden = !(feed.empty || !(Number(summary.probes) > 0));
+    renderEmptyState(Boolean(feed.empty || !(Number(summary.probes) > 0)));
+    renderStatusPill();
 
     renderMainChart(daily);
     renderFunnel(feed.funnel);
-    renderHeatmap(feed.heatmap);
+    renderHeatmap(feed.heatmap, feed.heatCounts);
     renderUas(feed.uas);
     renderTraps(feed.traps);
     renderCaptures(feed.captures);
@@ -815,16 +1027,22 @@
     }
     daily[28].canary += Math.max(0, remainingCanaries);
 
-    var heatmap = [];
+    var heatCounts = [];
+    var heatPeak = 0;
     for (var r = 0; r < 7; r++) {
       var row = [];
       for (var h = 0; h < 24; h++) {
-        var office = (h >= 8 && h <= 19) ? 55 : (h >= 5 && h < 8 ? 22 : 8);
+        var office = (h >= 8 && h <= 19) ? 165 : (h >= 5 && h < 8 ? 58 : 22);
         var weekend = (r === 5 || r === 6) ? 0.62 : 1;
-        row.push(Math.min(100, Math.max(2, Math.round((office * weekend) + between(-8, 26) + ((h === 14 || h === 15) ? 18 : 0)))));
+        var cnt = Math.max(0, Math.round((office * weekend) + between(-24, 65) + ((h === 14 || h === 15) ? 52 : 0)));
+        row.push(cnt);
+        if (cnt > heatPeak) heatPeak = cnt;
       }
-      heatmap.push(row);
+      heatCounts.push(row);
     }
+    var heatmap = heatCounts.map(function (row) {
+      return row.map(function (cnt) { return heatPeak > 0 ? Math.round(cnt / heatPeak * 100) : 0; });
+    });
 
     var uasRaw = [
       { label: 'artex-recon/2.1', short: 'artex-recon', family: 'ARTEX', weight: 0.24 },
@@ -838,7 +1056,7 @@
     ];
     var uas = uasRaw.map(function (u) {
       var count = Math.round(u.weight * targetProbes);
-      return { label: u.label, short: u.short, family: u.family, count: count, share: Number((u.weight * 100).toFixed(1)) };
+      return { label: u.short, short: u.short, family: u.family, count: count, share: Number((u.weight * 100).toFixed(1)) };
     });
 
     var ipPool = [
@@ -877,28 +1095,73 @@
       { path: '/.git/HEAD', uas: [5, 6], outcome: 'REGISTRADO', sMin: 8, sMax: 24, dwells: ['—'] }
     ];
 
+    function hex16() {
+      var s = '';
+      for (var i = 0; i < 16; i++) s += '0123456789abcdef'[Math.floor(rand() * 16)];
+      return s;
+    }
+    var srcIds = ipPool.map(function () { return hex16(); });
+
     function makeRow(offsetSec) {
-      var sc = scenarios[between(0, scenarios.length - 1)];
-      var origin = ipPool[between(0, ipPool.length - 1)];
+      var scIdx = between(0, scenarios.length - 1);
+      var sc = scenarios[scIdx];
+      var oIdx = between(0, ipPool.length - 1);
+      var origin = ipPool[oIdx];
       var uIdx = sc.uas[between(0, sc.uas.length - 1)];
       var score = between(sc.sMin, sc.sMax);
       var ts = new Date(Date.now() - offsetSec * 1000);
-      var isCanary = rand() < 0.08;
+      var canaryHit = rand() < 0.08;
+      var outcome = canaryHit ? 'HONEYTOKEN' : sc.outcome;
+      var finalScore = canaryHit ? Math.max(score, 80) : score;
+      var path = sc.path;
+      var isBaseline = path.indexOf('/zz_artx_bogus') === 0;
+      var isSecretHit = /\.env|\.git|credentials\.json/.test(path);
+      var isTarpit = outcome === 'TARPIT';
+      var isMaze = outcome === 'EN MAZE' || path.indexOf('/maze/') === 0;
+      var isBait = isSecretHit && (outcome === 'HONEYTOKEN' || outcome === 'SEÑUELO');
+      var rawTrap = 'other';
+      if (path.indexOf('.env') !== -1) rawTrap = 'env';
+      else if (path.indexOf('.git') !== -1) rawTrap = 'git';
+      else if (path.indexOf('/v1.') === 0) rawTrap = 'docker';
+      else if (path.indexOf('credentials.json') !== -1) rawTrap = 'creds';
+      else if (path.indexOf('/admin/') === 0) rawTrap = 'login';
+      else if (isMaze) rawTrap = 'maze';
+      var bucketTrap = outcome === 'HONEYTOKEN' ? 'canary' : (isMaze ? 'maze' : rawTrap);
+      var id = hex16();
+      var reasons = ['ua:' + uas[uIdx].short];
+      if (isBaseline) reasons.push('baseline_probe');
+      if (isSecretHit) reasons.push('secret_path_hit');
+      if (canaryHit) reasons.push('canary_token_hit');
       return {
+        id: id,
+        eid: id,
+        src: srcIds[oIdx],
         time: utcClock(ts).slice(0, 5),
         ip: origin.ip,
         cc: origin.cc,
-        asn: origin.asn,
+        ua: uas[uIdx].short,
         ua_short: uas[uIdx].short,
-        path: sc.path,
-        score: isCanary ? Math.max(score, 80) : score,
-        outcome: isCanary ? 'HONEYTOKEN' : sc.outcome,
-        dwell: sc.dwells[between(0, sc.dwells.length - 1)]
+        family: uas[uIdx].family,
+        path: path,
+        score: finalScore,
+        outcome: outcome,
+        dwell: sc.dwells[between(0, sc.dwells.length - 1)],
+        trapId: bucketTrap,
+        reasons: reasons,
+        isCanary: canaryHit || outcome === 'HONEYTOKEN',
+        isArtex: finalScore >= 60,
+        tarpitMs: isTarpit ? between(20000, 60000) : 0,
+        isBaseline: isBaseline,
+        isSecretHit: isSecretHit,
+        isBait: isBait,
+        isMaze: isMaze,
+        isTarpit: isTarpit
       };
     }
 
-    var captures = [];
-    for (var k = 0; k < 12; k++) captures.push(makeRow(k * 17 + between(0, 6)));
+    demoEventsPool = [];
+    for (var k = 0; k < 240; k++) demoEventsPool.push(makeRow(k * 137 + between(0, 25)));
+    var captures = demoEventsPool.slice(0, 12);
 
     var traps = [
       { id: 'env', label: '/.env', count: 14682 },
@@ -933,6 +1196,7 @@
       deltas: { sources: '+12.4%', probes: '+8.7%', artex_high: '+21.9%', canaries: '+5.3%' },
       daily: daily,
       heatmap: heatmap,
+      heatCounts: heatCounts,
       funnel: funnel,
       uas: uas.map(function (u) {
         return { label: u.label, family: u.family, count: u.count, share: u.share };
@@ -946,9 +1210,10 @@
     function tick() {
       var fresh = between(1, 2);
       for (var i = 0; i < fresh; i++) {
-        state.captures.unshift(makeRow(i * 2));
+        demoEventsPool.unshift(makeRow(i * 2));
       }
-      state.captures = state.captures.slice(0, 12);
+      if (demoEventsPool.length > 300) demoEventsPool.length = 300;
+      state.captures = demoEventsPool.slice(0, 12);
 
       var extra = between(3, 14);
       state.summary.probes += extra;
@@ -984,7 +1249,62 @@
     var btn = document.getElementById('langToggle');
     if (btn) {
       btn.addEventListener('click', function () {
+        pinnedChartIdx = -1;
         setLang(lang === 'es' ? 'en' : 'es', true);
+      });
+    }
+
+    var emptyBtn = document.getElementById('toggleEmptyCharts');
+    if (emptyBtn) {
+      emptyBtn.addEventListener('click', function () {
+        emptyChartsExpanded = !emptyChartsExpanded;
+        var emptyNow = Boolean(lastFeed && (lastFeed.empty || !(Number((lastFeed.summary || {}).probes) > 0)));
+        renderEmptyState(emptyNow);
+      });
+    }
+
+    var heatEl = document.getElementById('heatmap');
+    if (heatEl) {
+      heatEl.addEventListener('mouseover', function (e) {
+        var cell = e.target && e.target.closest ? e.target.closest('.heat-cell') : null;
+        if (cell) showHeatTipForCell(cell);
+      });
+      heatEl.addEventListener('mouseleave', hideHeatTip);
+      heatEl.addEventListener('click', function (e) {
+        var cell = e.target && e.target.closest ? e.target.closest('.heat-cell') : null;
+        if (!cell) return;
+        showHeatTipForCell(cell);
+        clearTimeout(heatTipTimer);
+        heatTipTimer = setTimeout(hideHeatTip, 4500);
+      });
+    }
+
+    var chartSvg = document.getElementById('mainChart');
+    if (chartSvg) {
+      chartSvg.addEventListener('keydown', function (e) {
+        if (!lastDaily.length) return;
+        var next = chartCursorIdx;
+        if (e.key === 'ArrowRight') next = Math.min(lastDaily.length - 1, chartCursorIdx + 1);
+        else if (e.key === 'ArrowLeft') next = Math.max(0, chartCursorIdx - 1);
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = lastDaily.length - 1;
+        else if (e.key === 'Escape') {
+          pinnedChartIdx = -1;
+          var tip = document.getElementById('tooltip');
+          if (tip) tip.hidden = true;
+          return;
+        } else return;
+        e.preventDefault();
+        chartCursorIdx = next;
+        pinnedChartIdx = next;
+        showChartAt(next);
+      });
+      document.addEventListener('click', function (e) {
+        if (pinnedChartIdx >= 0 && e.target && !chartSvg.contains(e.target)) {
+          pinnedChartIdx = -1;
+          var tip = document.getElementById('tooltip');
+          if (tip) tip.hidden = true;
+        }
       });
     }
 
@@ -1045,6 +1365,8 @@
   window.PizcaLedger = Object.freeze({
     render: renderFeed,
     escapeHtml: escapeHtml,
-    getFeed: function () { return lastFeed; }
+    getFeed: function () { return lastFeed; },
+    isDemo: function () { return isDemo; },
+    getDemoEvents: function () { return demoEventsPool; }
   });
 })();

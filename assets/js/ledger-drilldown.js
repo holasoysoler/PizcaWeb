@@ -7,7 +7,7 @@
       close: 'Cerrar detalle',
       back: '← Volver',
       tabEvents: 'Capturas', tabSources: 'Fuentes', tabCountries: 'Países', tabTraps: 'Señuelos',
-      kpiSources: 'Fuentes únicas', kpiProbes: 'Sondas a señuelos', kpiAi: 'Agentes IA (fuentes score ≥ 60)', kpiCanaries: 'Honeytokens activados',
+      kpiSources: 'Fuentes únicas', kpiProbes: 'Sondas a señuelos', kpiAi: 'Agentes IA (score ≥ 60)', kpiCanaries: 'Honeytokens activados',
       statTarpit: 'Tiempo en tarpit', statCountries: 'Países de origen', statTraps: 'Señuelos activos',
       mBaseline: 'Sondas baseline', mSecrets: 'Escaneo de secretos', mMaze: 'Desvío a maze / tarpit', mBait: 'Descarga de señuelos con honeytoken', mCanaries: 'Callback canary / honeytoken',
       filterMetric: 'Indicador', filterTrap: 'Señuelo', filterUa: 'Cliente', filterCc: 'País', filterSrc: 'Origen',
@@ -33,18 +33,34 @@
       btnAllTrap: function (label) { return 'Ver todo el señuelo «' + label + '»'; },
       trapLabels: { env: '/.env', git: '/.git/config', docker: 'Docker API', creds: 'credentials.json', canary: 'canary callback', maze: 'maze / tarpit', login: '/admin/login', other: 'Otras rutas' },
       metricLabels: {
-        sources: 'Fuentes únicas', probes: 'Todas las sondas', ai: 'Fuentes IA / score ≥ 60', canaries: 'Honeytokens activados',
+        sources: 'Fuentes únicas', probes: 'Todas las sondas', ai: 'Agentes IA (score ≥ 60)', canaries: 'Honeytokens activados',
         tarpit: 'Eventos en tarpit', baseline: 'Baseline', secrets: 'Secretos', maze: 'Maze / tarpit', bait: 'Bait descargado', countries: 'Países',
       },
       chipSrcLabel: 'Origen',
       privacyFoot: 'Privacidad: IPs truncadas a.b.c.x, hora al minuto (HH:MM UTC), sin ASN, sin parámetros de consulta y sin cuerpos de petición. Las correlaciones usan IDs opacos unidireccionales.',
-      summaryFootList: function (matching, returned, ringSize, globalVal, globalLabel) {
-        var base = 'Coincidencias en el anillo reciente (' + ringSize + ' eventos guardados): ' + matching + ' · mostrando hasta ' + returned + '.';
-        if (globalVal !== null && typeof globalVal !== 'undefined') base += ' Contador global del KPI (' + globalLabel + '): ' + globalVal + '.';
+      summaryFootList: function (shown, matching, ringSize, globalVal, globalLabel) {
+        var base = 'Mostrando ' + shown + ' de ' + matching + ' resultados en las últimas ' + ringSize + ' capturas conservadas.';
+        if (globalVal !== null && typeof globalVal !== 'undefined') base += ' Acumulado de 30 días (' + globalLabel + '): ' + Number(globalVal).toLocaleString('es-ES') + '.';
         return base;
       },
+      demoListFoot: function (shown, poolSize) {
+        return 'MODO DEMO · pool local de ' + poolSize + ' capturas sintéticas; se muestran ' + shown + ' filas. La cifra grande de la tarjeta es un acumulado simulado de 30 días y la API real no se consulta. ';
+      },
+      demoDetailFoot: 'MODO DEMO · captura sintética generada localmente en este navegador, no es un atacante real. ',
+      removeFilter: 'Quitar filtro',
+      openRow: 'Ver detalle',
+      viewsLabel: 'Vista de detalle',
+      demoSub: 'MODO DEMO · capturas sintéticas de ejemplo en memoria (no consulta la API real)',
+      statusRows: function (n) { return n + (n === 1 ? ' fila mostrada' : ' filas mostradas'); },
+      viewSummary: function (view, n) {
+        if (view === 'sources') return 'Fuentes únicas agrupadas en el registro reciente: ' + n + '.';
+        if (view === 'countries') return 'Países con actividad en el registro reciente: ' + n + '.';
+        if (view === 'traps') return 'Señuelos listados (selección y total global): ' + n + '.';
+        return '';
+      },
+      statusDetail: 'Detalle de captura cargado',
       globalLabels: {
-        sources: 'fuentes únicas', probes: 'sondas totales', ai: 'fuentes IA', canaries: 'canary activados', countries: 'países',
+        sources: 'fuentes únicas', probes: 'sondas totales', ai: 'fuentes IA', canaries: 'honeytokens activados', countries: 'países',
       },
       outcomes: { HONEYTOKEN: 'HONEYTOKEN', TARPIT: 'TARPIT', 'EN MAZE': 'EN MAZE', 'SEÑUELO': 'SEÑUELO', REGISTRADO: 'REGISTRADO' },
     },
@@ -53,7 +69,7 @@
       close: 'Close detail',
       back: '← Back',
       tabEvents: 'Captures', tabSources: 'Sources', tabCountries: 'Countries', tabTraps: 'Decoys',
-      kpiSources: 'Unique sources', kpiProbes: 'Decoy probes', kpiAi: 'AI agents (score ≥ 60 sources)', kpiCanaries: 'Triggered honeytokens',
+      kpiSources: 'Unique sources', kpiProbes: 'Decoy probes', kpiAi: 'AI agents (score ≥ 60)', kpiCanaries: 'Triggered honeytokens',
       statTarpit: 'Tarpit dwell time', statCountries: 'Origin countries', statTraps: 'Decoys online',
       mBaseline: 'Baseline probes', mSecrets: 'Secret scanning', mMaze: 'Diverted to maze / tarpit', mBait: 'Honeytoken decoy download', mCanaries: 'Canary callback / honeytoken',
       filterMetric: 'Metric', filterTrap: 'Decoy', filterUa: 'Client', filterCc: 'Country', filterSrc: 'Origin',
@@ -79,22 +95,49 @@
       btnAllTrap: function (label) { return 'View all of decoy “' + label + '”'; },
       trapLabels: { env: '/.env', git: '/.git/config', docker: 'Docker API', creds: 'credentials.json', canary: 'canary callback', maze: 'maze / tarpit', login: '/admin/login', other: 'Other paths' },
       metricLabels: {
-        sources: 'Unique sources', probes: 'All decoy probes', ai: 'AI sources / score ≥ 60', canaries: 'Triggered honeytokens',
+        sources: 'Unique sources', probes: 'All decoy probes', ai: 'AI agents (score ≥ 60)', canaries: 'Triggered honeytokens',
         tarpit: 'Tarpit events', baseline: 'Baseline', secrets: 'Secrets', maze: 'Maze / tarpit', bait: 'Bait downloads', countries: 'Countries',
       },
       chipSrcLabel: 'Origin',
       privacyFoot: 'Privacy: a.b.c.x masked IPs, minute-level time (HH:MM UTC), no ASN, no query strings and no request bodies. Cross-links use one-way opaque IDs.',
-      summaryFootList: function (matching, returned, ringSize, globalVal, globalLabel) {
-        var base = 'Matches in recent event ring (' + ringSize + ' retained events): ' + matching + ' · showing up to ' + returned + '.';
-        if (globalVal !== null && typeof globalVal !== 'undefined') base += ' KPI global counter (' + globalLabel + '): ' + globalVal + '.';
+      summaryFootList: function (shown, matching, ringSize, globalVal, globalLabel) {
+        var base = 'Showing ' + shown + ' of ' + matching + ' matching results in the last ' + ringSize + ' retained captures.';
+        if (globalVal !== null && typeof globalVal !== 'undefined') base += ' 30-day total (' + globalLabel + '): ' + Number(globalVal).toLocaleString('en-GB') + '.';
         return base;
       },
-      globalLabels: { sources: 'unique sources', probes: 'total probes', ai: 'AI sources', canaries: 'canaries triggered', countries: 'countries' },
+      demoListFoot: function (shown, poolSize) {
+        return 'DEMO MODE · local pool of ' + poolSize + ' synthetic captures; showing ' + shown + ' rows. The card figure is a simulated 30-day total and the live API is not queried. ';
+      },
+      demoDetailFoot: 'DEMO MODE · synthetic capture generated locally in this browser, not a real attacker record. ',
+      removeFilter: 'Remove filter',
+      openRow: 'View detail',
+      viewsLabel: 'Detail view',
+      demoSub: 'DEMO MODE · in-memory synthetic sample captures (live API not queried)',
+      statusRows: function (n) { return n + (n === 1 ? ' row shown' : ' rows shown'); },
+      viewSummary: function (view, n) {
+        if (view === 'sources') return 'Unique sources grouped from recent retained captures: ' + n + '.';
+        if (view === 'countries') return 'Countries with activity in recent retained captures: ' + n + '.';
+        if (view === 'traps') return 'Decoys listed (selection vs global total): ' + n + '.';
+        return '';
+      },
+      statusDetail: 'Capture detail loaded',
+      globalLabels: { sources: 'unique sources', probes: 'total probes', ai: 'AI sources', canaries: 'honeytokens triggered', countries: 'countries' },
       outcomes: { HONEYTOKEN: 'HONEYTOKEN', TARPIT: 'TARPIT', 'EN MAZE': 'IN MAZE', 'SEÑUELO': 'DECOY', REGISTRADO: 'LOGGED' },
     },
   };
 
   function t() { return document.documentElement.lang === 'en' ? LM.en : LM.es; }
+
+  function isDemo() {
+    return Boolean(window.PizcaLedger && window.PizcaLedger.isDemo && window.PizcaLedger.isDemo());
+  }
+
+  function rowBtn(label) {
+    var b = h('button', 'lm-row-btn', '›');
+    b.type = 'button';
+    b.setAttribute('aria-label', label || t().openRow);
+    return b;
+  }
 
   function h(tag, cls, text) {
     var n = document.createElement(tag);
@@ -119,7 +162,27 @@
     lastSingleData: null,
     seq: 0,
     cacheByEid: Object.create(null),
+    returnEl: null,
+    returnSel: '',
   };
+  var pendingReturnSel = '';
+
+  function rememberReturnFocus() {
+    var active = document.activeElement;
+    state.returnEl = (active && active !== document.body && active !== document.documentElement) ? active : null;
+    state.returnSel = pendingReturnSel || '';
+    pendingReturnSel = '';
+  }
+
+  function selectorForTrigger(target) {
+    if (!target || !target.closest) return '';
+    var el = target.closest('[data-kpi], [data-hero-stat], .trap-chip[data-trap-id], tr[data-cap-idx]');
+    if (!el) return '';
+    if (el.hasAttribute('data-kpi')) return '[data-kpi="' + el.getAttribute('data-kpi') + '"]';
+    if (el.hasAttribute('data-hero-stat')) return '[data-hero-stat="' + el.getAttribute('data-hero-stat') + '"]';
+    if (el.hasAttribute('data-trap-id')) return '.trap-chip[data-trap-id="' + el.getAttribute('data-trap-id') + '"]';
+    return '#captureRows tr[data-cap-idx="' + el.getAttribute('data-cap-idx') + '"] .row-open';
+  }
 
   function currentDescriptor() {
     return JSON.parse(JSON.stringify(state.current));
@@ -154,7 +217,7 @@
     if (filters.ua) parts.push(t().filterUa + ': ' + filters.ua);
     if (filters.cc) parts.push(t().filterCc + ': ' + filters.cc);
     if (filters.srcLabel || filters.src) parts.push(t().filterSrc + ': ' + (filters.srcLabel || 'ID ' + filters.src.slice(0, 6)));
-    return parts.join('  ·  ');
+    return parts.length > 1 ? parts.join('  ·  ') : '';
   }
 
   function applyChromeLabels() {
@@ -163,13 +226,17 @@
     closeBtn.textContent = '×';
     closeBtn.setAttribute('aria-label', d.close);
     backBtn.textContent = d.back;
+    tabsEl.setAttribute('aria-label', d.viewsLabel);
     tabsEl.style.display = (state.current && state.current.kind === 'single') ? 'none' : '';
     var tabs = tabsEl.querySelectorAll('[data-lm-view]');
     var map = { events: d.tabEvents, sources: d.tabSources, countries: d.tabCountries, traps: d.tabTraps };
     for (var i = 0; i < tabs.length; i++) {
       var v = tabs[i].getAttribute('data-lm-view');
+      var active = Boolean(state.current && state.current.kind === 'list' && state.current.view === v);
       tabs[i].textContent = map[v];
-      tabs[i].classList.toggle('active', state.current && state.current.kind === 'list' && state.current.view === v);
+      tabs[i].classList.toggle('active', active);
+      tabs[i].setAttribute('aria-selected', active ? 'true' : 'false');
+      tabs[i].tabIndex = active ? 0 : -1;
     }
   }
 
@@ -177,6 +244,7 @@
 
   function showDialog() {
     if (!dialog.open) {
+      rememberReturnFocus();
       if (typeof dialog.showModal === 'function') dialog.showModal();
       else dialog.setAttribute('open', '');
     }
@@ -196,17 +264,20 @@
   function renderChips(filters) {
     chipsEl.textContent = '';
     var items = [];
-    if (filters.metric) items.push({ key: 'metric', text: t().filterMetric + ': ' + metricLabel(filters.metric) });
-    if (filters.trapId) items.push({ key: 'trapId', text: t().filterTrap + ': ' + trapLabel(filters.trapId) });
-    if (filters.ua) items.push({ key: 'ua', text: t().filterUa + ': ' + filters.ua });
-    if (filters.cc) items.push({ key: 'cc', text: t().filterCc + ': ' + filters.cc });
-    if (filters.src) items.push({ key: 'src', text: t().filterSrc + ': ' + (filters.srcLabel || 'ID ' + filters.src.slice(0, 6)) });
+    if (filters.metric) items.push({ key: 'metric', text: metricLabel(filters.metric) });
+    if (filters.trapId) items.push({ key: 'trapId', text: trapLabel(filters.trapId) });
+    if (filters.ua) items.push({ key: 'ua', text: filters.ua });
+    if (filters.cc) items.push({ key: 'cc', text: filters.cc });
+    if (filters.src) items.push({ key: 'src', text: filters.srcLabel || ('ID ' + filters.src.slice(0, 6)) });
+
+    // A single root filter is already the dialog title; never offer removing it or repeat it in a chip.
+    if (items.length <= 1) return;
 
     items.forEach(function (it) {
       var chip = h('span', 'lm-chip', it.text);
       var rm = h('button', '', '×');
       rm.type = 'button';
-      rm.setAttribute('aria-label', 'Quitar filtro ' + it.text);
+      rm.setAttribute('aria-label', t().removeFilter + ': ' + it.text);
       rm.setAttribute('data-rm-filter', it.key);
       chip.appendChild(rm);
       chipsEl.appendChild(chip);
@@ -222,14 +293,12 @@
     var wrap = h('div', 'tbl-wrap');
     var table = h('table', 'cap-table');
     var thead = h('thead'), htr = h('tr');
-    headers.forEach(function (label) { htr.appendChild(h('th', '', label)); });
+    headers.forEach(function (label) { var th = h('th', '', label); th.setAttribute('scope', 'col'); htr.appendChild(th); });
     thead.appendChild(htr);
     table.appendChild(thead);
     var tbody = h('tbody');
     rows.forEach(function (cells, rowIdx) {
       var tr = h('tr', 'is-clickable');
-      tr.setAttribute('tabindex', '0');
-      tr.setAttribute('role', 'button');
       if (cells._eid) tr.setAttribute('data-eid', cells._eid);
       if (cells._src) tr.setAttribute('data-src', cells._src);
       if (cells._cc) tr.setAttribute('data-cc', cells._cc);
@@ -237,8 +306,10 @@
       if (cells._srcLabel) tr.setAttribute('data-src-label', cells._srcLabel);
       cells.forEach(function (c) {
         var td = h('td');
-        if (c && typeof c === 'object' && c.nodeType === 1) td.appendChild(c);
-        else td.textContent = c === undefined || c === null ? '—' : String(c);
+        if (c && typeof c === 'object' && c.nodeType === 1) {
+          if (c.tagName === 'BUTTON') td.className = 'td-act';
+          td.appendChild(c);
+        } else td.textContent = c === undefined || c === null ? '—' : String(c);
         tr.appendChild(td);
       });
       tr.setAttribute('data-row-idx', String(rowIdx));
@@ -260,7 +331,8 @@
       codePath.title = ev.path || '/';
       var rowCells = [
         h('span', 't-muted', ev.time || '—'), h('span', 't-ip', ev.ip || '—'), ev.cc || '--',
-        ev.ua || '—', codePath, String(Number(ev.score || 0)), badgeNode(ev.outcome), h('span', 'lm-chev', '›'),
+        ev.ua || '—', codePath, String(Number(ev.score || 0)), badgeNode(ev.outcome),
+        rowBtn(t().openRow + ': ' + (ev.time || '') + ' ' + (ev.ip || '') + ' ' + (ev.path || '')),
       ];
       rowCells._eid = ev.eid || '';
       rowCells._rowIdx = i;
@@ -281,7 +353,8 @@
     var rows = (sources || []).map(function (s) {
       var rowCells = [
         h('span', 't-ip', s.ip || '—'), s.cc || '--', String(s.probes), String(s.canaries), String(s.ai),
-        s.maxScore + ' / ' + s.avgScore, h('span', 't-muted', (s.lastTime || '—') + ' UTC'), s.ua || '—', h('span', 'lm-chev', '›'),
+        s.maxScore + ' / ' + s.avgScore, h('span', 't-muted', (s.lastTime || '—') + ' UTC'), s.ua || '—',
+        rowBtn(t().openRow + ' · ' + (s.ip || '')),
       ];
       rowCells._src = s.src;
       rowCells._srcLabel = s.ip;
@@ -296,7 +369,7 @@
 
   function renderCountriesListView(countries) {
     var rows = (countries || []).map(function (c) {
-      var rowCells = [c.cc || '--', String(c.count), String(c.canaries), String(c.sources), h('span', 'lm-chev', '›')];
+      var rowCells = [c.cc || '--', String(c.count), String(c.canaries), String(c.sources), rowBtn(t().openRow + ' · ' + (c.cc || ''))];
       rowCells._cc = c.cc;
       return rowCells;
     });
@@ -306,7 +379,7 @@
   function renderTrapsListView(traps) {
     var rows = (traps || []).map(function (tr) {
       var rowCells = [
-        h('code', 't-path', tr.label), String(tr.globalCount), String(tr.count), h('span', 'lm-chev', '›'),
+        h('code', 't-path', tr.label), String(tr.globalCount), String(tr.count), rowBtn(t().openRow + ' · ' + (tr.label || '')),
       ];
       rowCells._trapId = tr.id;
       return rowCells;
@@ -324,11 +397,112 @@
     return map.hasOwnProperty(metric) ? map[metric] : null;
   }
 
+  var DEMO_METRICS = {
+    probes: function () { return true; },
+    sources: function () { return true; },
+    countries: function () { return true; },
+    ai: function (ev) { return Boolean(ev.isArtex); },
+    canaries: function (ev) { return Boolean(ev.isCanary); },
+    tarpit: function (ev) { return Number(ev.tarpitMs || 0) > 0 || Boolean(ev.isTarpit); },
+    baseline: function (ev) { return Boolean(ev.isBaseline); },
+    secrets: function (ev) { return Boolean(ev.isSecretHit); },
+    maze: function (ev) { return Boolean(ev.isMaze || ev.isTarpit); },
+    bait: function (ev) { return Boolean(ev.isBait); },
+  };
+
+  function getDemoPool() {
+    return (window.PizcaLedger && window.PizcaLedger.getDemoEvents) ? window.PizcaLedger.getDemoEvents() : [];
+  }
+
+  function findDemoEvent(eid) {
+    if (!eid) return null;
+    var pool = getDemoPool();
+    for (var i = 0; i < pool.length; i++) if (pool[i].eid === eid) return pool[i];
+    return null;
+  }
+
+  function groupDemoSources(events) {
+    var map = new Map();
+    for (var i = 0; i < events.length; i++) {
+      var ev = events[i];
+      if (!map.has(ev.src)) map.set(ev.src, { src: ev.src, ip: ev.ip, cc: ev.cc, probes: 0, canaries: 0, ai: 0, maxScore: 0, lastTime: ev.time, uas: Object.create(null), scoreSum: 0 });
+      var g = map.get(ev.src);
+      g.probes += 1;
+      g.scoreSum += Number(ev.score || 0);
+      if (ev.isCanary) g.canaries += 1;
+      if (ev.isArtex) g.ai += 1;
+      if (ev.score > g.maxScore) g.maxScore = ev.score;
+      g.lastTime = ev.time;
+      g.uas[ev.ua] = (g.uas[ev.ua] || 0) + 1;
+    }
+    return Array.from(map.values())
+      .sort(function (a, b) { return b.probes - a.probes || b.maxScore - a.maxScore; })
+      .slice(0, 50)
+      .map(function (g) {
+        var topUa = Object.keys(g.uas).sort(function (a, b) { return g.uas[b] - g.uas[a]; })[0] || 'other';
+        return { src: g.src, ip: g.ip, cc: g.cc, probes: g.probes, canaries: g.canaries, ai: g.ai, maxScore: g.maxScore, avgScore: Math.round(g.scoreSum / g.probes), lastTime: g.lastTime, ua: topUa };
+      });
+  }
+
+  function groupDemoCountries(events) {
+    var map = new Map();
+    for (var i = 0; i < events.length; i++) {
+      var ev = events[i];
+      var cc = ev.cc || '--';
+      if (!map.has(cc)) map.set(cc, { cc: cc, count: 0, canaries: 0, sources: new Set() });
+      var g = map.get(cc);
+      g.count += 1;
+      if (ev.isCanary) g.canaries += 1;
+      g.sources.add(ev.src);
+    }
+    return Array.from(map.values())
+      .sort(function (a, b) { return b.count - a.count; })
+      .map(function (g) { return { cc: g.cc, count: g.count, canaries: g.canaries, sources: g.sources.size }; });
+  }
+
+  function buildDemoListData(filters, view) {
+    var pool = getDemoPool();
+    var pred = DEMO_METRICS[filters.metric] || DEMO_METRICS.probes;
+    var filtered = pool.filter(pred);
+    if (filters.trapId) filtered = filtered.filter(function (ev) { return ev.trapId === filters.trapId; });
+    if (filters.ua) filtered = filtered.filter(function (ev) { return ev.ua === filters.ua; });
+    if (filters.cc) filtered = filtered.filter(function (ev) { return ev.cc === filters.cc; });
+    if (filters.src) filtered = filtered.filter(function (ev) { return ev.src === filters.src; });
+
+    var feed = (window.PizcaLedger && window.PizcaLedger.getFeed) ? window.PizcaLedger.getFeed() : {};
+    var s = (feed && feed.summary) || {};
+    var globalSummary = {
+      sources: s.sources || 0, probes: s.probes || 0, aiSources: s.artex_high || 0,
+      canaries: s.canaries || 0, countries: s.countries || 0,
+    };
+    var globalByTrap = Object.create(null);
+    ((feed && feed.traps) || []).forEach(function (tr) { globalByTrap[tr.id] = Number(tr.count || 0); });
+    var ids = ['env', 'git', 'docker', 'creds', 'canary', 'maze', 'login', 'other'];
+    var traps = ids.map(function (id) {
+      var selCount = filtered.filter(function (ev) { return ev.trapId === id; }).length;
+      return { id: id, label: trapLabel(id), count: selCount, globalCount: Object.prototype.hasOwnProperty.call(globalByTrap, id) ? globalByTrap[id] : selCount };
+    });
+
+    return {
+      ok: true, demo: true, view: view,
+      globalSummary: globalSummary,
+      ringSize: pool.length,
+      matchingInRing: filtered.length,
+      returned: Math.min(50, filtered.length),
+      events: filtered.slice(0, 50),
+      sources: groupDemoSources(filtered),
+      countries: groupDemoCountries(filtered),
+      traps: traps,
+      related: [],
+    };
+  }
+
   function renderListFromData(data, filters, view) {
     state.lastListData = data;
     var d = t();
     titleEl.textContent = filtersTitle(filters);
-    subEl.textContent = filtersSub(filters);
+    subEl.textContent = data && data.demo ? d.demoSub : filtersSub(filters);
+    renderChips(filters);
     chipsEl.classList.remove('lm-hidden');
     barEl.classList.remove('lm-hidden');
     applyChromeLabels();
@@ -342,14 +516,24 @@
     bodyEl.textContent = '';
     bodyEl.appendChild(node);
 
-    var matchingLabel = view === 'sources' ? (data.sources || []).length
+    var shownCount = view === 'sources' ? (data.sources || []).length
       : view === 'countries' ? (data.countries || []).length
-      : view === 'traps' ? 7 : (data.matchingInRing || 0);
-    var globalVal = globalValForMetric(filters.metric || 'probes', data.globalSummary);
-    var globalLabel = t().globalLabels[filters.metric] || t().globalLabels.probes;
-    footEl.textContent = (data.ringSize !== undefined
-      ? d.summaryFootList(data.matchingInRing, view === 'events' ? (data.returned || 0) : matchingLabel, data.ringSize, globalVal, globalLabel)
-      : '') + '  ' + d.privacyFoot;
+      : view === 'traps' ? (data.traps || []).length
+      : (data.events || []).length;
+    var matchingCount = data.matchingInRing !== undefined ? data.matchingInRing : shownCount;
+    if (data.demo) {
+      footEl.textContent = d.demoListFoot(shownCount, data.ringSize) + d.privacyFoot;
+    } else {
+      var globalVal = (filters.metric && view === 'events') ? globalValForMetric(filters.metric, data.globalSummary) : null;
+      var globalLabel = t().globalLabels[filters.metric] || t().globalLabels.probes;
+      footEl.textContent = (data.ringSize !== undefined
+        ? (view === 'events'
+          ? d.summaryFootList(shownCount, matchingCount, data.ringSize, globalVal, globalLabel)
+          : d.viewSummary(view, shownCount))
+        : '') + '  ' + d.privacyFoot;
+    }
+    var liveEl = $('ledgerModalStatus');
+    if (liveEl) liveEl.textContent = d.statusRows(shownCount);
   }
 
   function openList(filters, view, push) {
@@ -363,7 +547,12 @@
     bodyEl.appendChild(h('p', 'lm-status', t().loading));
     footEl.textContent = t().privacyFoot;
     titleEl.textContent = filtersTitle(state.current.filters);
-    subEl.textContent = filtersSub(state.current.filters);
+    subEl.textContent = isDemo() ? t().demoSub : filtersSub(state.current.filters);
+
+    if (isDemo()) {
+      renderListFromData(buildDemoListData(state.current.filters, state.current.view), state.current.filters, state.current.view);
+      return;
+    }
 
     var seq = ++state.seq;
     fetch(buildListUrl(state.current.filters), { headers: { Accept: 'application/json' }, cache: 'no-store' })
@@ -389,6 +578,7 @@
     if (ev && ev.eid) cacheByEidPut(ev);
     titleEl.textContent = d.detailTitle + (ev && ev.ip ? ' · ' + ev.ip : '');
     subEl.textContent = d.detailSub;
+    chipsEl.textContent = '';
     chipsEl.classList.add('lm-hidden');
     barEl.classList.remove('lm-hidden');
     applyChromeLabels();
@@ -451,7 +641,9 @@
     if (extraNote) bodyEl.appendChild(h('p', 't-muted', extraNote));
     bodyEl.appendChild(renderEventsListView(related || [], relatedLoading ? d.loading : d.noRelated));
 
-    footEl.textContent = d.privacyFoot;
+    footEl.textContent = isDemo() ? (d.demoDetailFoot + d.privacyFoot) : d.privacyFoot;
+    var liveEl = $('ledgerModalStatus');
+    if (liveEl) liveEl.textContent = d.statusDetail;
   }
 
   function elSpanMuted(text) { return h('span', 't-muted', text); }
@@ -480,7 +672,20 @@
           return r.ip === baseEv.ip && (r.time !== baseEv.time || r.path !== baseEv.path);
         }).slice(0, 12).map(fromFeedRow);
       }
-      renderSingleView(baseEv, relLocal, t().emptyDemoNote);
+      renderSingleView(baseEv, relLocal, '');
+      return;
+    }
+
+    if (isDemo()) {
+      var exactDemo = findDemoEvent(eid) || baseEv || fallbackEv;
+      if (exactDemo) {
+        var pool = getDemoPool();
+        var relDemo = pool.filter(function (ev) { return ev.src === exactDemo.src && ev.eid !== exactDemo.eid; }).slice(0, 12);
+        renderSingleView(exactDemo, relDemo, '');
+      } else {
+        bodyEl.textContent = '';
+        bodyEl.appendChild(h('p', 'lm-status is-error', t().errLoad));
+      }
       return;
     }
 
@@ -632,7 +837,8 @@
       var feed = window.PizcaLedger && window.PizcaLedger.getFeed ? window.PizcaLedger.getFeed() : null;
       var r = feed && Array.isArray(feed.captures) ? feed.captures[rIdx] : null;
       if (r) {
-        var pub = fromFeedRow(r);
+        var fullDemo = isDemo() ? findDemoEvent(r.id) : null;
+        var pub = fullDemo || fromFeedRow(r);
         state.cacheByEid[pub.eid] = pub;
         state.stack = [];
         openSingle(pub.eid, pub, false);
@@ -685,7 +891,22 @@
     tabsEl.style.display = '';
 
     document.addEventListener('click', function (e) {
+      if (!state.open) pendingReturnSel = selectorForTrigger(e.target);
       activate(e.target, e);
+    });
+    tabsEl.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Home' && e.key !== 'End') return;
+      var tabs = Array.prototype.slice.call(tabsEl.querySelectorAll('[data-lm-view]'));
+      var idx = tabs.indexOf(document.activeElement);
+      if (idx < 0) return;
+      e.preventDefault();
+      var next = idx;
+      if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else next = tabs.length - 1;
+      tabs[next].focus();
+      tabs[next].click();
     });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter' && e.key !== ' ') return;
@@ -704,6 +925,17 @@
       state.current = null;
       state.seq++;
       tabsEl.style.display = '';
+      var retEl = state.returnEl, retSel = state.returnSel;
+      state.returnEl = null;
+      state.returnSel = '';
+      // Run after native dialog close focus steps, which otherwise can overwrite focus to a detached node.
+      setTimeout(function () {
+        if (state.open) return;
+        var focusEl = (retEl && retEl !== document.body && retEl !== document.documentElement && document.contains(retEl)) ? retEl : null;
+        if (!focusEl && retSel) focusEl = document.querySelector(retSel);
+        if (!focusEl) focusEl = document.querySelector('[data-kpi="probes"]');
+        if (focusEl && typeof focusEl.focus === 'function') focusEl.focus();
+      }, 0);
     });
 
     dialog.addEventListener('click', function (e) {

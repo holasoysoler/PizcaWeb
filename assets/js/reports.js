@@ -9,7 +9,7 @@
       title: 'Informes CTI del honeypot',
       lead: 'Informes generados automáticamente sobre capturas reales de este dominio señuelo: perfiles de agentes autónomos (ARTEX y otros), reúso de credenciales falsas, técnica ATT&CK con evidencia e IOCs enmascarados.',
       archiveLink: 'Archivo histórico diario en GitHub (cti-reports) ↗', archiveNote: 'Generación diaria automática · sin intervención manual',
-      lockBtn: 'Bloquear', unlockToggle: 'Ver informe completo', tokenLabel: 'Token de administrador (HONEYPOT_ADMIN_TOKEN)',
+      lockBtn: 'Bloquear', unlockToggle: 'Acceso administrador', tokenLabel: 'Token de administrador',
       tokenPh: 'Pega tu token aquí…', unlockSubmit: 'Desbloquear', refresh: 'Actualizar', tocSummary: 'Resumen',
       tocTraps: 'Señuelos y clientes', tocActors: 'Actores', tocIncidents: 'Canary y Docker', tocInfostealer: 'Infostealers', tocMitre: 'MITRE ATT&CK', tocIocs: 'IOCs',
       footerNote: 'Pablo Soler · Cybersecurity · Informes TLP:CLEAR generados automáticamente', footerPolicy: 'Política',
@@ -19,13 +19,13 @@
       loading: 'Cargando informe…', updated: 'Actualizado correctamente.',
       errLoad: 'No se pudo cargar el informe ahora mismo. Reintenta en unos segundos.',
       errToken: 'Token incorrecto (401). Comprueba el valor e inténtalo de nuevo.',
-      errServerToken: 'El servidor no tiene configurado HONEYPOT_ADMIN_TOKEN (503).',
+      errServerToken: 'El servidor no tiene configurado el token de administrador (503).',
       errTokenHttp: 'Error al validar el token (HTTP ',
       errTokenEnd: ').',
       windowFrom: 'Ventana:', windowGen: 'Generado:', windowUtc: 'UTC', windowRetention: 'Máx. 2.000 capturas recientes',
       mProbes: 'Capturas totales', mSources: 'Fuentes únicas', mArtex: 'Sondas perfil ARTEX', mHigh: 'Fuentes score ≥ 60',
       mCanary: 'Honeytokens usados', mCountries: 'Países observados', mSecrets: 'Sondas a secretos', mMaze: 'Eventos en maze',
-      mTarpit: 'Tarpit (min)', mUnique: 'origen(es)', mOfProbes: 'del total de sondas',
+      mTarpit: 'Tarpit (min)', tarpitUnit: 'min en tarpit', trapsSubTitle: 'Por señuelo', uaSubTitle: 'Por cliente (User-Agent)', mUnique: 'origen(es)', mOfProbes: 'del total de sondas',
       execTitle: 'Resumen ejecutivo',
       secTraps: 'Distribución por señuelo y cliente', secActors: 'Perfiles de actores / fuentes',
       secIncidents: 'Incidentes honeytoken y actividad Docker', secMitre: 'Mapeo MITRE ATT&CK (con evidencia)',
@@ -53,7 +53,7 @@
         credential_reuse: 'Reúso honeytoken login', token_reuse_transport: 'Honeytoken en cabecera/body',
         cookie_replay: 'Cookie sesión reutilizada', aws_canary: 'Clave AWS canary usada', credential_stuffing: 'Lote credential stuffing',
       },
-      lockedHiddenDetail: 'Vista pública: columnas de comandos y hashes ocultas. Usa «Ver informe completo» para verlas.',
+      lockedHiddenDetail: 'Vista pública: columnas de comandos y hashes ocultas. El administrador puede verlas con «Acceso administrador».',
       flags: {
         canary_reuse: 'Reúso canary', identity_rotation: 'Rotación UA', docker_poc: 'Docker PoC',
         artex_ua: 'UA ARTEX', tarpit_trapped: 'Tarpit', maze_trapped: 'Maze',
@@ -66,7 +66,7 @@
       title: 'Honeypot CTI reports',
       lead: 'Reports generated automatically over real captures from this decoy domain: profiles of autonomous agents (ARTEX and others), fake credential reuse, evidence-backed ATT&CK techniques and masked IOCs.',
       archiveLink: 'Daily historical archive on GitHub (cti-reports) ↗', archiveNote: 'Daily automated generation · zero manual steps',
-      lockBtn: 'Lock', unlockToggle: 'View full report', tokenLabel: 'Admin token (HONEYPOT_ADMIN_TOKEN)',
+      lockBtn: 'Lock', unlockToggle: 'Admin access', tokenLabel: 'Admin token',
       tokenPh: 'Paste your token here…', unlockSubmit: 'Unlock', refresh: 'Refresh', tocSummary: 'Summary',
       tocTraps: 'Decoys & clients', tocActors: 'Actors', tocIncidents: 'Canary & Docker', tocInfostealer: 'Infostealers', tocMitre: 'MITRE ATT&CK', tocIocs: 'IOCs',
       footerNote: 'Pablo Soler · Cybersecurity · Automatically generated TLP:CLEAR reports', footerPolicy: 'Policy',
@@ -76,13 +76,13 @@
       loading: 'Loading report…', updated: 'Updated successfully.',
       errLoad: 'Could not load the report right now. Please retry in a few seconds.',
       errToken: 'Wrong token (401). Check the value and try again.',
-      errServerToken: 'Server has HONEYPOT_ADMIN_TOKEN unconfigured (503).',
+      errServerToken: 'Server has no admin token configured (503).',
       errTokenHttp: 'Token validation failed (HTTP ',
       errTokenEnd: ').',
       windowFrom: 'Window:', windowGen: 'Generated:', windowUtc: 'UTC', windowRetention: 'Up to 2,000 recent captures',
       mProbes: 'Total captures', mSources: 'Unique sources', mArtex: 'ARTEX-profile probes', mHigh: 'Score ≥ 60 sources',
       mCanary: 'Honeytokens replayed', mCountries: 'Countries observed', mSecrets: 'Secret decoy hits', mMaze: 'Maze events',
-      mTarpit: 'Tarpit (min)', mUnique: 'origin(s)', mOfProbes: 'of total probes',
+      mTarpit: 'Tarpit (min)', tarpitUnit: 'min in tarpit', trapsSubTitle: 'By decoy', uaSubTitle: 'By client (User-Agent)', mUnique: 'origin(s)', mOfProbes: 'of total probes',
       execTitle: 'Executive summary',
       secTraps: 'Decoy and client distribution', secActors: 'Actor / source profiles',
       secIncidents: 'Honeytoken incidents and Docker activity', secMitre: 'MITRE ATT&CK mapping (evidence-backed)',
@@ -110,7 +110,7 @@
         credential_reuse: 'Honeytoken login reuse', token_reuse_transport: 'Honeytoken in header/body',
         cookie_replay: 'Session cookie replay', aws_canary: 'AWS canary key used', credential_stuffing: 'Credential stuffing batch',
       },
-      lockedHiddenDetail: 'Public view: command and hash columns are hidden. Use “View full report” to reveal them.',
+      lockedHiddenDetail: 'Public view: command and hash columns are hidden. The administrator can reveal them via “Admin access”.',
       flags: {
         canary_reuse: 'Canary reuse', identity_rotation: 'Identity rotation', docker_poc: 'Docker PoC',
         artex_ua: 'ARTEX UA', tarpit_trapped: 'Tarpit', maze_trapped: 'Maze',
@@ -163,8 +163,11 @@
     langBtn.setAttribute('aria-label', state.lang === 'es' ? 'Switch to English' : 'Cambiar a español');
     $('tokenHint').textContent = d.tokenHint;
     document.querySelectorAll('#rangeGroup button').forEach((b) => {
-      b.classList.toggle('active', Number(b.getAttribute('data-days')) === state.days);
+      const active = Number(b.getAttribute('data-days')) === state.days;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+    $('openUnlockBtn').setAttribute('aria-expanded', $('unlockPanel').hidden ? 'false' : 'true');
     updateAccessBar();
   }
 
@@ -178,11 +181,8 @@
   }
 
   function makeTable(headers, rows, minClass = 'rp-fit') {
+    if (!rows.length) return h('p', 'rp-empty', t().noRows);
     const card = h('div', 'tbl-card');
-    if (!rows.length) {
-      card.appendChild(h('p', 'empty-note', t().noRows));
-      return card;
-    }
     const wrap = h('div', 'tbl-wrap');
     const table = h('table', 'cap-table ' + minClass);
     const thead = h('thead');
@@ -257,16 +257,15 @@
     // Summary metrics
     const s = data.summary || {};
     const secSum = sectionHead('sec-summary', d.execTitle, `${data.meta.tlp || 'TLP:CLEAR'} · ${data.meta.windowHours} h`);
-    const mg = h('div', 'metric-grid');
+    const mg = h('div', 'metric-grid metric-grid-4');
     mg.appendChild(metricCard(d.mProbes, num(s.probes)));
     mg.appendChild(metricCard(d.mSources, num(s.uniqueSources)));
-    mg.appendChild(metricCard(d.mArtex, `${num(s.artexPct)} %`, `${num(s.artexProbes)} ${d.mOfProbes}`, 'sage'));
+    mg.appendChild(metricCard(d.mArtex, num(s.artexProbes), `${num(s.artexPct)} % ${d.mOfProbes}`, 'sage'));
     mg.appendChild(metricCard(d.mHigh, num(s.highScoreSources), null, s.highScoreSources > 0 ? 'amber' : ''));
     mg.appendChild(metricCard(d.mCanary, num(s.canaryHits), null, s.canaryHits > 0 ? 'coral' : ''));
     mg.appendChild(metricCard(d.mCountries, num(s.uniqueCountries), (s.countriesList || []).join(', ') || '—'));
     mg.appendChild(metricCard(d.mSecrets, num(s.secretHits)));
-    mg.appendChild(metricCard(d.mMaze, num(s.mazeEvents)));
-    mg.appendChild(metricCard(d.mTarpit, num(s.tarpitMinutes)));
+    mg.appendChild(metricCard(d.mMaze, num(s.mazeEvents), `${num(s.tarpitMinutes)} ${d.tarpitUnit}`));
     secSum.appendChild(mg);
 
     const ins = h('div', 'insight-card');
@@ -288,11 +287,18 @@
       cellWrap.appendChild(h('span', '', `${num(tr.share)} %`));
       return [tr.label, codeNode(tr.trapId), num(tr.count), cellWrap];
     });
-    secTraps.appendChild(makeTable([d.trapsLabel, d.trapId, d.hits, d.share], trapRows, 'rp-narrow'));
+    const tg = h('div', 'rp-2col');
+    const trBlock = h('div', 'rp-inc-block');
+    trBlock.appendChild(h('h3', 'rp-inc-title', d.trapsSubTitle));
+    trBlock.appendChild(makeTable([d.trapsLabel, d.trapId, d.hits, d.share], trapRows, 'rp-narrow'));
+    tg.appendChild(trBlock);
 
     const uaRows = (data.userAgents || []).map((u) => [codeNode(u.uaShort), u.family, num(u.count), num(u.sources)]);
-    const uaGap = h('div'); uaGap.style.height = '12px'; secTraps.appendChild(uaGap);
-    secTraps.appendChild(makeTable([d.uaTag, d.family, d.captures, d.sourcesCol], uaRows, 'rp-narrow'));
+    const uaBlock = h('div', 'rp-inc-block');
+    uaBlock.appendChild(h('h3', 'rp-inc-title', d.uaSubTitle));
+    uaBlock.appendChild(makeTable([d.uaTag, d.family, d.captures, d.sourcesCol], uaRows, 'rp-narrow'));
+    tg.appendChild(uaBlock);
+    secTraps.appendChild(tg);
     root.appendChild(secTraps);
 
     // Actors
@@ -415,7 +421,7 @@
       card.appendChild(h('div', 'mitre-ev', `${num(m.evidenceCount)} ${d.evidences}`));
       mGrid.appendChild(card);
     }
-    if (!(data.mitre || []).length) mGrid.appendChild(h('p', 'empty-note', d.noRows));
+    if (!(data.mitre || []).length) mGrid.appendChild(h('p', 'rp-empty', d.noRows));
     secMit.appendChild(mGrid);
     root.appendChild(secMit);
 
@@ -564,6 +570,7 @@
 
   $('openUnlockBtn').addEventListener('click', () => {
     $('unlockPanel').hidden = !$('unlockPanel').hidden;
+    $('openUnlockBtn').setAttribute('aria-expanded', $('unlockPanel').hidden ? 'false' : 'true');
     if (!$('unlockPanel').hidden) $('tokenInput').focus();
   });
 

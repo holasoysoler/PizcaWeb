@@ -1,0 +1,47 @@
+/* pizca.me — Security policy page */
+
+.policy-wrap {
+  max-width: 880px;
+}
+
+.policy-block {
+  border-top: 1px solid var(--rule, #272b30);
+  padding: 24px 0;
+}
+
+.policy-block h2 {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+  color: var(--sage, #a9c4b8);
+}
+
+.policy-block p,
+.policy-block li {
+  color: var(--soft, #b9bfc6);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.policy-block p { margin: 0 0 10px; }
+
+.policy-block code {
+  font-family: var(--mono, monospace);
+  font-size: 12.5px;
+  background: #1b1e23;
+  border: 1px solid #2b3038;
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: var(--ink, #e9e7e2);
+}
+
+.policy-block a { color: var(--sage, #a9c4b8); text-decoration: underline; text-decoration-color: rgba(169, 196, 184, 0.4); text-underline-offset: 3px; }
+.policy-block a:hover { text-decoration-color: var(--sage, #a9c4b8); }
+
+.policy-block ul { padding-left: 20px; margin: 10px 0 14px; }
+.policy-block li { margin-bottom: 6px; }
+
+[hidden] { display: none !important; }
