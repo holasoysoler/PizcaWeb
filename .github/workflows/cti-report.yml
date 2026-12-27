@@ -3,6 +3,7 @@ name: CTI Report
 on:
   schedule:
     - cron: '23 7 * * *'
+    - cron: '47 8 * * *' # backup run if GitHub skips the first scheduled event; deduplicated below
   workflow_dispatch:
     inputs:
       days:
@@ -39,7 +40,25 @@ jobs:
           fi
           echo "Secreto HONEYPOT_ADMIN_TOKEN presente."
 
+      - name: Skip if today's report was already published (scheduled runs only)
+        id: dedup
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TODAY=$(date -u +%F)
+          EXISTING=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/commits?sha=cti-reports&per_page=15" \
+            | jq -r --arg t "chore(cti): daily honeypot report $TODAY" '[.[] | select(.commit.message | startswith($t))] | length')
+          echo "Existing commits for $TODAY on cti-reports: $EXISTING"
+          if [ "$EXISTING" -gt 0 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Generate CTI report from production
+        if: steps.dedup.outputs.skip != 'true'
         env:
           INPUT_DAYS: ${{ inputs.days || '7' }}
           INPUT_LANG: ${{ inputs.lang || 'es' }}
@@ -59,6 +78,7 @@ jobs:
             --latest
 
       - name: Publish reports to cti-reports branch (no main deploys)
+        if: steps.dedup.outputs.skip != 'true'
         run: |
           set -euo pipefail
           REPO_URL="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
@@ -106,6 +126,7 @@ jobs:
           fi
 
       - name: Upload report artifact
+        if: steps.dedup.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: cti-report-${{ github.run_id }}
