@@ -60,6 +60,11 @@
       heatScaleNote: 'Escala dorada relativa a la hora de mayor actividad (100 = máximo).',
       thAction: 'Detalle',
       trapActiveLabel: 'Señuelo activo',
+      mapTitle: 'Mapa de procedencia · retícula de puntos',
+      mapSub: 'Origen de las sondas en el registro reciente conservado; selecciona un país para filtrar sus capturas.',
+      mapLegOrigins: 'País con sondas',
+      mapLegCanaries: 'Honeytoken activado (anillo coral)',
+      mapDataToggle: 'Ver tabla de países detectados',
       heroSub: 'Esta página aloja trampas reales pero inertes — archivos .env falsos, un .git sin código, una API Docker simulada y honeytokens únicos — para observar cómo agentes autónomos de pentesting como ARTEX recorren, explotan y reutilizan credenciales señuelo.',
       statTarpit: 'Tiempo en tarpit',
       statCountries: 'Países de origen',
@@ -144,6 +149,11 @@
       heatScaleNote: 'Golden scale relative to the busiest hour (100 = peak).',
       thAction: 'Detail',
       trapActiveLabel: 'Decoy active',
+      mapTitle: 'Origin map · dot matrix',
+      mapSub: 'Origin of probes in the recent retained ring; select a country to filter its captures.',
+      mapLegOrigins: 'Country with probes',
+      mapLegCanaries: 'Honeytoken triggered (coral ring)',
+      mapDataToggle: 'Show detected countries table',
       heroSub: 'This site hosts real but inert traps — fake .env files, a code-free .git, a simulated Docker API and unique honeytokens — to observe how autonomous pentesting agents like ARTEX crawl, exploit and reuse decoy credentials.',
       statTarpit: 'Tarpit dwell time',
       statCountries: 'Origin countries',
@@ -944,6 +954,7 @@
     renderUas(feed.uas);
     renderTraps(feed.traps);
     renderCaptures(feed.captures);
+    if (window.PizcaDotMap && typeof window.PizcaDotMap.render === 'function') window.PizcaDotMap.render(feed, lang);
   }
 
   function fetchFeed() {
@@ -1159,6 +1170,20 @@
       };
     }
 
+    function computeCountryStats(pool) {
+      var map = Object.create(null);
+      pool.forEach(function (ev) {
+        var cc = String(ev.cc || '').toUpperCase();
+        if (!/^[A-Z]{2}$/.test(cc)) return;
+        if (!map[cc]) map[cc] = { cc: cc, count: 0, canaries: 0 };
+        map[cc].count += 1;
+        if (ev.isCanary || ev.outcome === 'HONEYTOKEN') map[cc].canaries += 1;
+      });
+      return Object.keys(map).map(function (k) { return map[k]; })
+        .sort(function (a, b) { return b.count - a.count || b.canaries - a.canaries; })
+        .slice(0, 48);
+    }
+
     demoEventsPool = [];
     for (var k = 0; k < 240; k++) demoEventsPool.push(makeRow(k * 137 + between(0, 25)));
     var captures = demoEventsPool.slice(0, 12);
@@ -1197,6 +1222,7 @@
       daily: daily,
       heatmap: heatmap,
       heatCounts: heatCounts,
+      countryStats: computeCountryStats(demoEventsPool),
       funnel: funnel,
       uas: uas.map(function (u) {
         return { label: u.label, family: u.family, count: u.count, share: u.share };
@@ -1214,6 +1240,7 @@
       }
       if (demoEventsPool.length > 300) demoEventsPool.length = 300;
       state.captures = demoEventsPool.slice(0, 12);
+      state.countryStats = computeCountryStats(demoEventsPool);
 
       var extra = between(3, 14);
       state.summary.probes += extra;
@@ -1356,12 +1383,6 @@
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else {
-    boot();
-  }
-
   window.PizcaLedger = Object.freeze({
     render: renderFeed,
     escapeHtml: escapeHtml,
@@ -1369,4 +1390,10 @@
     isDemo: function () { return isDemo; },
     getDemoEvents: function () { return demoEventsPool; }
   });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
 })();

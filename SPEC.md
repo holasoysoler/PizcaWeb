@@ -58,6 +58,21 @@ rely on inline event handlers. External assets use `?v=` cache busting; bump ver
     is the raw matrix; `heatmap` is normalized `0–100` of peak). Never print the normalized number alone.
   - A `<details>` table (`#heatDataTable`) with exact counts per day × hour and dynamic peak summary in
     `#heatmap` `aria-label`. Sub-caption explains the relative scale.
+- **Halftone world map** (`dot-map.js`, `.world-map-section` with `#worldDotMap` inside `#analyticsBlock`):
+  **unboxed** section — no card border and no stage background (`overflow: hidden` only clips zoom/pan
+  overflow while `geoBox` keeps 1× dots well inside the stage box) so warm off-white
+  dot continents float directly on `--bg` (lat `80°N..-56°S` with inner geoBox margins so northern coasts
+  never clip). Height `3.05:1` desktop,   `2.55:1` tablet, `1.85:1` mobile. Zoom (1×–6×) via wheel (`preventDefault`), double-click, `mapZoomIn/Out/Reset`
+  buttons, two-finger pinch and pan drag when zoomed, plus keyboard on `tabindex="0"` canvas (`+`, `-`, arrows,
+  `0`/`Esc` reset); zoom preserves across feed polls, base canvas re-rasterizes at `dpr * zoom` for crisp dots,
+  markers scale sub-linearly and hit-testing/tooltips apply inverse view transform. Hint `.map-hint` below stage.
+  Land bitmap + centroids baked offline from Natural Earth (public
+  domain) into `dot-map.js` — **no runtime external fetches** (CSP `connect-src 'self'`). Live markers
+  come only from `feed.countryStats` (aggregated from retained `agg.events`, `{cc, count, canaries}`):
+  sage core, soft halo, coral ring if `canaries > 0`, subtle expanding pulse only when markers exist
+  (`prefers-reduced-motion` disables pulses; rAF pauses offscreen or when tab hidden). Clicking a marker
+  or a `.map-cc-btn` chip calls `PizcaDrill.openList({ cc }, 'events')`; chips and a `<details>` country
+  table provide keyboard/screen-reader parity. Never draw markers when `countryStats` is empty.
 - **Main chart** (`#mainChart`): sage = ARTEX (bottom segment), grey `#6b7480` = other probes (top
   segment; swatch `.sw-grey` matches bar fill), coral dot = canaries. Supports hover, click/tap to pin a
   tooltip (click outside or `Escape` clears) and keyboard (`tabindex="0"`, `ArrowLeft/Right/Home/End`,

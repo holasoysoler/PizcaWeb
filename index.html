@@ -27,9 +27,10 @@
   <link rel="me" href="https://www.linkedin.com/in/pablo-soler-540a4931/">
   <link rel="preload" href="/assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/JetBrainsMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/ledger.css?v=10">
+  <link rel="stylesheet" href="/assets/css/ledger.css?v=13">
   <link rel="stylesheet" href="/assets/css/pixel-bear.css?v=4">
-  <script src="/assets/js/ledger.js?v=8" defer></script>
+  <script src="/assets/js/dot-map.js?v=3" defer></script>
+  <script src="/assets/js/ledger.js?v=9" defer></script>
   <script src="/assets/js/ledger-drilldown.js?v=3" defer></script>
   <script src="/assets/js/pixel-bear.js?v=9" defer></script>
 </head>
@@ -144,6 +145,39 @@
             <svg class="spark" id="sparkCanaries" viewBox="0 0 96 26" aria-hidden="true"></svg>
           </span>
         </button>
+      </section>
+
+      <section class="world-map-section" aria-labelledby="mapTitle">
+        <div class="world-map-head">
+          <div>
+            <h2 class="card-title" id="mapTitle" data-i18n="mapTitle">Mapa de procedencia · retícula de puntos</h2>
+            <p class="card-sub" data-i18n="mapSub">Origen de las sondas en el registro reciente conservado; selecciona un país para filtrar sus capturas.</p>
+          </div>
+          <div class="map-tools">
+            <div class="map-zoom-controls" role="group" aria-label="Zoom del mapa">
+              <button type="button" class="map-zoom-btn" id="mapZoomOut" aria-label="Alejar mapa" disabled>−</button>
+              <button type="button" class="map-zoom-btn map-zoom-level" id="mapZoomReset" aria-label="Restablecer el zoom del mapa al 100%">1×</button>
+              <button type="button" class="map-zoom-btn" id="mapZoomIn" aria-label="Acercar mapa">+</button>
+            </div>
+            <span class="map-badge" id="mapBadge">SIN PAÍSES EN EL ANILLO</span>
+          </div>
+        </div>
+        <div class="world-map-stage">
+          <canvas id="worldDotMap" role="img" tabindex="0" aria-label="Mapa de puntos del mundo con los países de origen de las sondas"></canvas>
+          <div id="mapTooltip" class="tooltip" role="tooltip" hidden></div>
+        </div>
+        <p class="map-hint" id="mapHint">Rueda o doble clic: zoom · arrastra para mover · teclado: + / − / flechas / 0</p>
+        <div class="map-footer">
+          <div class="map-legend">
+            <span class="legend-item"><span class="map-dot is-sage"></span><span data-i18n="mapLegOrigins">País con sondas</span></span>
+            <span class="legend-item"><span class="map-dot is-coral-ring"></span><span data-i18n="mapLegCanaries">Honeytoken activado (anillo coral)</span></span>
+          </div>
+          <div class="map-top-countries" id="mapTopCountries" role="group" aria-label="Países con más sondas"></div>
+        </div>
+        <details class="data-details">
+          <summary data-i18n="mapDataToggle">Ver tabla de países detectados</summary>
+          <div class="tbl-wrap"><table class="cap-table data-table" id="mapCountryTable"></table></div>
+        </details>
       </section>
 
       <div class="grid-main">
