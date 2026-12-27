@@ -152,7 +152,7 @@ Para que las verificaciones propias no se confundan con actividad real de atacan
   ```bash
   curl -H "X-Honeypot-Selftest: $HONEYPOT_ADMIN_TOKEN" https://www.pizca.me/.env
   ```
-- **Fuentes propias históricas en Upstash:** además de la bandera, el servidor guarda en `hp:selftest_sources` una lista de `ipHash` (hashes internos, nunca IPs completas) para excluir también pruebas antiguas ya guardadas sin bandera. Se gestiona con el endpoint admin `api/cti-config.js` (`PUT`/`POST` con `{ "sourceHashes": [...] }`, `GET` consulta, `DELETE` borra; requiere `Authorization: Bearer $HONEYPOT_ADMIN_TOKEN`).
+- **Fuentes propias históricas en Upstash:** además de la bandera, el servidor guarda en `hp:selftest_sources` una lista de `ipHash` (hashes internos, nunca IPs completas) para excluir también pruebas antiguas ya guardadas sin bandera. Acepta tanto el `ipHash` de 64 hex como el `id_hash` de 16 hex que expone `/api/hp-logs`. Se gestiona con el endpoint admin `api/cti-config.js` (`PUT`/`POST` con `{ "sourceHashes": [...] }`, `GET` consulta, `DELETE` borra; requiere `Authorization: Bearer $HONEYPOT_ADMIN_TOKEN`).
 - **Dónde filtrar:**
   - **Web `/reports.html`:** casilla «Incluir mis pruebas de verificación» (desmarcada por defecto → solo tráfico orgánico, e indica cuántas pruebas propias se han excluido).
   - **Endpoint público `/api/public-report`:** excluye self-tests por defecto (`excludeSelfTest=0` para incluirlos).

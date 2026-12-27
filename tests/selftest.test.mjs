@@ -111,7 +111,7 @@ test('configured self-test source hashes exclude legacy unflagged self-tests via
     const put = await rawHttp({
       port, path: '/api/cti-config', method: 'PUT',
       headers: { 'content-type': 'application/json', authorization: 'Bearer cfg-admin-token-123' },
-      body: JSON.stringify({ sourceHashes: [legacyHash] }),
+      body: JSON.stringify({ sourceHashes: [legacyHash.slice(0, 16)] }), // 16-char id_hash format from /api/hp-logs
     });
     assert.equal(put.status, 200);
     assert.equal(JSON.parse(put.text).count, 1);
