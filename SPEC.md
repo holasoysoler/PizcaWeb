@@ -23,27 +23,29 @@ bilingual security policy. Read this before changing layout, copy or tokens.
 
 | Page | HTML | JS (defer, external only) | CSS |
 |---|---|---|---|
-| Landing / ledger | `index.html` | `ledger.js`, `ledger-drilldown.js`, `pixel-bear.js` | `ledger.css`, `pixel-bear.css` |
+| Landing / ledger | `index.html` | `voxel-grid.js`, `voxel-logo.js`, `ledger.js`, `ledger-drilldown.js` | `ledger.css`, `cradle.css` |
 | CTI reports | `reports.html` | `reports.js` | `ledger.css`, `reports.css` |
 | Security policy | `security.html` | `security.js` | `ledger.css`, `security.css` |
 
 CSP (`vercel.json`) enforces `script-src 'self'`: **never add inline `<script>` blocks** and never
-rely on inline event handlers. External assets use `?v=` cache busting; bump versions when editing CSS/JS.
+rely on inline event handlers; live index visuals use external `voxel-grid.js` + `voxel-logo.js` and
+`cradle.css` layered after `ledger.css`. External assets use `?v=` cache busting; bump versions when editing CSS/JS.
 
 ## 3. Layout and tokens
 
-- Tokens in `ledger.css` `:root`: `--bg #131518`, `--raise #181b1f`, `--raise-2 #1d2126`,
-  `--rule #272b30`, `--rule-strong #363c43`, `--ink #e9e7e2`, `--soft #b9bfc6`, `--muted #8b9198`,
-  `--sage #a9c4b8`, `--amber #e0a458`, `--coral #e8705f`. Fonts: JetBrains Mono (labels, numbers, code,
-  meta) + system sans (prose). Wrap `--wrap: 1320px` with `28px` gutters (`16px` at `≤720px`).
-- Topbar: `60px` sticky on desktop, static and wrapped on `≤720px`. Nav links: Telemetría, Capturas
-  (`#captures`), Señuelos (`#traps`), Informes (`/reports.html`). Email is not in topnav on mobile; it
-  lives in the hero CTA and footer. Touch targets: nav links `≥40px` high on mobile, `EN` button `≥38px`.
-- Hero (`#telemetry`): left text block (kicker, h1, sub, contact CTA `.hero-ctas`, sync line), pixel
-  bear (`#heroBear`) and bee trail on wide screens, compact hero stats (3 native `<button class="hero-stat">`).
-  Below `1120px` `.hero` becomes a 2-col grid: text spans row 1, bordered hero-stats sit in row 2 col 1
-  next to a compact bear (row 2 col 2, `136px`, `106px` at `≤420px`) — no empty bear band. Bee trail is
-  hidden at `≤1120px`.
+- Tokens live in `assets/css/cradle.css` overriding `ledger.css`: `--bg #070707`, `--raise #0d0c0b`,
+  `--raise-2 #14110e`, `--rule #2b251f`, `--rule-strong #463a2b`, `--ink #e9e0cc`, `--soft #c3b9a5`,
+  `--muted #948a78`, `--sage #b7ff2e` (acid), `--amber #dda44a`, `--coral #ff3346`, `--blood #c4202c`.
+  Fonts: JetBrains Mono (labels, numbers, code, meta) + Georgia/serif (prose & display headings).
+  Wrap `--wrap: 1360px` with `38px` gutters (`17px` at `≤720px`). Body has a subtle fixed grain overlay.
+- Topbar: `62px` sticky on desktop, static and wrapped on `≤720px`. Brand `CRADLE // 001` / `GRIMOIRE EDITION`.
+  Nav links: El abismo (`#telemetry`), Grimorio (`#captures`), Señuelos (`#traps`), Informes (`/reports.html`).
+  Touch targets: nav links `≥40px` high on mobile, `EN` button `≥38px`.
+- Hero (`#telemetry`): `ARCHIVO PROHIBIDO · VOL. XXVI · OBSERVATORIO DEFENSIVO` kicker, `#voxelLogo`
+  canvas inside `.hero-visual.poster` (aspect 2:1), then `.hero-info` two-col block (H1 left; sub, CTAs,
+  live sync line and ASCII custody note right), then the 3 native `<button class="hero-stat">` live stats
+  rendered as a full-width strip. The old pixel bear (`pixel-bear.js/css`) and halftone world map
+  (`dot-map.js`) were removed. Below `1050px` hero info stacks; below `720px` stats stack.
 - Trap strip: `.trap-strip` CSS grid (`7` cols desktop, `4` at `≤1120px`, `2` at `≤720px`) using
   `gap: 1px` hairlines on `--rule` background (no `nth-child` border hacks). Last odd chip spans full
   width (`grid-column: 1 / -1`) without extra right border. Chips are native `<button class="trap-chip">`
@@ -52,29 +54,21 @@ rely on inline event handlers. External assets use `?v=` cache busting; bump ver
 ## 4. Telemetry, heatmap and drill-down
 
 - **Heatmap palette is intentionally golden** (`hs-0` `#211c16` → `hs-5 #f5c53b` honey/amber ramp).
-  Keep it: it echoes the pixel bear and honey motif. Color cells are not tabbable and not focus targets;
+  Keep it: it is the warm honey/ember accent against the dark green-and-blood CRADLE palette. Color cells are not tabbable and not focus targets;
   access is provided by:
   - Hover/tap custom tooltip `#heatTip` showing raw probe count + relative % (`heatCounts` from feed
     is the raw matrix; `heatmap` is normalized `0–100` of peak). Never print the normalized number alone.
   - A `<details>` table (`#heatDataTable`) with exact counts per day × hour and dynamic peak summary in
     `#heatmap` `aria-label`. Sub-caption explains the relative scale.
-- **Halftone world map** (`dot-map.js`, `.world-map-section` with `#worldDotMap` inside `#analyticsBlock`):
-  **unboxed** section — no card border and no stage background (`overflow: hidden` only clips zoom/pan
-  overflow while `geoBox` keeps 1× dots well inside the stage box) so warm off-white
-  dot continents float directly on `--bg` (lat `80°N..-56°S` with inner geoBox margins so northern coasts
-  never clip). Height `3.05:1` desktop,   `2.55:1` tablet, `1.85:1` mobile. Zoom (1×–6×) via wheel (`preventDefault`), double-click, `mapZoomIn/Out/Reset`
-  buttons, two-finger pinch and pan drag when zoomed, plus keyboard on `tabindex="0"` canvas (`+`, `-`, arrows,
-  `0`/`Esc` reset); zoom preserves across feed polls, base canvas re-rasterizes at `dpr * zoom` for crisp dots,
-  markers scale sub-linearly and hit-testing/tooltips apply inverse view transform. Hint `.map-hint` below stage.
-  Land bitmap + centroids baked offline from Natural Earth (public
-  domain) into `dot-map.js` — **no runtime external fetches** (CSP `connect-src 'self'`). Live markers
-  come only from `feed.countryStats` (aggregated from retained `agg.events`, `{cc, count, canaries}`):
-  sage core, soft halo, coral ring if `canaries > 0`, subtle expanding pulse only when markers exist
-  (`prefers-reduced-motion` disables pulses; rAF pauses offscreen or when tab hidden). Clicking a marker
-  or a `.map-cc-btn` chip calls `PizcaDrill.openList({ cc }, 'events')`; chips and a `<details>` country
-  table provide keyboard/screen-reader parity. Never draw markers when `countryStats` is empty.
-- **Main chart** (`#mainChart`): sage = ARTEX (bottom segment), grey `#6b7480` = other probes (top
-  segment; swatch `.sw-grey` matches bar fill), coral dot = canaries. Supports hover, click/tap to pin a
+- **Voxel emblem** (`#voxelLogo`, `voxel-logo.js`, `voxel-grid.js`): 80×40 grid (1.160 occupied cells)
+  rasterized offline from the CRADLE death-metal SVG alpha bounds into a compact base64 bitmask.
+  WebGL fragment shader draws each cell as a beveled metallic green voxel: deep green shadows, acid/white
+  highlights, coherent liquid-metal reflection bands flowing across the emblem and a diagonal glint that
+  sweeps every ~12 s. Cursor shifts the light direction. Canvas is transparent over the page background;
+  compositing/alpha stays internal. `prefers-reduced-motion` freezes time and disables CSS animations.
+  No runtime external fetches and no inline scripts (CSP `script-src 'self'`). No pixel-bear or world map.
+- **Main chart** (`#mainChart`): acid `#b7ff2e` = ARTEX (bottom segment), olive `#66724f` = other probes (top
+  segment; swatch `.sw-grey` matches bar fill), blood/red `#ff3346` dot = canaries. Supports hover, click/tap to pin a
   tooltip (click outside or `Escape` clears) and keyboard (`tabindex="0"`, `ArrowLeft/Right/Home/End`,
   `Escape`). Also ships a `<details>` daily data table (`#chartDataTable`).
 - **Empty state** (`feed.empty` or `summary.probes === 0`): `#analyticsBlock` (KPIs + charts) is hidden

@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pablo Soler — Cybersecurity</title>
-  <meta name="description" content="Pablo Soler — Cybersecurity. Telemetría en vivo de un honeypot defensivo en pizca.me: señuelos inertes, honeytokens y agentes autónomos detectados.">
+  <title>CRADLE — Grimoire of autonomous agents</title>
+  <meta name="description" content="CRADLE — Telemetría defensiva en vivo de un señuelo para agentes autónomos en pizca.me: señuelos inertes, honeytokens y capturas observadas.">
   <meta name="author" content="Pablo Soler">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#131518">
+  <meta name="theme-color" content="#070707">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://www.pizca.me/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="pizca.me">
-  <meta property="og:title" content="Pablo Soler — Cybersecurity">
-  <meta property="og:description" content="Cybersecurity. Telemetría en vivo de un honeypot defensivo: señuelos inertes, honeytokens y agentes autónomos detectados.">
+  <meta property="og:site_name" content="CRADLE · pizca.me">
+  <meta property="og:title" content="CRADLE — Grimoire of autonomous agents">
+  <meta property="og:description" content="Telemetría defensiva en vivo: señuelos inertes, honeytokens y agentes autónomos observados.">
   <meta property="og:url" content="https://www.pizca.me/">
   <meta property="og:image" content="https://www.pizca.me/assets/img/og.png?v=1">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pablo Soler — Cybersecurity">
-  <meta name="twitter:description" content="Cybersecurity. Telemetría en vivo de un honeypot defensivo en pizca.me.">
+  <meta name="twitter:title" content="CRADLE — Grimoire of autonomous agents">
+  <meta name="twitter:description" content="Telemetría defensiva en vivo de un señuelo para agentes autónomos en pizca.me.">
   <meta name="twitter:image" content="https://www.pizca.me/assets/img/og.png?v=1">
   <link rel="icon" href="/assets/img/favicon.svg?v=1" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -28,11 +28,11 @@
   <link rel="preload" href="/assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/JetBrainsMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/ledger.css?v=13">
-  <link rel="stylesheet" href="/assets/css/pixel-bear.css?v=4">
-  <script src="/assets/js/dot-map.js?v=3" defer></script>
-  <script src="/assets/js/ledger.js?v=9" defer></script>
+  <link rel="stylesheet" href="/assets/css/cradle.css?v=1">
+  <script src="/assets/js/voxel-grid.js?v=1" defer></script>
+  <script src="/assets/js/voxel-logo.js?v=1" defer></script>
+  <script src="/assets/js/ledger.js?v=10" defer></script>
   <script src="/assets/js/ledger-drilldown.js?v=3" defer></script>
-  <script src="/assets/js/pixel-bear.js?v=9" defer></script>
 </head>
 <body>
   <a class="skip" href="#mainContent" data-i18n="skipLink">Saltar al contenido</a>
@@ -40,12 +40,12 @@
   <header class="topbar">
     <div class="wrap topbar-inner">
       <div class="brand-block">
-        <a class="brand" href="/">Pablo Soler</a>
-        <span class="brand-sub">Cybersecurity</span>
+        <a class="brand" href="/">CRADLE <span class="brand-code">// 001</span></a>
+        <span class="brand-sub">GRIMOIRE EDITION</span>
       </div>
       <nav class="topnav" aria-label="Principal">
-        <a href="#telemetry" data-i18n="navTelemetry">Telemetría</a>
-        <a href="#captures" data-i18n="navCaptures">Capturas</a>
+        <a href="#telemetry" data-i18n="navTelemetry">El abismo</a>
+        <a href="#captures" data-i18n="navCaptures">Grimorio</a>
         <a href="#traps" data-i18n="navTraps">Señuelos</a>
         <a href="/reports.html" data-i18n="navReports">Informes</a>
       </nav>
@@ -64,24 +64,34 @@
       </div>
 
       <section class="hero" id="telemetry" aria-labelledby="heroTitle">
-        <div>
-          <p class="kicker" data-i18n="heroKicker">CYBERSECURITY · PIZCA.ME · HONEYPOT DEFENSIVO</p>
-          <h1 id="heroTitle">
-            <span data-i18n="heroTitleLead">Telemetría real de un señuelo para</span>
-            <span class="accent" data-i18n="heroTitleAccent">agentes autónomos.</span>
-          </h1>
-          <p class="hero-sub" data-i18n="heroSub">Esta página aloja trampas reales pero inertes — archivos .env falsos, un .git sin código, una API Docker simulada y honeytokens únicos — para observar cómo agentes autónomos de pentesting como ARTEX recorren, explotan y reutilizan credenciales señuelo.</p>
-          <div class="hero-ctas">
-            <a class="hero-cta-primary" href="mailto:hola@pizca.me">hola@pizca.me</a>
-            <a class="hero-cta-link" href="/reports.html" data-i18n="ctaReports">Ver informes CTI →</a>
-          </div>
-          <div class="sync-line">
-            <span class="sync-dot" id="syncDot" aria-hidden="true"></span>
-            <span id="syncStatus">Conectando con la telemetría en vivo…</span>
-          </div>
+        <div class="kicker-row">
+          <p class="kicker" data-i18n="heroKicker">ARCHIVO PROHIBIDO · VOL. XXVI · OBSERVATORIO DEFENSIVO</p>
+          <span class="kicker-meta" data-i18n="heroKickerMeta">CRADLE 001</span>
         </div>
-        <div class="hero-bear-col">
-          <div id="heroBear" class="hero-bear" role="img" aria-label="Oso pixel art con un tarro de miel rodeado de abejas"></div>
+        <div class="hero-visual poster" id="poster">
+          <canvas id="voxelLogo" role="img" aria-label="CRADLE, emblema death metal convertido en voxeles de metal verde">Tu navegador no soporta canvas.</canvas>
+        </div>
+        <div class="hero-info">
+          <h1 id="heroTitle">
+            <span data-i18n="heroTitleLead">Un abismo para</span>
+            <span class="accent" data-i18n="heroTitleAccent">agentes hambrientos.</span>
+          </h1>
+          <div class="hero-side">
+            <p class="hero-sub" data-i18n="heroSub">Trampas reales, señuelos inertes y una crónica que nunca deja de crecer. Observamos a cada agente autónomo mientras se acerca, cae en la red y deja su rastro escrito.</p>
+            <div class="hero-ctas">
+              <a class="hero-cta-primary" href="#analyticsBlock" data-i18n="ctaExplore">Entrar en el abismo</a>
+              <a class="hero-cta-link" href="/reports.html" data-i18n="ctaReports">Abrir el grimorio →</a>
+            </div>
+            <div class="sync-line">
+              <span class="sync-dot" id="syncDot" aria-hidden="true"></span>
+              <span id="syncStatus">Conectando con la telemetría en vivo…</span>
+            </div>
+            <pre class="ascii-note" aria-hidden="true">+--[ CUSTODIA ACTIVA ]------------------------+
+| 03 lures / registro 24h                   |
+|  /\  /\  /\   el abismo recuerda          |
+| /  \/  \/  \  cada huella ajena          |
++-------------------------------------------+</pre>
+          </div>
         </div>
         <div class="hero-stats" role="group" aria-label="Resumen del sensor">
           <button type="button" class="hero-stat is-clickable" data-hero-stat="tarpit">
@@ -145,39 +155,6 @@
             <svg class="spark" id="sparkCanaries" viewBox="0 0 96 26" aria-hidden="true"></svg>
           </span>
         </button>
-      </section>
-
-      <section class="world-map-section" aria-labelledby="mapTitle">
-        <div class="world-map-head">
-          <div>
-            <h2 class="card-title" id="mapTitle" data-i18n="mapTitle">Mapa de procedencia · retícula de puntos</h2>
-            <p class="card-sub" data-i18n="mapSub">Origen de las sondas en el registro reciente conservado; selecciona un país para filtrar sus capturas.</p>
-          </div>
-          <div class="map-tools">
-            <div class="map-zoom-controls" role="group" aria-label="Zoom del mapa">
-              <button type="button" class="map-zoom-btn" id="mapZoomOut" aria-label="Alejar mapa" disabled>−</button>
-              <button type="button" class="map-zoom-btn map-zoom-level" id="mapZoomReset" aria-label="Restablecer el zoom del mapa al 100%">1×</button>
-              <button type="button" class="map-zoom-btn" id="mapZoomIn" aria-label="Acercar mapa">+</button>
-            </div>
-            <span class="map-badge" id="mapBadge">SIN PAÍSES EN EL ANILLO</span>
-          </div>
-        </div>
-        <div class="world-map-stage">
-          <canvas id="worldDotMap" role="img" tabindex="0" aria-label="Mapa de puntos del mundo con los países de origen de las sondas"></canvas>
-          <div id="mapTooltip" class="tooltip" role="tooltip" hidden></div>
-        </div>
-        <p class="map-hint" id="mapHint">Rueda o doble clic: zoom · arrastra para mover · teclado: + / − / flechas / 0</p>
-        <div class="map-footer">
-          <div class="map-legend">
-            <span class="legend-item"><span class="map-dot is-sage"></span><span data-i18n="mapLegOrigins">País con sondas</span></span>
-            <span class="legend-item"><span class="map-dot is-coral-ring"></span><span data-i18n="mapLegCanaries">Honeytoken activado (anillo coral)</span></span>
-          </div>
-          <div class="map-top-countries" id="mapTopCountries" role="group" aria-label="Países con más sondas"></div>
-        </div>
-        <details class="data-details">
-          <summary data-i18n="mapDataToggle">Ver tabla de países detectados</summary>
-          <div class="tbl-wrap"><table class="cap-table data-table" id="mapCountryTable"></table></div>
-        </details>
       </section>
 
       <div class="grid-main">
@@ -316,7 +293,7 @@
       </section>
 
       <div class="method-line">
-        <span data-i18n="methodText">Oh, Honey Honey</span>
+        <span data-i18n="methodText">LO QUE ENTRA EN LA CRADLE QUEDA ESCRITO.</span>
       </div>
 
       <footer class="foot">

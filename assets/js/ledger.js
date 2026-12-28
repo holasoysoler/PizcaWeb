@@ -38,21 +38,23 @@
 
   var I18N = {
     es: {
-      title: 'Pablo Soler — Cybersecurity',
-      description: 'Pablo Soler — Cybersecurity. Telemetría en vivo de un honeypot defensivo en pizca.me: señuelos inertes, honeytokens y agentes autónomos detectados.',
+      title: 'CRADLE — Grimoire of autonomous agents',
+      description: 'CRADLE — Telemetría defensiva en vivo de un señuelo para agentes autónomos en pizca.me: señuelos inertes, honeytokens y capturas observadas.',
       skipLink: 'Saltar al contenido',
-      navTelemetry: 'Telemetría',
+      navTelemetry: 'El abismo',
       navTraps: 'Señuelos',
-      navCaptures: 'Capturas',
+      navCaptures: 'Grimorio',
       navReports: 'Informes',
       statusDecoys: '7 SEÑUELOS ACTIVOS',
       statusDemo: 'MODO DEMO',
       statusOffline: 'TELEMETRÍA SIN CONEXIÓN',
       demoBanner: 'MODO DEMO · datos sintéticos de ejemplo (no son ataques reales)',
-      heroKicker: 'CYBERSECURITY · PIZCA.ME · HONEYPOT DEFENSIVO',
-      heroTitleLead: 'Telemetría real de un señuelo para',
-      heroTitleAccent: 'agentes autónomos.',
-      ctaReports: 'Ver informes CTI →',
+      heroKicker: 'ARCHIVO PROHIBIDO · VOL. XXVI · OBSERVATORIO DEFENSIVO',
+      heroKickerMeta: 'CRADLE 001',
+      heroTitleLead: 'Un abismo para',
+      heroTitleAccent: 'agentes hambrientos.',
+      ctaExplore: 'Entrar en el abismo',
+      ctaReports: 'Abrir el grimorio →',
       emptyShowCharts: 'Ver gráficos vacíos',
       emptyHideCharts: 'Ocultar gráficos vacíos',
       chartDataToggle: 'Ver tabla de datos diarios',
@@ -65,7 +67,7 @@
       mapLegOrigins: 'País con sondas',
       mapLegCanaries: 'Honeytoken activado (anillo coral)',
       mapDataToggle: 'Ver tabla de países detectados',
-      heroSub: 'Esta página aloja trampas reales pero inertes — archivos .env falsos, un .git sin código, una API Docker simulada y honeytokens únicos — para observar cómo agentes autónomos de pentesting como ARTEX recorren, explotan y reutilizan credenciales señuelo.',
+      heroSub: 'Trampas reales, señuelos inertes y una crónica que nunca deja de crecer. Observamos a cada agente autónomo mientras se acerca, cae en la red y deja su rastro escrito.',
       statTarpit: 'Tiempo en tarpit',
       statCountries: 'Países de origen',
       statTraps: 'Señuelos en línea',
@@ -112,7 +114,7 @@
       thScore: 'Puntuación',
       thStatus: 'Estado',
       thLoop: 'Bucle',
-      methodText: 'Oh, Honey Honey',
+      methodText: 'LO QUE ENTRA EN LA CRADLE QUEDA ESCRITO.',
       footerNote: 'Pablo Soler · Cybersecurity · España / remoto',
       footerReports: 'Informes CTI',
       footerPolicy: 'Política',
@@ -127,21 +129,23 @@
       daysFull: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom']
     },
     en: {
-      title: 'Pablo Soler — Cybersecurity',
-      description: 'Pablo Soler — Cybersecurity. Live telemetry from a defensive honeypot on pizca.me: inert decoys, honeytokens and detected autonomous agents.',
+      title: 'CRADLE — Grimoire of autonomous agents',
+      description: 'CRADLE — Live defensive telemetry from a decoy for autonomous agents on pizca.me: inert decoys, honeytokens and observed captures.',
       skipLink: 'Skip to content',
-      navTelemetry: 'Telemetry',
+      navTelemetry: 'The abyss',
       navTraps: 'Decoys',
-      navCaptures: 'Captures',
+      navCaptures: 'Grimoire',
       navReports: 'Reports',
       statusDecoys: '7 DECOYS LIVE',
       statusDemo: 'DEMO MODE',
       statusOffline: 'TELEMETRY OFFLINE',
       demoBanner: 'DEMO MODE · synthetic sample data (not real attacks)',
-      heroKicker: 'CYBERSECURITY · PIZCA.ME · DEFENSIVE HONEYPOT',
-      heroTitleLead: 'Live telemetry from a decoy built for',
-      heroTitleAccent: 'autonomous agents.',
-      ctaReports: 'View CTI reports →',
+      heroKicker: 'FORBIDDEN ARCHIVE · VOL. XXVI · DEFENSIVE OBSERVATORY',
+      heroKickerMeta: 'CRADLE 001',
+      heroTitleLead: 'An abyss for',
+      heroTitleAccent: 'hungry agents.',
+      ctaExplore: 'Enter the abyss',
+      ctaReports: 'Open the grimoire →',
       emptyShowCharts: 'Show empty charts',
       emptyHideCharts: 'Hide empty charts',
       chartDataToggle: 'Show daily data table',
@@ -154,7 +158,7 @@
       mapLegOrigins: 'Country with probes',
       mapLegCanaries: 'Honeytoken triggered (coral ring)',
       mapDataToggle: 'Show detected countries table',
-      heroSub: 'This site hosts real but inert traps — fake .env files, a code-free .git, a simulated Docker API and unique honeytokens — to observe how autonomous pentesting agents like ARTEX crawl, exploit and reuse decoy credentials.',
+      heroSub: 'Real traps, inert decoys and a chronicle that never stops growing. We observe every autonomous agent as it approaches, falls into the net and leaves its mark written down.',
       statTarpit: 'Tarpit dwell time',
       statCountries: 'Origin countries',
       statTraps: 'Decoys online',
@@ -201,7 +205,7 @@
       thScore: 'Score',
       thStatus: 'Status',
       thLoop: 'Loop',
-      methodText: 'Oh, Honey Honey',
+      methodText: 'WHAT ENTERS THE CRADLE IS WRITTEN DOWN.',
       footerNote: 'Pablo Soler · Cybersecurity · Spain / remote',
       footerReports: 'CTI Reports',
       footerPolicy: 'Policy',
@@ -466,12 +470,12 @@
       var y = bottom - (plotH * ti / ticks);
       svg.appendChild(svgEl('line', {
         x1: padL, x2: W - padR, y1: y, y2: y,
-        stroke: ti === 0 ? '#363c43' : '#272b30',
+        stroke: ti === 0 ? '#463a2b' : '#2b251f',
         'stroke-width': '1'
       }));
       var lbl = svgEl('text', {
         x: padL - 8, y: y + 3.5,
-        fill: '#8b9198', 'font-size': '10',
+        fill: '#948a78', 'font-size': '10',
         'font-family': 'JetBrains Mono, monospace', 'text-anchor': 'end'
       });
       lbl.textContent = fmtAxis(val);
@@ -497,20 +501,20 @@
         svg.appendChild(svgEl('rect', {
           x: x.toFixed(2), y: (bottom - hP).toFixed(2),
           width: barW.toFixed(2), height: hGrey.toFixed(2),
-          fill: '#6b7480'
+          fill: '#66724f'
         }));
       }
       if (hA > 0) {
         svg.appendChild(svgEl('rect', {
           x: x.toFixed(2), y: (bottom - hA).toFixed(2),
           width: barW.toFixed(2), height: hA.toFixed(2),
-          fill: '#a9c4b8'
+          fill: '#b7ff2e'
         }));
       }
       if (canary > 0) {
         svg.appendChild(svgEl('circle', {
           cx: cx.toFixed(2), cy: (bottom - hP - 6).toFixed(2),
-          r: '2.6', fill: '#e8705f'
+          r: '2.6', fill: '#ff3346'
         }));
       }
 
@@ -520,7 +524,7 @@
         } else {
           var xt = svgEl('text', {
             x: cx.toFixed(2), y: (bottom + 19).toFixed(2),
-            fill: '#8b9198', 'font-size': '10',
+            fill: '#948a78', 'font-size': '10',
             'font-family': 'JetBrains Mono, monospace', 'text-anchor': 'middle'
           });
           xt.textContent = d.label || '';
@@ -923,10 +927,10 @@
     var daily = Array.isArray(feed.daily) ? feed.daily : [];
 
     var pairs = [
-      ['kpiSources', 'deltaSources', 'statCountries', summary.sources, 'sparkSources', '#8b9198', feed.deltas && feed.deltas.sources],
-      ['kpiProbes', 'deltaProbes', null, summary.probes, 'sparkProbes', '#a9c4b8', feed.deltas && feed.deltas.probes],
-      ['kpiArtex', 'deltaArtex', null, summary.artex_high, 'sparkArtex', '#a9c4b8', feed.deltas && feed.deltas.artex_high],
-      ['kpiCanaries', 'deltaCanaries', null, summary.canaries, 'sparkCanaries', '#e8705f', feed.deltas && feed.deltas.canaries]
+      ['kpiSources', 'deltaSources', 'statCountries', summary.sources, 'sparkSources', '#948a78', feed.deltas && feed.deltas.sources],
+      ['kpiProbes', 'deltaProbes', null, summary.probes, 'sparkProbes', '#b7ff2e', feed.deltas && feed.deltas.probes],
+      ['kpiArtex', 'deltaArtex', null, summary.artex_high, 'sparkArtex', '#8fbf26', feed.deltas && feed.deltas.artex_high],
+      ['kpiCanaries', 'deltaCanaries', null, summary.canaries, 'sparkCanaries', '#ff3346', feed.deltas && feed.deltas.canaries]
     ];
     pairs.forEach(function (p) {
       var numEl = document.getElementById(p[0]);
@@ -954,7 +958,6 @@
     renderUas(feed.uas);
     renderTraps(feed.traps);
     renderCaptures(feed.captures);
-    if (window.PizcaDotMap && typeof window.PizcaDotMap.render === 'function') window.PizcaDotMap.render(feed, lang);
   }
 
   function fetchFeed() {
