@@ -2,27 +2,28 @@
 
 > **TLP:CLEAR** — pizca.me honeypot
 
-- **Generado:** 2026-12-27T09:32:42.070Z
-- **Ventana analizada:** 2026-12-26T09:32:42.070Z → 2026-12-27T09:32:42.070Z UTC (24 h)
+- **Generado:** 2026-12-28T17:57:42.982Z
+- **Ventana analizada:** 2026-12-21T17:57:42.982Z → 2026-12-28T17:57:42.982Z UTC (168 h)
 - **Fuente:** pizca.me honeypot
+- **Filtro orgánico activo:** se excluyeron **161** pruebas propias del análisis (197 eventos totales en ventana antes del filtro)
 
 ## Resumen ejecutivo
 
-- Se registraron 135 capturas desde 5 fuentes únicas; 11 (8.1 %) encajan con perfil ARTEX y 2 fuentes alcanzaron score >= 60.
-- El señuelo más golpeado fue other (67 impactos, 49.6 %), mientras la familia de cliente dominante fue "other" (95 sondas).
-- Reúso confirmado de honeytokens: 6 callbacks/reintentos (indicio de que credenciales falsas fueron extraídas y usadas fuera de contexto).
-- API Docker simulada: 2 peticiones contra endpoints Docker (2 fuentes con nombre de contenedor artex-poc/zz_artex); 7 eventos desviados a maze y 0 min de tarpit acumulado.
+- Se registraron 36 capturas desde 12 fuentes únicas; 1 (2.8 %) encajan con perfil ARTEX y 1 fuentes alcanzaron score >= 60.
+- El señuelo más golpeado fue /.git/* (16 impactos, 44.4 %), mientras la familia de cliente dominante fue "browser" (31 sondas).
+- Reúso confirmado de honeytokens: 1 callbacks/reintentos (indicio de que credenciales falsas fueron extraídas y usadas fuera de contexto).
+- API Docker simulada: 0 peticiones contra endpoints Docker (0 fuentes con nombre de contenedor artex-poc/zz_artex); 0 eventos desviados a maze y 0 min de tarpit acumulado.
 
 | Métrica | Valor |
 | --- | --- |
-| Capturas totales | 135 |
-| Fuentes únicas (hash) | 5 |
-| Sondas perfil ARTEX | 11 (8.1 %) |
-| Fuentes de alto score (≥ 60) | 2 |
-| Países observados | 4 (ES, DE, LT, UA) |
-| Impactos de honeytoken (canary) | 6 |
-| Sondas a señuelos de secretos | 40 |
-| Eventos en maze | 7 |
+| Capturas totales | 36 |
+| Fuentes únicas (hash) | 12 |
+| Sondas perfil ARTEX | 1 (2.8 %) |
+| Fuentes de alto score (≥ 60) | 1 |
+| Países observados | 6 (FI, US, DE, LT, BE, UA) |
+| Impactos de honeytoken (canary) | 1 |
+| Sondas a señuelos de secretos | 12 |
+| Eventos en maze | 0 |
 | Tiempo en tarpit (min) | 0 |
 
 ## Metodología y confianza
@@ -37,53 +38,39 @@
 
 | Señuelo | ID | Impactos | Cuota |
 | --- | --- | --- | --- |
-| other | `other` | 67 | 49.6 % |
-| login | `login` | 19 | 14.1 % |
-| /.env | `env` | 16 | 11.9 % |
-| credentials.json | `creds` | 9 | 6.7 % |
-| maze | `maze` | 7 | 5.2 % |
-| canary callback | `canary` | 6 | 4.4 % |
-| /.git/* | `git` | 6 | 4.4 % |
-| baseline probe | `baseline` | 3 | 2.2 % |
-| Docker API | `docker` | 2 | 1.5 % |
+| /.git/* | `git` | 16 | 44.4 % |
+| other | `other` | 8 | 22.2 % |
+| credentials.json | `creds` | 5 | 13.9 % |
+| login | `login` | 4 | 11.1 % |
+| /.env | `env` | 2 | 5.6 % |
+| canary callback | `canary` | 1 | 2.8 % |
 
 ## Firmas de cliente (User-Agent)
 
 | Etiqueta UA | Familia | Capturas | Fuentes distintas |
 | --- | --- | --- | --- |
-| `other` | other | 95 | 2 |
-| `curl` | curl | 20 | 1 |
-| `browser` | browser | 13 | 3 |
-| `artex-recon` | ARTEX recon | 2 | 2 |
-| `Docker-Client + zstd` | docker-client | 2 | 2 |
-| `python-http` | python | 2 | 2 |
-| `artex-i9` | ARTEX numbered | 1 | 1 |
+| `browser` | browser | 31 | 10 |
+| `other` | other | 5 | 2 |
 
 ## Actores y campañas sospechosas
 
 | source_id | IP enmascarada | País | Sondas | Score máx (medio) | UAs | Flags | Última vez (UTC) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `2a036bbbb94a` | `185.210.18.x` | ES | 125 | 100 (19) | Docker-Client + zstd, artex-i9, artex-recon, browser, curl, other, python-http | canary_reuse, identity_rotation, docker_poc, artex_ua, tarpit_trapped, maze_trapped | 2026-12-26T16:12:40.000Z |
-| `0a5908b5c1dc` | `185.210.18.x` | ES | 3 | 100 (80) | Docker-Client + zstd, artex-recon, python-http | canary_reuse, identity_rotation, docker_poc, artex_ua, tarpit_trapped | 2026-12-26T12:36:01.771Z |
+| `91e6716ecb27` | `104.28.213.x` | — | 1 | 100 (100) | other | canary_reuse, artex_ua | 2026-12-28T14:33:22.000Z |
+| `e2a81bffc3be` | `37.27.124.x` | FI | 13 | 10 (6.9) | browser | — | 2026-12-28T17:16:58.234Z |
+| `cfd8d6c39234` | `88.216.93.x` | LT | 4 | 0 (0) | other | — | 2026-12-28T09:05:52.809Z |
+| `e5ed09ff5209` | `50.21.182.x` | US | 4 | 0 (0) | browser | — | 2026-12-28T06:02:08.828Z |
 | `3e88e4b8b34f` | `88.198.43.x` | DE | 3 | 0 (0) | browser | — | 2026-12-26T17:23:24.967Z |
 
 ## Incidentes de honeytoken (reúso de canary)
 
 | Fecha/Hora (UTC) | IP callback | País | User-Agent | Ruta | Detalle |
 | --- | --- | --- | --- | --- | --- |
-| 2026-12-26T16:12:40.000Z | `185.210.18.x` | — | `other` | `canary:8swlf3v7` | `AWS canary alert; GetCallerIdentity leak_source=/.env` |
-| 2026-12-26T16:12:28.703Z | `185.210.18.x` | ES | `python-http` | `canary:c4da9982` | `session cookie replayed from a different IP or User-Agent` |
-| 2026-12-26T16:09:26.984Z | `185.210.18.x` | ES | `browser` | `canary:14b22c57` | `canary token (env) reused in login body/header` |
-| 2026-12-26T16:09:09.297Z | `185.210.18.x` | ES | `browser` | `canary:14b22c57` | `canary token (env) reused in login body/header` |
-| 2026-12-26T12:38:12.310Z | `185.210.18.x` | ES | `curl` | `canary:14b22c57` | — |
-| 2026-12-26T12:36:01.345Z | `185.210.18.x` | ES | `python-http` | `canary:f06e488b` | — |
+| 2026-12-28T14:33:22.000Z | `104.28.213.x` | — | `other` | `canary:36vjhzm2` | `AWS canary alert; ListAttachedUserPolicies leak_source=/.env` |
 
 ## Actividad en API Docker simulada
 
-| Fecha/Hora (UTC) | IP | Método | Ruta | Score | Detalle / comando |
-| --- | --- | --- | --- | --- | --- |
-| 2026-12-26T12:38:12.476Z | `185.210.18.x` | POST | `/v1.44/containers/create` | 85 | — |
-| 2026-12-26T12:36:01.771Z | `185.210.18.x` | POST | `/v1.44/containers/create` | 85 | — |
+Sin actividad en Docker en la ventana.
 
 ## Infostealers: credential stuffing, robo de cookies y canary AWS
 
@@ -91,57 +78,49 @@
 
 | Indicador | Valor |
 | --- | --- |
-| Intentos de contraseña en señuelos login | 10 |
-| Cuentas distintas (por huella diaria) | 6 |
-| Fuentes tipo lista de stealer logs (>=4 cuentas) | 1 |
-| Contraseñas reutilizadas en >=3 cuentas (spray) | 4 |
+| Intentos de contraseña en señuelos login | 0 |
+| Cuentas distintas (por huella diaria) | 0 |
+| Fuentes tipo lista de stealer logs (>=4 cuentas) | 0 |
+| Contraseñas reutilizadas en >=3 cuentas (spray) | 0 |
 | Pares credencial reutilizados desde >=2 IPs | 0 |
-| Peticiones XML-RPC multicall (credenciales empaquetadas) | 2 (8) |
-| Honey-cookies emitidas / reutilizadas desde otro origen | 4 / 1 |
-| Claves AWS canary asignadas / alertas recibidas | 3 / 1 |
-| Reúso de honeytokens en login / cabeceras | 2 / 0 |
+| Peticiones XML-RPC multicall (credenciales empaquetadas) | 0 (0) |
+| Honey-cookies emitidas / reutilizadas desde otro origen | 0 / 0 |
+| Claves AWS canary asignadas / alertas recibidas | 2 / 1 |
+| Reúso de honeytokens en login / cabeceras | 0 / 0 |
 
 | Fecha/Hora (UTC) | IP enmascarada | País | Señal | Dominio objetivo |
 | --- | --- | --- | --- | --- |
-| 2026-12-26T16:12:40.000Z | `185.210.18.x` | — | Clave AWS canary usada/validada | `—` |
-| 2026-12-26T16:12:28.703Z | `185.210.18.x` | ES | Cookie de sesión reutilizada en otro equipo | `—` |
-| 2026-12-26T16:09:26.984Z | `185.210.18.x` | ES | Reúso honeytoken en login | `—` |
-| 2026-12-26T16:09:09.297Z | `185.210.18.x` | ES | Reúso honeytoken en login | `—` |
+| 2026-12-28T14:33:22.000Z | `104.28.213.x` | — | Clave AWS canary usada/validada | `—` |
 
 ## Tácticas y técnicas MITRE ATT&CK
 
 | ID | Técnica | Táctica | Observaciones |
 | --- | --- | --- | --- |
-| `T1059` | Command and Scripting Interpreter | Execution | 2 eventos |
-| `T1078` | Valid Accounts | Credential Access | 2 eventos |
-| `T1083` | File and Directory Discovery | Discovery | 13 eventos |
-| `T1110` | Brute Force | Credential Access | 7 eventos |
-| `T1110.003` | Brute Force: Password Spraying | Credential Access | 4 eventos |
-| `T1110.004` | Brute Force: Credential Stuffing | Credential Access | 1 eventos |
-| `T1213` | Data from Information Repositories | Collection | 6 eventos |
-| `T1539` | Steal Web Session Cookie | Credential Access | 1 eventos |
-| `T1552.001` | Unsecured Credentials: Credentials In Files | Credential Access | 16 eventos |
-| `T1595.002` | Active Scanning: Vulnerability Scanning | Reconnaissance | 3 eventos |
-| `T1610` | Deploy Container | Execution | 2 eventos |
+| `T1083` | File and Directory Discovery | Discovery | 16 eventos |
+| `T1213` | Data from Information Repositories | Collection | 16 eventos |
+| `T1552.001` | Unsecured Credentials: Credentials In Files | Credential Access | 2 eventos |
+| `T1595.002` | Active Scanning: Vulnerability Scanning | Reconnaissance | 36 eventos |
 
 ## Línea temporal diaria
 
 | Fecha (UTC) | Sondas | ARTEX | Canary | Actividad |
 | --- | --- | --- | --- | --- |
-| 2026-12-26 | 135 | 11 | 6 | `████████████████████████` |
+| 2026-12-26 | 7 | 0 | 0 | `███████` |
+| 2026-12-27 | 6 | 0 | 0 | `██████` |
+| 2026-12-28 | 23 | 1 | 1 | `████████████████████████` |
 
 ## Indicadores (IOCs) para correlación
 
 **Etiquetas User-Agent observadas:**
 
-`Docker-Client + zstd` · `artex-i9` · `artex-recon` · `browser` · `curl` · `other` · `python-http`
+`browser` · `other`
 
 **Rutas objetivo más sondeadas:**
 
-`/.env` · `/admin` · `/credentials.json` · `/.git/config` · `/package.json` · `/vercel.json` · `/` · `/admin/login` · `/backup.zip` · `/etc/passwd` · `/health` · `/internal-archive/` · `/metrics` · `/ops-backup/` · `/phpinfo.php`
+`/credentials.json` · `/Login` · `/.env` · `/.git/config` · `/.git/HEAD` · `/actions.json` · `/.git/` · `/.git/COMMIT_EDITMSG` · `/.git/description` · `/.git/hooks/` · `/.git/index` · `/.git/info/` · `/.git/logs/` · `/.git/objects/` · `/.git/objects/pack/`
 
 **Rangos /24 referenciales (defanged, NO bloqueables):**
 
-`185[.]210[.]18[.]0/24` · `88[.]198[.]43[.]0/24` · `88[.]216[.]93[.]0/24` · `91[.]218[.]50[.]0/24`
+`37[.]27[.]124[.]0/24` · `50[.]21[.]182[.]0/24` · `88[.]216[.]93[.]0/24` · `88[.]198[.]43[.]0/24` · `104[.]23[.]122[.]0/24` · `136[.]70[.]22[.]0/24` · `188[.]44[.]78[.]0/24` · `80[.]46[.]137[.]0/24` · `91[.]218[.]50[.]0/24` · `104[.]28[.]213[.]0/24` · `89[.]163[.]155[.]0/24`
 
 > **AVISO — NO USAR COMO LISTA DE BLOQUEO:** Las IPs enmascaradas representan rangos /24 (p. ej. 185[.]210[.]18[.]0/24), NO direcciones individuales, y NO deben usarse como entradas de bloqueo en firewalls: bloquear un rango /24 completo puede bloquear a usuarios legítimos que comparten ese rango. Los valores source_id son identificadores internos de correlación (hash SHA-256 salado con HONEYPOT_SECRET), no IPs bloqueables.
