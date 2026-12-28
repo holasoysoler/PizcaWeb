@@ -53,8 +53,9 @@ rely on inline event handlers; live index visuals use external `voxel-grid.js` +
 
 ## 4. Telemetry, heatmap and drill-down
 
-- **Heatmap palette is intentionally golden** (`hs-0` `#211c16` → `hs-5 #f5c53b` honey/amber ramp).
-  Keep it: it is the warm honey/ember accent against the dark green-and-blood CRADLE palette. Color cells are not tabbable and not focus targets;
+- **Heatmap palette is intentionally CRADLE green** (`hs-0` `#0f140c` obsidian → `hs-1 #1d3310` → `hs-2 #315414` →
+  `hs-3 #57891c` → `hs-4 #86c427` → `hs-5 #c8ff66` acid/bone). Matches the voxel logo ramp and legend swatches.
+  Color cells are not tabbable and not focus targets;
   access is provided by:
   - Hover/tap custom tooltip `#heatTip` showing raw probe count + relative % (`heatCounts` from feed
     is the raw matrix; `heatmap` is normalized `0–100` of peak). Never print the normalized number alone.

@@ -150,6 +150,14 @@ a:hover { color: var(--acid); }
 .heat-day, .heat-hour, .heat-foot { color: var(--ash); font-family: var(--mono); }
 .heat-hint { color: var(--dull); font-size: 9px; }
 .heat-cell, .heat-scale i { border-radius: 0; }
+/* Attack rhythm palette — obsidian green -> forest -> acid -> bone. */
+.hs-0, .heat-cell.hs-0 { background: #0f140c; box-shadow: inset 0 0 0 1px rgba(183, 255, 46, .13); }
+.hs-1, .heat-cell.hs-1 { background: #1d3310; box-shadow: none; }
+.hs-2, .heat-cell.hs-2 { background: #315414; box-shadow: none; }
+.hs-3, .heat-cell.hs-3 { background: #57891c; box-shadow: none; }
+.hs-4, .heat-cell.hs-4 { background: #86c427; box-shadow: none; }
+.hs-5, .heat-cell.hs-5 { background: #c8ff66; box-shadow: 0 0 10px rgba(183, 255, 46, .22); }
+.heat-cell:hover { outline: 1px solid var(--bone); outline-offset: 1px; }
 
 /* Traps / safety */
 .traps-section, .captures-section { margin-top: 28px; }
@@ -176,6 +184,7 @@ a:hover { color: var(--acid); }
 .cap-table th { background: #0f0d0b; color: var(--ash); font-family: var(--mono); font-size: 9px; letter-spacing: .1em; border-bottom: 1px solid var(--rule); }
 .cap-table td { border-bottom: 1px solid rgba(43, 37, 31, .85); color: var(--soft); font-size: 10.5px; }
 .cap-table tbody tr:hover td { background: rgba(183, 255, 46, .035); }
+.heat-data-table td { font-variant-numeric: tabular-nums; }
 .tr.is-clickable:hover td, tr.is-clickable:hover td { background: rgba(183, 255, 46, .045); }
 .privacy-note { color: var(--dull); font-family: var(--mono); font-size: 9.5px; }
 .badge { border-radius: 0; font-family: var(--mono); }
