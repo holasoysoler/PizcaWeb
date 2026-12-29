@@ -65,7 +65,7 @@ rely on inline event handlers; live index visuals use external `voxel-grid.js` +
   rasterized offline from the CRADLE death-metal SVG alpha bounds into a compact base64 bitmask.
   WebGL fragment shader draws each cell as a beveled metallic green voxel: deep green shadows, acid/white
   highlights, coherent liquid-metal reflection bands flowing across the emblem and a diagonal glint that
-  sweeps every ~12 s. Cursor shifts the light direction. Canvas is transparent over the page background;
+  sweeps every ~12 s. Its palette uses the same obsidian→acid→bone green ramp as the heatmap cells. Cursor shifts the light direction. Canvas is transparent over the page background;
   compositing/alpha stays internal. `prefers-reduced-motion` freezes time and disables CSS animations.
   No runtime external fetches and no inline scripts (CSP `script-src 'self'`). No pixel-bear or world map.
 - **Main chart** (`#mainChart`): acid `#b7ff2e` = ARTEX (bottom segment), olive `#66724f` = other probes (top

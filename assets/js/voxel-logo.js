@@ -112,13 +112,14 @@
       float beam = exp(-pow((along - sweep) / 3.1, 2.0)) * smoothstep(0.0, 0.05, phase) * (1.0 - smoothstep(0.94, 1.0, phase));
       float glint = beam * (0.5 + seed * 0.8);
 
-      float brightness = clamp(0.055 + refl * 0.60 + (seed - 0.48) * 0.16 + glint * 0.56, 0.0, 1.0);
-      vec3 cDeep = vec3(0.006, 0.015, 0.004);
-      vec3 cDark = vec3(0.022, 0.058, 0.012);
-      vec3 cMid = vec3(0.075, 0.190, 0.028);
-      vec3 cBright = vec3(0.285, 0.565, 0.085);
-      vec3 cAcid = vec3(0.630, 0.920, 0.250);
-      vec3 cHot = vec3(0.935, 1.000, 0.790);
+      float brightness = clamp(0.045 + refl * 0.57 + (seed - 0.48) * 0.16 + glint * 0.56, 0.0, 1.0);
+      // Palette linked to the heatmap green ramp (hs-0..hs-5) for one visual system.
+      vec3 cDeep = vec3(0.018, 0.032, 0.016);
+      vec3 cDark = vec3(0.050, 0.095, 0.030);
+      vec3 cMid = vec3(0.135, 0.245, 0.060);
+      vec3 cBright = vec3(0.341, 0.537, 0.110);
+      vec3 cAcid = vec3(0.525, 0.769, 0.153);
+      vec3 cHot = vec3(0.860, 1.000, 0.580);
 
       vec3 faceCol;
       if (dFace <= 0.0) {
