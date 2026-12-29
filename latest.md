@@ -2,27 +2,27 @@
 
 > **TLP:CLEAR** — pizca.me honeypot
 
-- **Generado:** 2026-12-28T17:57:42.982Z
-- **Ventana analizada:** 2026-12-21T17:57:42.982Z → 2026-12-28T17:57:42.982Z UTC (168 h)
+- **Generado:** 2026-12-29T15:52:46.142Z
+- **Ventana analizada:** 2026-12-22T15:52:46.142Z → 2026-12-29T15:52:46.142Z UTC (168 h)
 - **Fuente:** pizca.me honeypot
-- **Filtro orgánico activo:** se excluyeron **161** pruebas propias del análisis (197 eventos totales en ventana antes del filtro)
+- **Filtro orgánico activo:** se excluyeron **161** pruebas propias del análisis (204 eventos totales en ventana antes del filtro)
 
 ## Resumen ejecutivo
 
-- Se registraron 36 capturas desde 12 fuentes únicas; 1 (2.8 %) encajan con perfil ARTEX y 1 fuentes alcanzaron score >= 60.
-- El señuelo más golpeado fue /.git/* (16 impactos, 44.4 %), mientras la familia de cliente dominante fue "browser" (31 sondas).
+- Se registraron 43 capturas desde 14 fuentes únicas; 1 (2.3 %) encajan con perfil ARTEX y 1 fuentes alcanzaron score >= 60.
+- El señuelo más golpeado fue /.git/* (16 impactos, 37.2 %), mientras la familia de cliente dominante fue "browser" (38 sondas).
 - Reúso confirmado de honeytokens: 1 callbacks/reintentos (indicio de que credenciales falsas fueron extraídas y usadas fuera de contexto).
-- API Docker simulada: 0 peticiones contra endpoints Docker (0 fuentes con nombre de contenedor artex-poc/zz_artex); 0 eventos desviados a maze y 0 min de tarpit acumulado.
+- API Docker simulada: 1 peticiones contra endpoints Docker (0 fuentes con nombre de contenedor artex-poc/zz_artex); 0 eventos desviados a maze y 0 min de tarpit acumulado.
 
 | Métrica | Valor |
 | --- | --- |
-| Capturas totales | 36 |
-| Fuentes únicas (hash) | 12 |
-| Sondas perfil ARTEX | 1 (2.8 %) |
+| Capturas totales | 43 |
+| Fuentes únicas (hash) | 14 |
+| Sondas perfil ARTEX | 1 (2.3 %) |
 | Fuentes de alto score (≥ 60) | 1 |
-| Países observados | 6 (FI, US, DE, LT, BE, UA) |
+| Países observados | 7 (FI, US, DE, LT, BE, UA, SG) |
 | Impactos de honeytoken (canary) | 1 |
-| Sondas a señuelos de secretos | 12 |
+| Sondas a señuelos de secretos | 13 |
 | Eventos en maze | 0 |
 | Tiempo en tarpit (min) | 0 |
 
@@ -38,18 +38,19 @@
 
 | Señuelo | ID | Impactos | Cuota |
 | --- | --- | --- | --- |
-| /.git/* | `git` | 16 | 44.4 % |
-| other | `other` | 8 | 22.2 % |
-| credentials.json | `creds` | 5 | 13.9 % |
-| login | `login` | 4 | 11.1 % |
-| /.env | `env` | 2 | 5.6 % |
-| canary callback | `canary` | 1 | 2.8 % |
+| /.git/* | `git` | 16 | 37.2 % |
+| other | `other` | 14 | 32.6 % |
+| credentials.json | `creds` | 5 | 11.6 % |
+| login | `login` | 4 | 9.3 % |
+| /.env | `env` | 2 | 4.7 % |
+| canary callback | `canary` | 1 | 2.3 % |
+| Docker API | `docker` | 1 | 2.3 % |
 
 ## Firmas de cliente (User-Agent)
 
 | Etiqueta UA | Familia | Capturas | Fuentes distintas |
 | --- | --- | --- | --- |
-| `browser` | browser | 31 | 10 |
+| `browser` | browser | 38 | 12 |
 | `other` | other | 5 | 2 |
 
 ## Actores y campañas sospechosas
@@ -58,6 +59,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `91e6716ecb27` | `104.28.213.x` | — | 1 | 100 (100) | other | canary_reuse, artex_ua | 2026-12-28T14:33:22.000Z |
 | `e2a81bffc3be` | `37.27.124.x` | FI | 13 | 10 (6.9) | browser | — | 2026-12-28T17:16:58.234Z |
+| `b507dff9fd3e` | `2.29.169.x` | FI | 6 | 10 (3.3) | browser | — | 2026-12-28T23:01:52.060Z |
 | `cfd8d6c39234` | `88.216.93.x` | LT | 4 | 0 (0) | other | — | 2026-12-28T09:05:52.809Z |
 | `e5ed09ff5209` | `50.21.182.x` | US | 4 | 0 (0) | browser | — | 2026-12-28T06:02:08.828Z |
 | `3e88e4b8b34f` | `88.198.43.x` | DE | 3 | 0 (0) | browser | — | 2026-12-26T17:23:24.967Z |
@@ -70,7 +72,9 @@
 
 ## Actividad en API Docker simulada
 
-Sin actividad en Docker en la ventana.
+| Fecha/Hora (UTC) | IP | Método | Ruta | Score | Detalle / comando |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-28T23:01:52.036Z | `2.29.169.x` | GET | `/services` | 10 | — |
 
 ## Infostealers: credential stuffing, robo de cookies y canary AWS
 
@@ -99,15 +103,17 @@ Sin actividad en Docker en la ventana.
 | `T1083` | File and Directory Discovery | Discovery | 16 eventos |
 | `T1213` | Data from Information Repositories | Collection | 16 eventos |
 | `T1552.001` | Unsecured Credentials: Credentials In Files | Credential Access | 2 eventos |
-| `T1595.002` | Active Scanning: Vulnerability Scanning | Reconnaissance | 36 eventos |
+| `T1595.002` | Active Scanning: Vulnerability Scanning | Reconnaissance | 43 eventos |
+| `T1610` | Deploy Container | Execution | 1 eventos |
 
 ## Línea temporal diaria
 
 | Fecha (UTC) | Sondas | ARTEX | Canary | Actividad |
 | --- | --- | --- | --- | --- |
-| 2026-12-26 | 7 | 0 | 0 | `███████` |
-| 2026-12-27 | 6 | 0 | 0 | `██████` |
-| 2026-12-28 | 23 | 1 | 1 | `████████████████████████` |
+| 2026-12-26 | 7 | 0 | 0 | `██████` |
+| 2026-12-27 | 6 | 0 | 0 | `█████` |
+| 2026-12-28 | 29 | 1 | 1 | `████████████████████████` |
+| 2026-12-29 | 1 | 0 | 0 | `█` |
 
 ## Indicadores (IOCs) para correlación
 
@@ -121,6 +127,6 @@ Sin actividad en Docker en la ventana.
 
 **Rangos /24 referenciales (defanged, NO bloqueables):**
 
-`37[.]27[.]124[.]0/24` · `50[.]21[.]182[.]0/24` · `88[.]216[.]93[.]0/24` · `88[.]198[.]43[.]0/24` · `104[.]23[.]122[.]0/24` · `136[.]70[.]22[.]0/24` · `188[.]44[.]78[.]0/24` · `80[.]46[.]137[.]0/24` · `91[.]218[.]50[.]0/24` · `104[.]28[.]213[.]0/24` · `89[.]163[.]155[.]0/24`
+`37[.]27[.]124[.]0/24` · `2[.]29[.]169[.]0/24` · `50[.]21[.]182[.]0/24` · `88[.]216[.]93[.]0/24` · `88[.]198[.]43[.]0/24` · `104[.]23[.]122[.]0/24` · `136[.]70[.]22[.]0/24` · `188[.]44[.]78[.]0/24` · `80[.]46[.]137[.]0/24` · `91[.]218[.]50[.]0/24` · `104[.]28[.]213[.]0/24` · `35[.]247[.]147[.]0/24` · `89[.]163[.]155[.]0/24`
 
 > **AVISO — NO USAR COMO LISTA DE BLOQUEO:** Las IPs enmascaradas representan rangos /24 (p. ej. 185[.]210[.]18[.]0/24), NO direcciones individuales, y NO deben usarse como entradas de bloqueo en firewalls: bloquear un rango /24 completo puede bloquear a usuarios legítimos que comparten ese rango. Los valores source_id son identificadores internos de correlación (hash SHA-256 salado con HONEYPOT_SECRET), no IPs bloqueables.

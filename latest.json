@@ -1,88 +1,95 @@
 {
   "meta": {
     "title": "Informe CTI — Honeypot pizca.me",
-    "generatedAt": "2026-12-28T17:57:42.982Z",
-    "from": "2026-12-21T17:57:42.982Z",
-    "to": "2026-12-28T17:57:42.982Z",
+    "generatedAt": "2026-12-29T15:52:46.142Z",
+    "from": "2026-12-22T15:52:46.142Z",
+    "to": "2026-12-29T15:52:46.142Z",
     "windowHours": 168,
     "tlp": "TLP:CLEAR",
     "source": "pizca.me honeypot",
     "lang": "es",
     "excludeSelfTest": true,
     "selfTestsExcluded": 161,
-    "windowTotalEvents": 197,
+    "windowTotalEvents": 204,
     "access": "full"
   },
   "summary": {
-    "probes": 36,
-    "uniqueSources": 12,
+    "probes": 43,
+    "uniqueSources": 14,
     "artexProbes": 1,
-    "artexPct": 2.8,
+    "artexPct": 2.3,
     "highScoreSources": 1,
     "canaryHits": 1,
-    "uniqueCountries": 6,
+    "uniqueCountries": 7,
     "countriesList": [
       "FI",
       "US",
       "DE",
       "LT",
       "BE",
-      "UA"
+      "UA",
+      "SG"
     ],
     "tarpitMinutes": 0,
     "mazeEvents": 0,
-    "secretHits": 12
+    "secretHits": 13
   },
   "insights": [
-    "Se registraron 36 capturas desde 12 fuentes únicas; 1 (2.8 %) encajan con perfil ARTEX y 1 fuentes alcanzaron score >= 60.",
-    "El señuelo más golpeado fue /.git/* (16 impactos, 44.4 %), mientras la familia de cliente dominante fue \"browser\" (31 sondas).",
+    "Se registraron 43 capturas desde 14 fuentes únicas; 1 (2.3 %) encajan con perfil ARTEX y 1 fuentes alcanzaron score >= 60.",
+    "El señuelo más golpeado fue /.git/* (16 impactos, 37.2 %), mientras la familia de cliente dominante fue \"browser\" (38 sondas).",
     "Reúso confirmado de honeytokens: 1 callbacks/reintentos (indicio de que credenciales falsas fueron extraídas y usadas fuera de contexto).",
-    "API Docker simulada: 0 peticiones contra endpoints Docker (0 fuentes con nombre de contenedor artex-poc/zz_artex); 0 eventos desviados a maze y 0 min de tarpit acumulado."
+    "API Docker simulada: 1 peticiones contra endpoints Docker (0 fuentes con nombre de contenedor artex-poc/zz_artex); 0 eventos desviados a maze y 0 min de tarpit acumulado."
   ],
   "traps": [
     {
       "trapId": "git",
       "label": "/.git/*",
       "count": 16,
-      "share": 44.4
+      "share": 37.2
     },
     {
       "trapId": "other",
       "label": "other",
-      "count": 8,
-      "share": 22.2
+      "count": 14,
+      "share": 32.6
     },
     {
       "trapId": "creds",
       "label": "credentials.json",
       "count": 5,
-      "share": 13.9
+      "share": 11.6
     },
     {
       "trapId": "login",
       "label": "login",
       "count": 4,
-      "share": 11.1
+      "share": 9.3
     },
     {
       "trapId": "env",
       "label": "/.env",
       "count": 2,
-      "share": 5.6
+      "share": 4.7
     },
     {
       "trapId": "canary",
       "label": "canary callback",
       "count": 1,
-      "share": 2.8
+      "share": 2.3
+    },
+    {
+      "trapId": "docker",
+      "label": "Docker API",
+      "count": 1,
+      "share": 2.3
     }
   ],
   "userAgents": [
     {
       "uaShort": "browser",
       "family": "browser",
-      "count": 31,
-      "sources": 10
+      "count": 38,
+      "sources": 12
     },
     {
       "uaShort": "other",
@@ -140,6 +147,30 @@
       "outcomes": {
         "REGISTRADO": 11,
         "SEÑUELO": 2
+      }
+    },
+    {
+      "sourceId": "b507dff9fd3e",
+      "ipMasked": "2.29.169.x",
+      "country": "FI",
+      "probes": 6,
+      "firstSeen": "2026-12-28T23:01:49.412Z",
+      "lastSeen": "2026-12-28T23:01:52.060Z",
+      "maxScore": 10,
+      "avgScore": 3.3,
+      "uas": [
+        "browser"
+      ],
+      "uaCount": 1,
+      "rotatedIdentity": false,
+      "canaryHits": 0,
+      "traps": [
+        "docker",
+        "other"
+      ],
+      "flags": [],
+      "outcomes": {
+        "REGISTRADO": 6
       }
     },
     {
@@ -224,7 +255,18 @@
       "detail": "AWS canary alert; ListAttachedUserPolicies leak_source=/.env"
     }
   ],
-  "dockerActivity": [],
+  "dockerActivity": [
+    {
+      "time": "2026-12-28T23:01:52.036Z",
+      "method": "GET",
+      "path": "/services",
+      "score": 10,
+      "ipMasked": "2.29.169.x",
+      "reasons": [
+        "request_burst"
+      ]
+    }
+  ],
   "infostealer": {
     "loginAttempts": 0,
     "loginEvents": 0,
@@ -275,7 +317,13 @@
       "id": "T1595.002",
       "name": "Active Scanning: Vulnerability Scanning",
       "tactic": "Reconnaissance",
-      "evidenceCount": 36
+      "evidenceCount": 43
+    },
+    {
+      "id": "T1610",
+      "name": "Deploy Container",
+      "tactic": "Execution",
+      "evidenceCount": 1
     }
   ],
   "timeline": [
@@ -293,9 +341,15 @@
     },
     {
       "date": "2026-12-28",
-      "probes": 23,
+      "probes": 29,
       "artex": 1,
       "canary": 1
+    },
+    {
+      "date": "2026-12-29",
+      "probes": 1,
+      "artex": 0,
+      "canary": 0
     }
   ],
   "iocs": {
@@ -322,6 +376,7 @@
     ],
     "maskedIpRangesDefanged": [
       "37[.]27[.]124[.]0/24",
+      "2[.]29[.]169[.]0/24",
       "50[.]21[.]182[.]0/24",
       "88[.]216[.]93[.]0/24",
       "88[.]198[.]43[.]0/24",
@@ -331,6 +386,7 @@
       "80[.]46[.]137[.]0/24",
       "91[.]218[.]50[.]0/24",
       "104[.]28[.]213[.]0/24",
+      "35[.]247[.]147[.]0/24",
       "89[.]163[.]155[.]0/24"
     ],
     "actionableWarning": "Las IPs enmascaradas representan rangos /24 (p. ej. 185[.]210[.]18[.]0/24), NO direcciones individuales, y NO deben usarse como entradas de bloqueo en firewalls: bloquear un rango /24 completo puede bloquear a usuarios legítimos que comparten ese rango. Los valores source_id son identificadores internos de correlación (hash SHA-256 salado con HONEYPOT_SECRET), no IPs bloqueables."
