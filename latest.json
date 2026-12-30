@@ -1,23 +1,23 @@
 {
   "meta": {
     "title": "Informe CTI — Honeypot pizca.me",
-    "generatedAt": "2026-12-29T15:52:46.142Z",
-    "from": "2026-12-22T15:52:46.142Z",
-    "to": "2026-12-29T15:52:46.142Z",
+    "generatedAt": "2026-12-30T15:22:19.919Z",
+    "from": "2026-12-23T15:22:19.919Z",
+    "to": "2026-12-30T15:22:19.919Z",
     "windowHours": 168,
     "tlp": "TLP:CLEAR",
     "source": "pizca.me honeypot",
     "lang": "es",
     "excludeSelfTest": true,
     "selfTestsExcluded": 161,
-    "windowTotalEvents": 204,
+    "windowTotalEvents": 211,
     "access": "full"
   },
   "summary": {
-    "probes": 43,
-    "uniqueSources": 14,
+    "probes": 50,
+    "uniqueSources": 17,
     "artexProbes": 1,
-    "artexPct": 2.3,
+    "artexPct": 2,
     "highScoreSources": 1,
     "canaryHits": 1,
     "uniqueCountries": 7,
@@ -32,64 +32,64 @@
     ],
     "tarpitMinutes": 0,
     "mazeEvents": 0,
-    "secretHits": 13
+    "secretHits": 15
   },
   "insights": [
-    "Se registraron 43 capturas desde 14 fuentes únicas; 1 (2.3 %) encajan con perfil ARTEX y 1 fuentes alcanzaron score >= 60.",
-    "El señuelo más golpeado fue /.git/* (16 impactos, 37.2 %), mientras la familia de cliente dominante fue \"browser\" (38 sondas).",
+    "Se registraron 50 capturas desde 17 fuentes únicas; 1 (2 %) encajan con perfil ARTEX y 1 fuentes alcanzaron score >= 60.",
+    "El señuelo más golpeado fue other (19 impactos, 38 %), mientras la familia de cliente dominante fue \"browser\" (45 sondas).",
     "Reúso confirmado de honeytokens: 1 callbacks/reintentos (indicio de que credenciales falsas fueron extraídas y usadas fuera de contexto).",
     "API Docker simulada: 1 peticiones contra endpoints Docker (0 fuentes con nombre de contenedor artex-poc/zz_artex); 0 eventos desviados a maze y 0 min de tarpit acumulado."
   ],
   "traps": [
     {
-      "trapId": "git",
-      "label": "/.git/*",
-      "count": 16,
-      "share": 37.2
-    },
-    {
       "trapId": "other",
       "label": "other",
-      "count": 14,
-      "share": 32.6
+      "count": 19,
+      "share": 38
+    },
+    {
+      "trapId": "git",
+      "label": "/.git/*",
+      "count": 18,
+      "share": 36
     },
     {
       "trapId": "creds",
       "label": "credentials.json",
       "count": 5,
-      "share": 11.6
+      "share": 10
     },
     {
       "trapId": "login",
       "label": "login",
       "count": 4,
-      "share": 9.3
+      "share": 8
     },
     {
       "trapId": "env",
       "label": "/.env",
       "count": 2,
-      "share": 4.7
+      "share": 4
     },
     {
       "trapId": "canary",
       "label": "canary callback",
       "count": 1,
-      "share": 2.3
+      "share": 2
     },
     {
       "trapId": "docker",
       "label": "Docker API",
       "count": 1,
-      "share": 2.3
+      "share": 2
     }
   ],
   "userAgents": [
     {
       "uaShort": "browser",
       "family": "browser",
-      "count": 38,
-      "sources": 12
+      "count": 45,
+      "sources": 15
     },
     {
       "uaShort": "other",
@@ -171,6 +171,29 @@
       "flags": [],
       "outcomes": {
         "REGISTRADO": 6
+      }
+    },
+    {
+      "sourceId": "4054369a2887",
+      "ipMasked": "80.46.141.x",
+      "country": "US",
+      "probes": 5,
+      "firstSeen": "2026-12-29T23:06:13.431Z",
+      "lastSeen": "2026-12-29T23:06:15.871Z",
+      "maxScore": 10,
+      "avgScore": 2,
+      "uas": [
+        "browser"
+      ],
+      "uaCount": 1,
+      "rotatedIdentity": false,
+      "canaryHits": 0,
+      "traps": [
+        "other"
+      ],
+      "flags": [],
+      "outcomes": {
+        "REGISTRADO": 5
       }
     },
     {
@@ -299,13 +322,13 @@
       "id": "T1083",
       "name": "File and Directory Discovery",
       "tactic": "Discovery",
-      "evidenceCount": 16
+      "evidenceCount": 18
     },
     {
       "id": "T1213",
       "name": "Data from Information Repositories",
       "tactic": "Collection",
-      "evidenceCount": 16
+      "evidenceCount": 18
     },
     {
       "id": "T1552.001",
@@ -317,7 +340,7 @@
       "id": "T1595.002",
       "name": "Active Scanning: Vulnerability Scanning",
       "tactic": "Reconnaissance",
-      "evidenceCount": 43
+      "evidenceCount": 50
     },
     {
       "id": "T1610",
@@ -347,7 +370,13 @@
     },
     {
       "date": "2026-12-29",
-      "probes": 1,
+      "probes": 6,
+      "artex": 0,
+      "canary": 0
+    },
+    {
+      "date": "2026-12-30",
+      "probes": 2,
       "artex": 0,
       "canary": 0
     }
@@ -360,9 +389,9 @@
     "paths": [
       "/credentials.json",
       "/Login",
-      "/.env",
       "/.git/config",
       "/.git/HEAD",
+      "/.env",
       "/actions.json",
       "/.git/",
       "/.git/COMMIT_EDITMSG",
@@ -377,6 +406,7 @@
     "maskedIpRangesDefanged": [
       "37[.]27[.]124[.]0/24",
       "2[.]29[.]169[.]0/24",
+      "80[.]46[.]141[.]0/24",
       "50[.]21[.]182[.]0/24",
       "88[.]216[.]93[.]0/24",
       "88[.]198[.]43[.]0/24",
@@ -386,6 +416,8 @@
       "80[.]46[.]137[.]0/24",
       "91[.]218[.]50[.]0/24",
       "104[.]28[.]213[.]0/24",
+      "143[.]244[.]47[.]0/24",
+      "173[.]249[.]252[.]0/24",
       "35[.]247[.]147[.]0/24",
       "89[.]163[.]155[.]0/24"
     ],
