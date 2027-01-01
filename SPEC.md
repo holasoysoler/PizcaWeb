@@ -24,8 +24,9 @@ bilingual security policy. Read this before changing layout, copy or tokens.
 | Page | HTML | JS (defer, external only) | CSS |
 |---|---|---|---|
 | Landing / ledger | `index.html` | `voxel-grid.js`, `voxel-logo.js`, `ledger.js`, `ledger-drilldown.js` | `ledger.css`, `cradle.css` |
-| CTI reports | `reports.html` | `reports.js` | `ledger.css`, `reports.css` |
-| Security policy | `security.html` | `security.js` | `ledger.css`, `security.css` |
+| CTI reports | `reports.html` | `reports.js` | `ledger.css`, `reports.css`, `cradle.css` |
+| Security policy | `security.html` | `security.js` | `ledger.css`, `security.css`, `cradle.css` |
+| Trapman admin panel | `dashboard.html` | `trapman-map.js`, `trapman.js` | `ledger.css`, `cradle.css`, `trapman.css` |
 
 CSP (`vercel.json`) enforces `script-src 'self'`: **never add inline `<script>` blocks** and never
 rely on inline event handlers; live index visuals use external `voxel-grid.js` + `voxel-logo.js` and
@@ -38,7 +39,7 @@ rely on inline event handlers; live index visuals use external `voxel-grid.js` +
   `--muted #948a78`, `--sage #b7ff2e` (acid), `--amber #dda44a`, `--coral #ff3346`, `--blood #c4202c`.
   Fonts: JetBrains Mono (labels, numbers, code, meta) + Georgia/serif (prose & display headings).
   Wrap `--wrap: 1360px` with `38px` gutters (`17px` at `≤720px`). Body has a subtle fixed grain overlay.
-- Topbar: `62px` sticky on desktop, static and wrapped on `≤720px`. Brand `CRADLE // 001` / `GRIMOIRE EDITION`.
+- Topbar: `62px` sticky on desktop, static and wrapped on `≤720px`. Brand `Pizca // 001` / `GRIMOIRE EDITION`.
   Nav links: El abismo (`#telemetry`), Grimorio (`#captures`), Señuelos (`#traps`), Informes (`/reports.html`).
   Touch targets: nav links `≥40px` high on mobile, `EN` button `≥38px`.
 - Hero (`#telemetry`): `ARCHIVO PROHIBIDO · VOL. XXVI · OBSERVATORIO DEFENSIVO` kicker, `#voxelLogo`
@@ -53,7 +54,7 @@ rely on inline event handlers; live index visuals use external `voxel-grid.js` +
 
 ## 4. Telemetry, heatmap and drill-down
 
-- **Heatmap palette is intentionally CRADLE green** (`hs-0` `#0f140c` obsidian → `hs-1 #1d3310` → `hs-2 #315414` →
+- **Heatmap palette is intentionally Pizca green** (`hs-0` `#0f140c` obsidian → `hs-1 #1d3310` → `hs-2 #315414` →
   `hs-3 #57891c` → `hs-4 #86c427` → `hs-5 #c8ff66` acid/bone). Matches the voxel logo ramp and legend swatches.
   Color cells are not tabbable and not focus targets;
   access is provided by:
@@ -62,7 +63,7 @@ rely on inline event handlers; live index visuals use external `voxel-grid.js` +
   - A `<details>` table (`#heatDataTable`) with exact counts per day × hour and dynamic peak summary in
     `#heatmap` `aria-label`. Sub-caption explains the relative scale.
 - **Voxel emblem** (`#voxelLogo`, `voxel-logo.js`, `voxel-grid.js`): 80×40 grid (1.160 occupied cells)
-  rasterized offline from the CRADLE death-metal SVG alpha bounds into a compact base64 bitmask.
+  rasterized offline from the Pizca death-metal SVG alpha bounds into a compact base64 bitmask.
   WebGL fragment shader draws each cell as a beveled metallic green voxel: deep green shadows, acid/white
   highlights, coherent liquid-metal reflection bands flowing across the emblem and a diagonal glint that
   sweeps every ~12 s. Its palette uses the same obsidian→acid→bone green ramp as the heatmap cells. Cursor shifts the light direction. Canvas is transparent over the page background;
@@ -122,7 +123,7 @@ rely on inline event handlers; live index visuals use external `voxel-grid.js` +
 - Adapter: `lib/honeypot/trapman.mjs` drives Trapman's `trap.js` `onRequest` with Node
   request/response shims; the maze is deterministic from a secret derived from
   `HONEYPOT_SECRET` (override with `TRAP_SECRET`). Defaults: domain `pizca.me`,
-  company `Cradle Freight`, profile `freight`, token prefix `crd`, epoch `2027-01-01`;
+  company `Pizca Freight`, profile `freight`, token prefix `pzk`, epoch `2027-01-01`;
   overridable with `TRAP_*` env vars.
 - Host routing shared by `middleware.js` and `scripts/dev-server.mjs` via `lib/honeypot/router.mjs`:
   - Real site host (`pizca.me`, `www.pizca.me`, localhost, preview domains): real files and all

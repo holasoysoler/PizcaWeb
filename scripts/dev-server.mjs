@@ -16,6 +16,7 @@ import canaryAwsHandler from '../api/canary-aws.js';
 import canaryPoolHandler from '../api/canary-pool.js';
 import ctiConfigHandler from '../api/cti-config.js';
 import publicCapturesHandler from '../api/public-captures.js';
+import trapmanDashboardHandler from '../api/trapman-dashboard.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 function safeDecode(p) { try { return decodeURIComponent(p); } catch { return p; } }
@@ -29,6 +30,7 @@ const API_HANDLERS = {
   '/api/canary-pool': canaryPoolHandler,
   '/api/cti-config': ctiConfigHandler,
   '/api/public-captures': publicCapturesHandler,
+  '/api/trapman-dashboard': trapmanDashboardHandler,
 };
 
 // Mirror vercel.json response headers locally so CSP and security headers match production.

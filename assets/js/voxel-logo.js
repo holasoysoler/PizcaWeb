@@ -1,4 +1,4 @@
-/* CRADLE voxel emblem: 80x40 grid derived offline from the metal logo alpha.
+/* Pizca voxel emblem: 80x40 grid derived offline from the metal logo alpha.
    Each occupied cell is a beveled, glossy green-metal voxel with deep shadows,
    liquid-metal reflection bands and a glint that sweeps across every ~12 s. */
 (function () {

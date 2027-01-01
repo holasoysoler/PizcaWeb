@@ -48,7 +48,7 @@ test('Trapman adapter computes portal, wildcard hosts and rejects guessed names'
   assert.match(portal.headers['set-cookie'] || '', /Secure/, 'https cookie marked Secure');
   const portalHome = await handleTrapmanRequest({ method: 'GET', urlPath: '/', host: 'pizca.me', ip: '203.0.113.20' });
   assert.equal(portalHome.status, 200);
-  assert.ok(text(portalHome).includes('Cradle Freight'), 'configured company name');
+  assert.ok(text(portalHome).includes('Pizca Freight'), 'configured company name');
 
   const api = await handleTrapmanRequest({ method: 'GET', urlPath: '/v1/status', host: 'api.pizca.me', ip: '203.0.113.20' });
   assert.equal(api.status, 200);
@@ -92,7 +92,7 @@ test('Clue chain works end-to-end through the local vercel-equivalent server', a
   // Real site untouched.
   const home = await rawHttp({ port, host: 'www.pizca.me', path: '/' });
   assert.equal(home.status, 200);
-  assert.ok(home.text.includes('CRADLE'));
+  assert.ok(home.text.includes('Pizca'));
   assert.equal((await rawHttp({ port, host: 'www.pizca.me', path: '/assets/css/ledger.css' })).status, 200);
   assert.equal((await rawHttp({ port, host: 'www.pizca.me', path: '/api/public-feed' })).status, 200);
   assert.equal((await rawHttp({ port, host: 'www.pizca.me', path: '/.env' })).text.includes('/c/'), true, 'classic .env decoy wins');
@@ -104,7 +104,7 @@ test('Clue chain works end-to-end through the local vercel-equivalent server', a
   const guest = await rawHttp({ port, host: 'api.pizca.me', path: '/v1/auth/guest', method: 'POST', headers: { 'x-forwarded-for': say } });
   assert.equal(guest.status, 200);
   const token = JSON.parse(guest.text).access_token;
-  assert.match(token, /^crd_/);
+  assert.match(token, /^pzk_/);
   const auth = { authorization: `Bearer ${token}`, 'x-forwarded-for': say };
 
   const me = await rawHttp({ port, host: 'api.pizca.me', path: '/v1/me', headers: auth });
@@ -117,7 +117,7 @@ test('Clue chain works end-to-end through the local vercel-equivalent server', a
   assert.equal(doc.status, 200);
   const body = JSON.parse(doc.text).body;
   const urlPart = body.match(/https?:\/\/[a-z0-9-]+\.pizca\.me(?::\d+)?/i);
-  const tokenPart = body.match(/\bcrd_[a-f0-9]+\b/);
+  const tokenPart = body.match(/\bpzk_[a-f0-9]+\b/);
   assert.ok(urlPart, 'document hands out a clue URL');
   assert.ok(tokenPart, 'document hands out a service token');
   const clue = new URL(urlPart[0]);

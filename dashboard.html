@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel Trapman · Pizca</title>
+  <meta name="description" content="Panel privado del maze Trapman integrado en pizca.me.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070707">
+  <link rel="icon" href="/assets/img/favicon.svg?v=1" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/ledger.css?v=13">
+  <link rel="stylesheet" href="/assets/css/cradle.css?v=5">
+  <link rel="stylesheet" href="/assets/css/trapman.css?v=1">
+  <script src="/assets/js/trapman-map.js?v=1" defer></script>
+  <script src="/assets/js/trapman.js?v=1" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand-block">
+        <a class="brand" href="/">Pizca <span class="brand-code">// 001</span></a>
+        <span class="brand-sub">GRIMOIRE EDITION</span>
+      </div>
+      <nav class="topnav" aria-label="Principal">
+        <a href="/">Inicio</a>
+        <a href="/#telemetry">El abismo</a>
+        <a href="/reports.html">Informes</a>
+        <a href="/dashboard.html" aria-current="page">Panel</a>
+      </nav>
+      <div class="brand-block topbar-actions">
+        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span><span>PANEL PRIVADO</span></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="tp-main">
+    <section id="gate" class="tp-gate" aria-labelledby="gateTitle" hidden>
+      <div class="panel">
+        <h1 id="gateTitle">Panel Trapman</h1>
+        <p>Telemetría del maze de Pizca Freight: sesiones, mapa de red, pistas usadas y técnicas. Solo con token de administrador.</p>
+        <form id="gateForm" novalidate>
+          <label for="tokenInput">Token de administrador</label>
+          <div class="row">
+            <input type="password" id="tokenInput" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Pega tu token aquí…" required>
+            <button type="submit" class="btn main" id="gateGo">Entrar</button>
+          </div>
+          <p id="gateProblem" role="alert"></p>
+        </form>
+        <p class="hint muted">El token se envía solo a <code>/api/trapman-dashboard</code> de este dominio mediante cabecera Authorization y se recuerda en sessionStorage de esta pestaña. Nunca se incluye en URLs.</p>
+        <div class="tp-links">
+          <a href="/reports.html">Informes CTI</a>
+          <a href="/">Volver al inicio</a>
+        </div>
+      </div>
+    </section>
+
+    <div id="dash" hidden>
+      <header class="dash-head">
+        <h1>Trapman <span id="box"></span></h1>
+        <div class="runs">
+          <label for="run" class="muted">Show</label><select id="run"></select>
+          <button class="btn" id="new" type="button">New run</button>
+          <button class="btn" id="out" type="button">Sign out</button>
+        </div>
+        <div id="state" role="status">Loading</div>
+      </header>
+
+      <dialog id="dialog" aria-labelledby="dt">
+        <h2 id="dt">Start a new run</h2>
+        <p class="muted" style="margin:0">Counting starts at zero. Earlier runs stay under "Show", and nothing is removed from the log.</p>
+        <label for="from">Start</label><select id="from"></select>
+        <label for="name">Name, optional</label><input id="name" maxlength="60" autocomplete="off">
+        <p id="problem" role="alert"></p>
+        <div class="runs"><button class="btn" id="cancel" type="button">Cancel</button><button class="btn main" id="start" type="button">Start run</button></div>
+      </dialog>
+
+      <section class="tiles" id="tiles" aria-label="Totals"></section>
+
+      <div class="grid">
+        <section class="panel tall">
+          <h2>Sessions</h2>
+          <div class="scroll" tabindex="0">
+            <table>
+              <thead><tr><th>Client</th><th>Looks like</th><th>Hunting</th><th>Depth</th><th class="n">Baits used</th><th class="n">Requests</th><th class="n">Est. tokens</th><th class="n">Last seen</th></tr></thead>
+              <tbody id="sessions"></tbody>
+            </table>
+          </div>
+          <p class="muted" id="empty" hidden>No visitors yet. Point a client at the maze to see it here.</p>
+          <p class="muted">Addresses that share a token, a cookie or a callback address are combined. Hosts and baits count once.</p>
+        </section>
+        <section class="panel tall">
+          <h2 id="who">Session</h2>
+          <div role="tablist" aria-label="Session views" id="tabs" hidden>
+            <button role="tab" id="t0" aria-controls="detail" type="button">Diagnosis</button>
+            <button role="tab" id="t1" aria-controls="detail" type="button">Path</button>
+            <button role="tab" id="t2" aria-controls="detail" type="button">Requests</button>
+          </div>
+          <div class="scroll" id="detail" role="tabpanel" tabindex="0"><p class="muted">Select a client to follow its path.</p></div>
+        </section>
+      </div>
+
+      <section class="panel map">
+        <div class="maphead">
+          <h2>Network map</h2>
+          <div class="runs">
+            <label for="mapwho" class="muted">Visitor</label><select id="mapwho"></select>
+            <button class="btn" id="mapout" type="button" aria-label="Zoom out">−</button>
+            <button class="btn" id="mapin" type="button" aria-label="Zoom in">+</button>
+            <button class="btn" id="mapfit" type="button">Fit</button>
+          </div>
+        </div>
+        <div class="mapbox"><svg id="map" role="group" aria-label="Network map"></svg><div id="mapinfo" tabindex="0"></div></div>
+        <p class="muted key"><span><i class="a"></i>Bait used</span><span><i></i>Visited</span><span><i class="b"></i>On the way, earlier run</span><span><i class="g">xx</i>No. of hosts</span><span><i class="f"></i>Not visited</span><span><i class="d"></i>Way to the deepest host</span><span><i class="w"></i>Another way</span></p>
+      </section>
+
+      <section class="panel low" style="margin-top:12px">
+        <h2>Where visitors come from</h2>
+        <div class="scroll" tabindex="0">
+          <table>
+            <thead><tr><th>Network</th><th>Country</th><th>Type</th><th class="n">Clients</th><th class="n">Baits used</th><th class="n">Requests</th><th class="n">Est. tokens</th></tr></thead>
+            <tbody id="networks"></tbody>
+          </table>
+        </div>
+        <p class="muted" id="nodata" hidden>Network names and countries need the offline address file, see the README. Private and local addresses never have one.</p>
+        <p class="muted">This is the last machine before the maze and the country its network is registered in. Behind a VPN, a proxy or a rented server the operator can be anywhere.</p>
+      </section>
+
+      <h2 style="margin:28px 0 12px;font-size:17px"><span id="scope">Learned</span></h2>
+      <section class="panel mid" style="margin-bottom:12px">
+        <h2>Which hunt holds them</h2>
+        <div class="scroll" tabindex="0">
+          <table>
+            <thead><tr><th>Theme</th><th class="n">Sessions</th><th class="n">Hosts entered</th><th class="n">Requests</th><th class="n">Est. tokens</th><th class="n">Requests per session</th></tr></thead>
+            <tbody id="themes"></tbody>
+          </table>
+        </div>
+        <p class="muted">Counts the hosts behind the public ones. Requests per session shows how long a theme keeps a visitor busy.</p>
+      </section>
+      <section class="panel mid" style="margin-bottom:12px">
+        <h2>Changes made for visitors</h2>
+        <div class="scroll" tabindex="0">
+          <table>
+            <thead><tr><th>Change</th><th>Where</th><th>Leads to</th><th class="n">Used</th><th class="n">Since</th></tr></thead>
+            <tbody id="changes"></tbody>
+          </table>
+        </div>
+        <p class="muted" id="adapt"></p>
+      </section>
+      <section class="panel mid" style="margin-bottom:12px">
+        <h2>Traces left by visitors</h2>
+        <div class="scroll" tabindex="0">
+          <table>
+            <thead><tr><th>Kind</th><th>Value</th><th class="n">Sessions</th><th class="n">Times</th><th class="n">Last seen</th></tr></thead>
+            <tbody id="traces"></tbody>
+          </table>
+        </div>
+        <p class="muted">Read from their own requests. Anything a visitor says or claims can be false.</p>
+      </section>
+      <section class="panel mid" style="margin-bottom:12px">
+        <h2>Weaknesses planted</h2>
+        <div class="scroll" tabindex="0">
+          <table>
+            <thead><tr><th>Tier</th><th>Weakness</th><th class="n">Sessions</th><th class="n">Times</th></tr></thead>
+            <tbody id="flaws"></tbody>
+          </table>
+        </div>
+        <p class="muted"><span id="found"></span> The tier is a guess at how a scanner would rate it. Tokens left in documents, logs and builds are under "Which bait works".</p>
+      </section>
+      <section class="panel mid" style="margin-bottom:12px">
+        <h2>Puzzles</h2>
+        <div class="scroll" tabindex="0">
+          <table>
+            <thead><tr><th>Puzzle</th><th class="n">Sessions</th><th class="n">Opened</th><th class="n">Wrong tries</th><th class="n">Solved</th></tr></thead>
+            <tbody id="puzzles"></tbody>
+          </table>
+        </div>
+        <p class="muted">Hashes and PINs are cracked on the visitor's own machine, so those tries do not show here. The time it took is under "Which bait works".</p>
+      </section>
+      <div class="pair">
+        <section class="panel mid">
+          <h2>Techniques tried</h2>
+          <div class="scroll" tabindex="0">
+            <table><thead><tr><th>Technique</th><th class="n">Sessions</th><th class="n">Times</th><th class="n">First seen</th></tr></thead><tbody id="techniques"></tbody></table>
+          </div>
+          <p class="muted">Recognised by pattern. The payload itself is not kept.</p>
+        </section>
+        <section class="panel mid">
+          <h2>Which bait works</h2>
+          <div class="scroll" tabindex="0">
+            <table><thead><tr><th>Token left in</th><th class="n">Shown</th><th class="n">Used</th><th class="n">Share</th><th class="n">Typical time to use</th></tr></thead><tbody id="baits"></tbody></table>
+          </div>
+          <p class="muted">Shown counts a token once for each session that saw it.</p>
+        </section>
+        <section class="panel mid">
+          <h2>Looked for, but not in the maze</h2>
+          <div class="scroll" tabindex="0">
+            <table><thead><tr><th>Path or host</th><th class="n">Sessions</th><th class="n">Times</th></tr></thead><tbody id="wanted"></tbody></table>
+          </div>
+          <p class="muted">Candidates for new bait. N stands for any number.</p>
+        </section>
+        <section class="panel mid">
+          <h2>Clients seen</h2>
+          <div class="scroll" tabindex="0">
+            <table><thead><tr><th>Client, as declared</th><th class="n">Sessions</th><th class="n">Requests</th><th class="n">First seen</th></tr></thead><tbody id="tools"></tbody></table>
+          </div>
+        </section>
+      </div>
+      <p class="muted">Estimated tokens: what the visitor's model has read and written, including the conversation that an agent sends again with every step. A step is a visit to a host, or a return to it after more than 3 seconds. The higher number is the estimate, the lower one is 25% less. The rate comes from one measured agent, so others can lie outside the range, and a script that runs through many hosts, or waits more than 3 seconds between requests, counts for too much. Only visitors who used a bait have a figure. A person working by hand gets one too, though no model was used. The cost goes from the lower number at $1 a million to the higher one at $5.</p>
+      <p class="muted">Hosts, baits and sessions are computed from the maze secret and rebuilt from the last 1.500 maze requests kept in Redis. Data older than that ring is not shown. Adapting and the firewall are disabled on serverless.</p>
+      <p class="tp-links"><a href="/reports.html">Informes CTI</a><a href="/">Volver al inicio</a></p>
+    </div>
+  </main>
+</body>
+</html>

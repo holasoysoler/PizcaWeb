@@ -1,4 +1,4 @@
-/* CRADLE theme — grimdark death-metal / ASCII / voxel green skin.
+/* Pizca theme — grimdark death-metal / ASCII / voxel green skin (file name kept for cache history).
    Loaded after ledger.css; keeps all live telemetry components functional. */
 
 :root {
@@ -75,7 +75,7 @@ a:hover { color: var(--acid); }
 .hero-visual { position: relative; width: min(100%, 1140px); aspect-ratio: 2 / 1; margin: 8px auto 0; }
 #voxelLogo { display: block; width: 100%; height: 100%; filter: drop-shadow(0 18px 22px rgba(0, 0, 0, .85)) drop-shadow(0 0 26px rgba(126, 218, 34, .10)); }
 .hero-visual.no-gl #voxelLogo { display: none; }
-.hero-visual.no-gl::after { content: "CRADLE"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 900 clamp(50px, 9vw, 130px)/1 Georgia, serif; letter-spacing: .04em; color: var(--acid); text-shadow: 0 4px 0 #102600; }
+.hero-visual.no-gl::after { content: "Pizca"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 900 clamp(50px, 9vw, 130px)/1 Georgia, serif; letter-spacing: .04em; color: var(--acid); text-shadow: 0 4px 0 #102600; }
 .hero-info { display: grid; grid-template-columns: 1.06fr .94fr; gap: 48px; align-items: start; padding: 0; margin-top: 20px; }
 .hero h1 { margin: 0; max-width: 640px; font: 400 clamp(28px, 3.25vw, 45px)/1.07 var(--serif); letter-spacing: -.02em; color: var(--bone); }
 .hero h1 .accent { color: var(--acid); }
@@ -269,7 +269,7 @@ tr.row-new { animation: rowFlash 1.6s ease-out 1; }
   .footer { flex-direction: column; }
 }
 
-/* Reports CTI and Security policy — same CRADLE shell and reading rhythm */
+/* Reports CTI and Security policy — same Pizca shell and reading rhythm */
 .rp-hero { padding-top: 30px; max-width: 820px; }
 .rp-hero h1, .policy-wrap .hero h1 { margin: 8px 0 14px; color: var(--bone); font: 400 clamp(30px, 3.5vw, 44px)/1.1 var(--serif); letter-spacing: -.02em; }
 .rp-hero .sub { max-width: 700px; color: var(--ash); font: 15px/1.65 var(--serif); }

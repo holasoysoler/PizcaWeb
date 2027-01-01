@@ -3,18 +3,18 @@
 
   var I18N = {
     es: {
-      pageTitle: 'Política de seguridad · CRADLE',
+      pageTitle: 'Política de seguridad · Pizca',
       skipLink: 'Saltar al contenido',
-      navHome: 'CRADLE', navTelemetry: 'El abismo', navReports: 'Informes',
+      navHome: 'Pizca', navTelemetry: 'El abismo', navReports: 'Informes',
       kicker: 'SECURITY.TXT · DIVULGACIÓN COORDINADA · HONEYPOT ACTIVO',
       title: 'Política de seguridad y aviso de honeypot',
       sub: 'Qué forma parte de la trampa a propósito y qué puedes reportarnos como una vulnerabilidad real en <strong>pizca.me</strong>.',
       langAria: 'Cambiar a inglés', langTitle: 'Switch to English'
     },
     en: {
-      pageTitle: 'Security Policy · CRADLE',
+      pageTitle: 'Security Policy · Pizca',
       skipLink: 'Skip to content',
-      navHome: 'CRADLE', navTelemetry: 'The abyss', navReports: 'Reports',
+      navHome: 'Pizca', navTelemetry: 'The abyss', navReports: 'Reports',
       kicker: 'SECURITY.TXT · COORDINATED DISCLOSURE · ACTIVE HONEYPOT',
       title: 'Security Policy & Honeypot Notice',
       sub: 'What is deliberately part of the trap, and what you can report to us as a real vulnerability on <strong>pizca.me</strong>.',

@@ -19,7 +19,7 @@ La portada muestra **telemetría real** de los señuelos. Recién desplegada emp
 ## Honeypot Trapman en subdominios (`*.pizca.me`)
 
 La web integra el honeypot [Trapman](https://github.com/colombo-77/Trapman) (v1.0.5, Apache-2.0) como
-capa de maze para agentes: una empresa ficticia (`Cradle Freight` por defecto) cuyos servicios viven en
+capa de maze para agentes: una empresa ficticia (`Pizca Freight` por defecto) cuyos servicios viven en
 subdominios salvajes (`api.pizca.me`, `metrics.pizca.me`, `netbox.pizca.me`, ...) y en hosts revelados
 por pistas (`<rol>-<entorno>-<nonce>.pizca.me`).
 
@@ -41,13 +41,32 @@ por pistas (`<rol>-<entorno>-<nonce>.pizca.me`).
   (DNS ya en `vercel-dns.com` para el certificado salvaje). Sin ese dominio los enlaces a submazos darían
   `DEPLOYMENT_NOT_FOUND`.
 - **Configuración opcional** (variables de entorno, ninguna obligatoria): `TRAP_SECRET`, `TRAP_DOMAIN`,
-  `TRAP_COMPANY`, `TRAP_PROFILE` (`freight` por defecto), `TRAP_TOKEN_PREFIX` (`crd`), `TRAP_EPOCH`
+  `TRAP_COMPANY` (`Pizca Freight`), `TRAP_PROFILE` (`freight` por defecto), `TRAP_TOKEN_PREFIX` (`pzk`), `TRAP_EPOCH`
   (`2027-01-01`), `TRAP_COMPACT`, `TRAP_LANGUAGE`, `TRAP_RATE`, `TRAP_BURST`, `TRAP_DELAY_MS`.
   Cambiar el secreto o el prefijo de token cambia el maze y las pistas ya repartidas.
 - **Local**: `npm run dev` y `curl -H 'Host: api.pizca.me' http://127.0.0.1:4173/openapi.json`; los
   enlaces del portal apuntan a `http://<host>.pizca.me:<puerto>`.
 - **Licencia**: el código vendorizado conserva `lib/trapman/LICENSE` y `lib/trapman/NOTICE`; los cambios
   respecto a upstream están declarados en `lib/trapman/VENDOR.md`.
+
+### Panel del maze (`/dashboard.html`)
+
+El dashboard de Trapman está integrado como página privada de la web (`/dashboard.html`) con la misma
+estética y topbar de Pizca, y una API admin propia (`/api/trapman-dashboard`) protegida con
+`HONEYPOT_ADMIN_TOKEN` por `Authorization: Bearer` o `x-honeypot-token` (el token de la página se guarda
+solo en `sessionStorage`; misma pauta que «Acceso administrador» en informes). Ofrece las mismas vistas
+que el dashboard original: totales, sesiones y detalle (diagnóstico, ruta, peticiones), mapa de red SVG,
+redes de origen, técnicas, cebos, puzzles, debilidades y clientes, además de crear un «nuevo run».
+
+- **Datos**: cada petición al maze se persiste en Redis (`hp:tm_events`, anillo de los últimos 1.500
+  registros) y se recalcula `Telemetry` al vuelo para servir la vista; caché de 4,5 s por instancia y
+  refresco del cliente cada 5 s. Sin registros aún, el panel explica que no hay visitantes.
+- **Privacidad**: antes de guardar se elimina `said` (campos de formularios), se sustituye la IP real por
+  la enmascarada (`a.b.c.x`) y se enmascaran las IPs de `trace.via`; solo se añade país/ASN de las
+  cabeceras de Vercel para la tabla de redes. El panel es admin-only y `noindex,nofollow`.
+- **Sin estado de adaptación**: `TRAP_ADAPT` y `TRAP_FIREWALL` aparecen desactivados (no hay log
+  compartido en serverless); el resto del dashboard sí refleja los datos reales del maze.
+- **Enlace**: accesible desde el pie de la landing y la navegación de informes (`Panel`).
 
 ## Señuelos y seguridad (sin "hack back")
 
