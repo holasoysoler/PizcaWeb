@@ -37,7 +37,7 @@ test('all four pages keep CSP (external scripts only) and carry the CRT Night At
   for (const id of ['atlasScreen', 'atlasBraille', 'atlasOrigins', 'atlasHudCenter', 'atlasTimecode', 'atlasCmd', 'atlasDegauss', 'atlasHelp', 'atlasTicker']) {
     assert.ok(index.includes(`id="${id}"`), `index.html has #${id}`);
   }
-  assert.ok(index.includes('/assets/js/atlas-map.js?v=1'));
+  assert.ok(index.includes('/assets/js/atlas-map.js?v=2'));
   assert.ok(!index.includes('voxelLogo'), 'voxel emblem removed from live site');
   assert.ok(!fs.existsSync(path.join(ROOT, 'assets/js/voxel-logo.js')), 'obsolete voxel script removed');
 });
