@@ -27,12 +27,12 @@
   <link rel="me" href="https://www.linkedin.com/in/pablo-soler-540a4931/">
   <link rel="preload" href="/assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/JetBrainsMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/ledger.css?v=13">
-  <link rel="stylesheet" href="/assets/css/cradle.css?v=5">
-  <script src="/assets/js/voxel-grid.js?v=1" defer></script>
-  <script src="/assets/js/voxel-logo.js?v=2" defer></script>
+  <link rel="stylesheet" href="/assets/css/ledger.css?v=14">
+  <link rel="stylesheet" href="/assets/css/cradle.css?v=6">
+  <link rel="stylesheet" href="/assets/css/atlas.css?v=1">
   <script src="/assets/js/ledger.js?v=12" defer></script>
   <script src="/assets/js/ledger-drilldown.js?v=3" defer></script>
+  <script src="/assets/js/atlas-map.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip" href="#mainContent" data-i18n="skipLink">Saltar al contenido</a>
@@ -68,29 +68,63 @@
           <p class="kicker" data-i18n="heroKicker">ARCHIVO PROHIBIDO · VOL. XXVI · OBSERVATORIO DEFENSIVO</p>
           <span class="kicker-meta" data-i18n="heroKickerMeta">Pizca 001</span>
         </div>
-        <div class="hero-visual poster" id="poster">
-          <canvas id="voxelLogo" role="img" aria-label="Pizca, emblema death metal convertido en voxeles de metal verde">Tu navegador no soporta canvas.</canvas>
-        </div>
-        <div class="hero-info">
-          <h1 id="heroTitle">
-            <span data-i18n="heroTitleLead">Un abismo para</span>
-            <span class="accent" data-i18n="heroTitleAccent">agentes hambrientos.</span>
-          </h1>
-          <div class="hero-side">
-            <p class="hero-sub" data-i18n="heroSub">Trampas reales, señuelos inertes y una crónica que nunca deja de crecer. Observamos a cada agente autónomo mientras se acerca, cae en la red y deja su rastro escrito.</p>
-            <div class="hero-ctas">
-              <a class="hero-cta-primary" href="#analyticsBlock" data-i18n="ctaExplore">Entrar en el abismo</a>
-              <a class="hero-cta-link" href="/reports.html" data-i18n="ctaReports">Abrir el grimorio →</a>
+        <div class="atlas-crt">
+          <div class="atlas-bezel">
+            <div id="atlasScreen">
+              <div id="atlasMapWrap"><div id="atlasBraille" role="img" aria-label="Mapa braille del mundo con los orígenes en vivo de las sondas"></div></div>
+              <div class="atlas-scrim" aria-hidden="true"></div>
+              <div class="atlas-osd" aria-hidden="true">
+                <div><span class="rec">● REC</span> &nbsp; SP &nbsp; TRACKING: AUTO &nbsp; TLP:CLEAR</div>
+                <div class="atlas-osd-r"><span id="atlasTimecode">TC 00:00:00:00</span><br>CH 01 · ATLAS</div>
+              </div>
+              <div class="atlas-win" aria-hidden="true">
+                <div class="atlas-win-head"><span>origins · plugin</span><span>live</span></div>
+                <div class="atlas-win-body" id="atlasOrigins"></div>
+              </div>
+              <div class="atlas-hud" aria-hidden="true">
+                <div id="atlasHudCenter">center: 24.0, -8.0</div>
+                <div id="atlasHudZoom">zoom: 1.05</div>
+                <b id="atlasHudProbes">probes: 0 · sources: 0</b>
+                <div>speed: idle · lua: 0.4 ms</div>
+              </div>
+              <div class="atlas-compass" aria-hidden="true">╱│╲</div>
+              <div class="atlas-scale" aria-hidden="true"><span id="atlasScale">5.000 km</span><i></i></div>
+
+              <div class="atlas-copy">
+                <h1 id="heroTitle">
+                  <span data-i18n="heroTitleLead">Un abismo para</span>
+                  <span class="accent" data-i18n="heroTitleAccent">agentes hambrientos.</span>
+                </h1>
+                <p class="hero-sub" data-i18n="heroSub">Trampas reales, señuelos inertes y una crónica que nunca deja de crecer. Observamos a cada agente autónomo mientras se acerca, cae en la red y deja su rastro escrito.</p>
+                <div class="hero-ctas">
+                  <a class="hero-cta-primary" href="#analyticsBlock" data-i18n="ctaExplore">Entrar en el abismo</a>
+                  <a class="hero-cta-link" href="/reports.html" data-i18n="ctaReports">Abrir el grimorio →</a>
+                </div>
+                <div class="sync-line">
+                  <span class="sync-dot" id="syncDot" aria-hidden="true"></span>
+                  <span id="syncStatus">Conectando con la telemetría en vivo…</span>
+                </div>
+              </div>
+
+              <div class="atlas-cmdbar">
+                <span class="prompt" aria-hidden="true">:</span>
+                <input type="text" id="atlasCmd" placeholder="map · traps · captures · reports · dashboard · 3 · ?" autocomplete="off" spellcheck="false" aria-label="Comando del atlas">
+                <span class="atlas-keys" aria-hidden="true"><span><kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd> pan</span><span><kbd>a</kbd>/<kbd>z</kbd> zoom</span><span><kbd>3</kbd> 3D</span><span><kbd>?</kbd> help</span></span>
+              </div>
+              <div class="atlas-ticker" aria-hidden="true"><span id="atlasTicker"></span></div>
             </div>
-            <div class="sync-line">
-              <span class="sync-dot" id="syncDot" aria-hidden="true"></span>
-              <span id="syncStatus">Conectando con la telemetría en vivo…</span>
+          </div>
+          <div class="atlas-controls">
+            <div class="atlas-channels">
+              <a class="atlas-ch on" href="#telemetry"><b>CH01</b>ATLAS</a>
+              <a class="atlas-ch" href="#traps"><b>CH02</b>SEÑUELOS</a>
+              <a class="atlas-ch" href="#captures"><b>CH03</b>CAPTURAS</a>
+              <a class="atlas-ch" href="/reports.html"><b>CH04</b>INFORMES</a>
+              <a class="atlas-ch" href="/dashboard.html"><b>CH05</b>PANEL</a>
             </div>
-            <pre class="ascii-note" aria-hidden="true">+--[ CUSTODIA ACTIVA ]------------------------+
-| 03 lures / registro 24h                   |
-|  /\  /\  /\   el abismo recuerda          |
-| /  \/  \/  \  cada huella ajena          |
-+-------------------------------------------+</pre>
+            <div class="atlas-knobs">
+              <button type="button" class="atlas-knob" id="atlasDegauss" title="Desmagnetizar CRT" aria-label="Desmagnetizar pantalla">DE<br>GAUSS</button>
+            </div>
           </div>
         </div>
         <div class="hero-stats" role="group" aria-label="Resumen del sensor">
@@ -310,6 +344,25 @@
       </footer>
     </div>
   </main>
+
+  <div id="atlasHelp" class="atlas-help" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Ayuda de controles del atlas">
+    <div class="atlas-win">
+      <div class="atlas-win-head"><span>help · ttymap keys</span><button type="button" class="atlas-help-close" id="atlasHelpClose" aria-label="Cerrar ayuda">ESC</button></div>
+      <pre>
+<b>h j k l</b>  mover el mapa / desplazar orígenes
+<b>a / z</b>    acercar / alejar
+<b>3</b>        inclinar el mapa (vista 3D)
+<b>:</b>        foco en la barra de comandos
+<b>?</b>        esta ayuda
+
+Comandos: <b>map</b>, <b>traps</b>, <b>captures</b>,
+<b>reports</b>, <b>dashboard</b>, <b>reset</b>, <b>help</b>
+
+Un script o un agente puede conducir este mapa:
+aquí precisamente es donde empieza la trampa.
+      </pre>
+    </div>
+  </div>
 
   <dialog id="ledgerModal" class="ledger-modal" aria-labelledby="ledgerModalTitle">
     <div class="lm-head">

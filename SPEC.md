@@ -23,30 +23,36 @@ bilingual security policy. Read this before changing layout, copy or tokens.
 
 | Page | HTML | JS (defer, external only) | CSS |
 |---|---|---|---|
-| Landing / ledger | `index.html` | `voxel-grid.js`, `voxel-logo.js`, `ledger.js`, `ledger-drilldown.js` | `ledger.css`, `cradle.css` |
-| CTI reports | `reports.html` | `reports.js` | `ledger.css`, `reports.css`, `cradle.css` |
-| Security policy | `security.html` | `security.js` | `ledger.css`, `security.css`, `cradle.css` |
-| Trapman admin panel | `dashboard.html` | `trapman-map.js`, `trapman.js` | `ledger.css`, `cradle.css`, `trapman.css` |
+| Landing / ledger | `index.html` | `atlas-map.js`, `ledger.js`, `ledger-drilldown.js` | `ledger.css`, `cradle.css`, `atlas.css` |
+| CTI reports | `reports.html` | `reports.js` | `ledger.css`, `reports.css`, `cradle.css`, `atlas.css` |
+| Security policy | `security.html` | `security.js` | `ledger.css`, `security.css`, `cradle.css`, `atlas.css` |
+| Trapman admin panel | `dashboard.html` | `trapman-map.js`, `trapman.js` | `ledger.css`, `cradle.css`, `trapman.css`, `atlas.css` |
 
 CSP (`vercel.json`) enforces `script-src 'self'`: **never add inline `<script>` blocks** and never
-rely on inline event handlers; live index visuals use external `voxel-grid.js` + `voxel-logo.js` and
-`cradle.css` layered after `ledger.css`. External assets use `?v=` cache busting; bump versions when editing CSS/JS.
+rely on inline event handlers; live index visuals use external `atlas-map.js` and `atlas.css` layered
+after `ledger.css` / `cradle.css`. External assets use `?v=` cache busting; bump versions when editing CSS/JS.
 
 ## 3. Layout and tokens
 
-- Tokens live in `assets/css/cradle.css` overriding `ledger.css`: `--bg #070707`, `--raise #0d0c0b`,
-  `--raise-2 #14110e`, `--rule #2b251f`, `--rule-strong #463a2b`, `--ink #e9e0cc`, `--soft #c3b9a5`,
-  `--muted #948a78`, `--sage #b7ff2e` (acid), `--amber #dda44a`, `--coral #ff3346`, `--blood #c4202c`.
-  Fonts: JetBrains Mono (labels, numbers, code, meta) + Georgia/serif (prose & display headings).
-  Wrap `--wrap: 1360px` with `38px` gutters (`17px` at `≤720px`). Body has a subtle fixed grain overlay.
-- Topbar: `62px` sticky on desktop, static and wrapped on `≤720px`. Brand `Pizca // 001` / `GRIMOIRE EDITION`.
+- Visual identity: **CRT Night Atlas** — ttymap-inspired braille cartography fused with a 90s/00s CRT
+  surveillance deck. Final tokens live in `assets/css/atlas.css` (loaded last over `cradle.css` and
+  `ledger.css`): `--bg #050a18`, `--raise #08122a`, `--raise-2 #0d1a38`, `--rule #203058`,
+  `--rule-strong #32477a`, `--ink #e6ebf5`, `--soft #aab4c8`, `--muted #7c8cb4`, `--sage #8df096`
+  (braille land), `--sea #7f9cff`, `--cyan #5ad7ff`, `--gold #f4d35e`, `--amber #ffb000` (CRT OSD),
+  `--coral #ff8e72`. JetBrains Mono throughout; body scanlines + phosphor vignette, reduced-motion safe.
+  Wrap `--wrap: 1360px` with `32px` gutters (`16px` at `≤640px`).
+- Topbar: `62px` sticky on desktop, static and wrapped on `≤720px`. Brand `⠿ Pizca // 001` / `GRIMOIRE EDITION`.
   Nav links: El abismo (`#telemetry`), Grimorio (`#captures`), Señuelos (`#traps`), Informes (`/reports.html`).
   Touch targets: nav links `≥40px` high on mobile, `EN` button `≥38px`.
-- Hero (`#telemetry`): `ARCHIVO PROHIBIDO · VOL. XXVI · OBSERVATORIO DEFENSIVO` kicker, `#voxelLogo`
-  canvas inside `.hero-visual.poster` (aspect 2:1), then `.hero-info` two-col block (H1 left; sub, CTAs,
-  live sync line and ASCII custody note right), then the 3 native `<button class="hero-stat">` live stats
-  rendered as a full-width strip. The old pixel bear (`pixel-bear.js/css`) and halftone world map
-  (`dot-map.js`) were removed. Below `1050px` hero info stacks; below `720px` stats stack.
+- Hero (`#telemetry`): `ARCHIVO PROHIBIDO · VOL. XXVI · OBSERVATORIO DEFENSIVO` kicker, then `.atlas-crt`
+  chassis with curved `.atlas-bezel` and `#atlasScreen` CRT: full-width two-layer braille world map
+  (`#atlasBraille`: sea blue, land green, white coast, gold origin blips + country labels from
+  `/api/public-feed` `countryStats`), cyan `origins · plugin` window, top-right ttymap HUD, amber
+  `● REC` + ticking `TC` OSD, compass + scale bar, left `.atlas-copy` (H1, sub, CTAs, sync line),
+  `:` command bar and bottom ticker. Channel strip (`CH01..CH05`) + `DEGAUSS` knob below the screen,
+  then the 3 native `<button class="hero-stat">` live stats. Keyboard: `h j k l` pan, `a/z` zoom,
+  `3` tilt, `:` command focus, `?` help; commands `map`, `traps`, `captures`, `reports`, `dashboard`,
+  `reset`, `help`. Below `960px` HUD hides; below `640px` copy and stats stack.
 - Trap strip: `.trap-strip` CSS grid (`7` cols desktop, `4` at `≤1120px`, `2` at `≤720px`) using
   `gap: 1px` hairlines on `--rule` background (no `nth-child` border hacks). Last odd chip spans full
   width (`grid-column: 1 / -1`) without extra right border. Chips are native `<button class="trap-chip">`
@@ -62,13 +68,11 @@ rely on inline event handlers; live index visuals use external `voxel-grid.js` +
     is the raw matrix; `heatmap` is normalized `0–100` of peak). Never print the normalized number alone.
   - A `<details>` table (`#heatDataTable`) with exact counts per day × hour and dynamic peak summary in
     `#heatmap` `aria-label`. Sub-caption explains the relative scale.
-- **Voxel emblem** (`#voxelLogo`, `voxel-logo.js`, `voxel-grid.js`): 80×40 grid (1.160 occupied cells)
-  rasterized offline from the Pizca death-metal SVG alpha bounds into a compact base64 bitmask.
-  WebGL fragment shader draws each cell as a beveled metallic green voxel: deep green shadows, acid/white
-  highlights, coherent liquid-metal reflection bands flowing across the emblem and a diagonal glint that
-  sweeps every ~12 s. Its palette uses the same obsidian→acid→bone green ramp as the heatmap cells. Cursor shifts the light direction. Canvas is transparent over the page background;
-  compositing/alpha stays internal. `prefers-reduced-motion` freezes time and disables CSS animations.
-  No runtime external fetches and no inline scripts (CSP `script-src 'self'`). No pixel-bear or world map.
+- **Braille atlas** (`#atlasBraille`, `atlas-map.js`): coarse continent polygons rasterized into a
+  2×4-dot braille grid (`cols=150, rows=33`), layered as `.bm-sea` (blue), `.bm-land` (green),
+  `.bm-coast` (white) and `.bm-mark` (gold) `<pre>` elements plus country labels. Origins come from
+  `/api/public-feed` `countryStats` mapped to approximate country centroids; no new personal data.
+  Refreshes every 15 s alongside the ledger. No demo data, no external fetches, no inline scripts.
 - **Main chart** (`#mainChart`): acid `#b7ff2e` = ARTEX (bottom segment), olive `#66724f` = other probes (top
   segment; swatch `.sw-grey` matches bar fill), blood/red `#ff3346` dot = canaries. Supports hover, click/tap to pin a
   tooltip (click outside or `Escape` clears) and keyboard (`tabindex="0"`, `ArrowLeft/Right/Home/End`,
