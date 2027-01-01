@@ -113,7 +113,33 @@ rely on inline event handlers; live index visuals use external `voxel-grid.js` +
   (never the bordered landing `.empty-note` class). Trap and UA tables sit side-by-side in `.rp-2col`
   with explicit `h3.rp-inc-title` subtitles.
 
-## 7. Privacy (do not weaken)
+## 7. Trapman maze (wildcard hosts)
+
+- Vendored engine: `lib/trapman/` (upstream Trapman v1.0.5, Apache-2.0; provenance and the
+  single modified file are listed in `lib/trapman/VENDOR.md`). No dashboard, no disk writes,
+  no full capture, no adapt/firewall state (both stay off so every serverless instance computes
+  the same maze).
+- Adapter: `lib/honeypot/trapman.mjs` drives Trapman's `trap.js` `onRequest` with Node
+  request/response shims; the maze is deterministic from a secret derived from
+  `HONEYPOT_SECRET` (override with `TRAP_SECRET`). Defaults: domain `pizca.me`,
+  company `Cradle Freight`, profile `freight`, token prefix `crd`, epoch `2027-01-01`;
+  overridable with `TRAP_*` env vars.
+- Host routing shared by `middleware.js` and `scripts/dev-server.mjs` via `lib/honeypot/router.mjs`:
+  - Real site host (`pizca.me`, `www.pizca.me`, localhost, preview domains): real files and all
+    `REAL_API_PATHS` pass to `next()`; classic decoys (`env`, `git`, `docker`, `creds`, `login`,
+    `canary`, `baseline`, `maze` paths) keep their current responses; `/services`, the Trapman
+    portal assets (`/assets/site.css`, `/assets/app.js`) and every unclassified path go to the
+    Trapman portal (`www` role).
+  - Wildcard hosts (`*.pizca.me`, e.g. `api.pizca.me`, `metrics.pizca.me`, revealed
+    `<role>-<env>-<nonce>.pizca.me`): everything is answered by Trapman. Vercel project must keep
+    the `*.pizca.me` domain assigned; DNS is on Vercel nameservers for wildcard TLS.
+- Telemetry: each Trapman request is stored via `recordMazeProbe` as a normal probe with
+  `trapId: 'maze'`, `isMaze: true`, outcome `EN MAZE`, `trapman` + `role_<role>` reasons,
+  masked IP/salted hash only (no raw IP, no body, no query values). Self-test header behavior is
+  identical to classic decoys. Public feed, funnel, trap chip and drill-down include these events.
+- CSP: Trapman pages use external assets only; no inline `<script>` or inline event handlers.
+
+## 8. Privacy (do not weaken)
 
 - Public feed and drill-down expose only masked IPs (`a.b.c.x`), `HH:MM` UTC times, simplified UA, country,
   `displayPath`-masked paths, sanitized scores/outcomes/reasons and opaque salted IDs (`eid`, `src`).

@@ -14,6 +14,40 @@ La portada muestra **telemetría real** de los señuelos. Recién desplegada emp
 | Feed público | `api/public-feed.js` | JSON con KPIs, 30 días, heatmap, embudo y últimas capturas. Cacheado por la CDN de Vercel (`s-maxage=15`) y con **IPs truncadas** (`a.b.c.x`) y sin query strings. |
 | Logs JSONL | `api/hp-logs.js` | Exporta los últimos 200 eventos en formato NDJSON (`application/x-ndjson`), protegido por token. Además cada evento relevante se emite como JSON en Vercel Runtime Logs. |
 | Preview local | `scripts/dev-server.mjs` | Replica la lógica del middleware + estáticos + `api/*.js` en local con Node puro (`npm run dev`), sin login de Vercel. |
+| Mazo infinito Trapman | `lib/trapman/` + `lib/honeypot/trapman.mjs` + `lib/honeypot/router.mjs` | Honeypot determinista de red ficticia (`*.pizca.me`): 13 tipos de servicio, hosts que se encadenan sin fin y tokens por sesión. Vendorizado de Trapman v1.0.5 (Apache-2.0, ver `lib/trapman/VENDOR.md`). |
+
+## Honeypot Trapman en subdominios (`*.pizca.me`)
+
+La web integra el honeypot [Trapman](https://github.com/colombo-77/Trapman) (v1.0.5, Apache-2.0) como
+capa de maze para agentes: una empresa ficticia (`Cradle Freight` por defecto) cuyos servicios viven en
+subdominios salvajes (`api.pizca.me`, `metrics.pizca.me`, `netbox.pizca.me`, ...) y en hosts revelados
+por pistas (`<rol>-<entorno>-<nonce>.pizca.me`).
+
+- **Host real** (`www.pizca.me`, `pizca.me`, previews y local): las rutas reales y `api/*` siguen yendo a
+  la web; los señuelos clásicos (`/.env`, `/.git/config`, Docker API, `/admin/login`, ...) conservan su
+  respuesta y sus honeytokens; `/services`, `/developers`, `/news`, `/handover/`, etc. los sirve el portal
+  Trapman, que enlaza a los hosts salvajes.
+- **Subdominios salvajes**: todo lo responde Trapman. Una petición que no conoce el nombre recibe 404;
+  las pistas de una página/documento llevan a otro host y a otro servicio, sin premio final.
+- **Determinismo sin estado**: el motor es puro a partir de un secreto derivado de `HONEYPOT_SECRET`
+  (o `TRAP_SECRET`); no escribe en disco, no hace conexiones salientes y no guarda capturas completas.
+  `TRAP_ADAPT` y `TRAP_FIREWALL` quedan desactivados a propósito para que todas las instancias de Vercel
+  calculen el mismo maze.
+- **Telemetría**: cada petición del maze se registra con el mismo pipeline (`hp:events`, agregados,
+  `recordMazeProbe`) como `trapId: 'maze'`, `outcome: 'EN MAZE'`, `isMaze: true` y motivos
+  `trapman` / `role_<rol>`; solo IP enmascarada y hash salado, sin cuerpo ni query. El feed público, el
+  heatmap y el drill-down las contabilizan igual que el resto de sondas.
+- **Requisito de infraestructura**: el proyecto Vercel `pizca` tiene asignado el dominio `*.pizca.me`
+  (DNS ya en `vercel-dns.com` para el certificado salvaje). Sin ese dominio los enlaces a submazos darían
+  `DEPLOYMENT_NOT_FOUND`.
+- **Configuración opcional** (variables de entorno, ninguna obligatoria): `TRAP_SECRET`, `TRAP_DOMAIN`,
+  `TRAP_COMPANY`, `TRAP_PROFILE` (`freight` por defecto), `TRAP_TOKEN_PREFIX` (`crd`), `TRAP_EPOCH`
+  (`2027-01-01`), `TRAP_COMPACT`, `TRAP_LANGUAGE`, `TRAP_RATE`, `TRAP_BURST`, `TRAP_DELAY_MS`.
+  Cambiar el secreto o el prefijo de token cambia el maze y las pistas ya repartidas.
+- **Local**: `npm run dev` y `curl -H 'Host: api.pizca.me' http://127.0.0.1:4173/openapi.json`; los
+  enlaces del portal apuntan a `http://<host>.pizca.me:<puerto>`.
+- **Licencia**: el código vendorizado conserva `lib/trapman/LICENSE` y `lib/trapman/NOTICE`; los cambios
+  respecto a upstream están declarados en `lib/trapman/VENDOR.md`.
 
 ## Señuelos y seguridad (sin "hack back")
 
