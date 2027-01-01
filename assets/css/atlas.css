@@ -148,8 +148,8 @@ a:hover { color: var(--land, var(--sage)); }
 /* ttymap plugin window */
 .atlas-win { position: absolute; top: 34px; left: 18px; z-index: 14; width: min(226px, 36%); background: #07102acc; border: 1px solid var(--cyan); box-shadow: 0 8px 28px #0007; backdrop-filter: blur(3px); }
 .atlas-win-head { display: flex; justify-content: space-between; padding: 5px 9px; border-bottom: 1px solid rgba(90, 215, 255, .35); color: var(--cyan); font-size: 9px; letter-spacing: .08em; }
-.atlas-win-body { padding: 6px 9px; }
-.ao-row { display: flex; justify-content: space-between; gap: 10px; white-space: nowrap; font-size: 10px; }
+.atlas-win-body { padding: 4px 9px; }
+.ao-row { display: flex; justify-content: space-between; gap: 10px; white-space: nowrap; font-size: 10px; line-height: 1.35; }
 .ao-k { color: var(--coral); } .ao-v { color: var(--cyan); }
 .ao-row.hot .ao-k { color: var(--gold); }
 .atlas-hud { position: absolute; top: 34px; right: 18px; z-index: 14; text-align: right; font-size: 9.5px; line-height: 1.7; color: var(--soft); text-shadow: 0 0 4px #050a18; }
@@ -161,7 +161,7 @@ a:hover { color: var(--land, var(--sage)); }
 .atlas-scale i { display: block; width: 68px; height: 6px; border: 1px solid var(--soft); border-top: 0; }
 
 /* Hero copy over the map */
-.atlas-copy { position: absolute; left: 20px; bottom: 82px; z-index: 15; max-width: 520px; }
+.atlas-copy { position: absolute; left: 20px; bottom: 66px; z-index: 15; max-width: 520px; }
 .atlas-copy h1 { font: 400 clamp(28px, 3.4vw, 48px)/1.05 var(--mono); letter-spacing: -.03em; margin: 0 0 10px; max-width: none; color: var(--ink); text-shadow: 0 0 22px #050a18; }
 .atlas-copy h1 .accent { color: var(--sage); }
 .atlas-copy .hero-sub { max-width: 46ch; margin: 0 0 14px; color: var(--soft); font: 12px/1.6 var(--mono); text-shadow: 0 0 8px #050a18; }

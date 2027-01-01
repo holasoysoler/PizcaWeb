@@ -160,7 +160,7 @@
     draw();
     var rows = document.getElementById('atlasOrigins');
     if (rows) {
-      rows.innerHTML = blips.slice(0, 5).map(function (b, i) {
+      rows.innerHTML = blips.slice(0, 4).map(function (b, i) {
         return '<div class="ao-row' + (i < 3 ? ' hot' : '') + '"><span class="ao-k">◈ ' + esc(b.code) + '</span><span class="ao-v">' + b.n + ' hits</span></div>';
       }).join('') || '<div class="ao-row"><span class="ao-k">sin orígenes aún</span></div>';
     }
