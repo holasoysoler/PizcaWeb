@@ -1,0 +1,561 @@
+{
+  "meta": {
+    "title": "Informe CTI — Honeypot pizca.me",
+    "generatedAt": "2027-01-01T15:55:39.875Z",
+    "from": "2026-12-25T15:55:39.875Z",
+    "to": "2027-01-01T15:55:39.875Z",
+    "windowHours": 168,
+    "tlp": "TLP:CLEAR",
+    "source": "pizca.me honeypot",
+    "lang": "es",
+    "excludeSelfTest": true,
+    "selfTestsExcluded": 161,
+    "windowTotalEvents": 270,
+    "access": "full"
+  },
+  "summary": {
+    "probes": 109,
+    "uniqueSources": 27,
+    "artexProbes": 1,
+    "artexPct": 0.9,
+    "highScoreSources": 1,
+    "canaryHits": 1,
+    "uniqueCountries": 11,
+    "countriesList": [
+      "US",
+      "DE",
+      "FI",
+      "LT",
+      "BE",
+      "IN",
+      "SE",
+      "UA",
+      "CA",
+      "PK",
+      "SG"
+    ],
+    "tarpitMinutes": 0,
+    "mazeEvents": 0,
+    "secretHits": 21
+  },
+  "insights": [
+    "Se registraron 109 capturas desde 27 fuentes únicas; 1 (0.9 %) encajan con perfil ARTEX y 1 fuentes alcanzaron score >= 60.",
+    "El señuelo más golpeado fue other (69 impactos, 63.3 %), mientras la familia de cliente dominante fue \"browser\" (98 sondas).",
+    "Reúso confirmado de honeytokens: 1 callbacks/reintentos (indicio de que credenciales falsas fueron extraídas y usadas fuera de contexto).",
+    "API Docker simulada: 4 peticiones contra endpoints Docker (0 fuentes con nombre de contenedor artex-poc/zz_artex); 0 eventos desviados a maze y 0 min de tarpit acumulado."
+  ],
+  "traps": [
+    {
+      "trapId": "other",
+      "label": "other",
+      "count": 69,
+      "share": 63.3
+    },
+    {
+      "trapId": "git",
+      "label": "/.git/*",
+      "count": 18,
+      "share": 16.5
+    },
+    {
+      "trapId": "login",
+      "label": "login",
+      "count": 9,
+      "share": 8.3
+    },
+    {
+      "trapId": "creds",
+      "label": "credentials.json",
+      "count": 5,
+      "share": 4.6
+    },
+    {
+      "trapId": "docker",
+      "label": "Docker API",
+      "count": 4,
+      "share": 3.7
+    },
+    {
+      "trapId": "env",
+      "label": "/.env",
+      "count": 3,
+      "share": 2.8
+    },
+    {
+      "trapId": "canary",
+      "label": "canary callback",
+      "count": 1,
+      "share": 0.9
+    }
+  ],
+  "userAgents": [
+    {
+      "uaShort": "browser",
+      "family": "browser",
+      "count": 98,
+      "sources": 24
+    },
+    {
+      "uaShort": "other",
+      "family": "other",
+      "count": 11,
+      "sources": 3
+    }
+  ],
+  "actors": [
+    {
+      "sourceId": "91e6716ecb27",
+      "ipMasked": "104.28.213.x",
+      "country": "",
+      "probes": 1,
+      "firstSeen": "2026-12-28T14:33:22.000Z",
+      "lastSeen": "2026-12-28T14:33:22.000Z",
+      "maxScore": 100,
+      "avgScore": 100,
+      "uas": [
+        "other"
+      ],
+      "uaCount": 1,
+      "rotatedIdentity": false,
+      "canaryHits": 1,
+      "traps": [
+        "canary"
+      ],
+      "flags": [
+        "canary_reuse",
+        "artex_ua"
+      ],
+      "outcomes": {
+        "HONEYTOKEN": 1
+      }
+    },
+    {
+      "sourceId": "eb69263611df",
+      "ipMasked": "192.111.253.x",
+      "country": "US",
+      "probes": 23,
+      "firstSeen": "2026-12-31T00:10:37.335Z",
+      "lastSeen": "2026-12-31T02:51:09.509Z",
+      "maxScore": 10,
+      "avgScore": 6.5,
+      "uas": [
+        "browser"
+      ],
+      "uaCount": 1,
+      "rotatedIdentity": false,
+      "canaryHits": 0,
+      "traps": [
+        "docker",
+        "login",
+        "other"
+      ],
+      "flags": [],
+      "outcomes": {
+        "REGISTRADO": 23
+      }
+    },
+    {
+      "sourceId": "bd1a3f4e9d34",
+      "ipMasked": "62.164.197.x",
+      "country": "DE",
+      "probes": 20,
+      "firstSeen": "2026-12-31T13:06:54.110Z",
+      "lastSeen": "2026-12-31T13:06:55.219Z",
+      "maxScore": 10,
+      "avgScore": 8,
+      "uas": [
+        "browser"
+      ],
+      "uaCount": 1,
+      "rotatedIdentity": false,
+      "canaryHits": 0,
+      "traps": [
+        "docker",
+        "login",
+        "other"
+      ],
+      "flags": [],
+      "outcomes": {
+        "REGISTRADO": 20
+      }
+    },
+    {
+      "sourceId": "e2a81bffc3be",
+      "ipMasked": "37.27.124.x",
+      "country": "FI",
+      "probes": 13,
+      "firstSeen": "2026-12-28T17:16:56.320Z",
+      "lastSeen": "2026-12-28T17:16:58.234Z",
+      "maxScore": 10,
+      "avgScore": 6.9,
+      "uas": [
+        "browser"
+      ],
+      "uaCount": 1,
+      "rotatedIdentity": false,
+      "canaryHits": 0,
+      "traps": [
+        "git"
+      ],
+      "flags": [],
+      "outcomes": {
+        "REGISTRADO": 11,
+        "SEÑUELO": 2
+      }
+    },
+    {
+      "sourceId": "0ba0f2245c44",
+      "ipMasked": "3.41.227.x",
+      "country": "US",
+      "probes": 6,
+      "firstSeen": "2027-01-01T01:02:03.260Z",
+      "lastSeen": "2027-01-01T01:02:07.415Z",
+      "maxScore": 10,
+      "avgScore": 3.3,
+      "uas": [
+        "other"
+      ],
+      "uaCount": 1,
+      "rotatedIdentity": false,
+      "canaryHits": 0,
+      "traps": [
+        "other"
+      ],
+      "flags": [],
+      "outcomes": {
+        "REGISTRADO": 6
+      }
+    },
+    {
+      "sourceId": "b507dff9fd3e",
+      "ipMasked": "2.29.169.x",
+      "country": "FI",
+      "probes": 6,
+      "firstSeen": "2026-12-28T23:01:49.412Z",
+      "lastSeen": "2026-12-28T23:01:52.060Z",
+      "maxScore": 10,
+      "avgScore": 3.3,
+      "uas": [
+        "browser"
+      ],
+      "uaCount": 1,
+      "rotatedIdentity": false,
+      "canaryHits": 0,
+      "traps": [
+        "docker",
+        "other"
+      ],
+      "flags": [],
+      "outcomes": {
+        "REGISTRADO": 6
+      }
+    },
+    {
+      "sourceId": "4054369a2887",
+      "ipMasked": "80.46.141.x",
+      "country": "US",
+      "probes": 5,
+      "firstSeen": "2026-12-29T23:06:13.431Z",
+      "lastSeen": "2026-12-29T23:06:15.871Z",
+      "maxScore": 10,
+      "avgScore": 2,
+      "uas": [
+        "browser"
+      ],
+      "uaCount": 1,
+      "rotatedIdentity": false,
+      "canaryHits": 0,
+      "traps": [
+        "other"
+      ],
+      "flags": [],
+      "outcomes": {
+        "REGISTRADO": 5
+      }
+    },
+    {
+      "sourceId": "cfd8d6c39234",
+      "ipMasked": "88.216.93.x",
+      "country": "LT",
+      "probes": 4,
+      "firstSeen": "2026-12-26T18:28:31.721Z",
+      "lastSeen": "2026-12-28T09:05:52.809Z",
+      "maxScore": 0,
+      "avgScore": 0,
+      "uas": [
+        "other"
+      ],
+      "uaCount": 1,
+      "rotatedIdentity": false,
+      "canaryHits": 0,
+      "traps": [
+        "creds",
+        "other"
+      ],
+      "flags": [],
+      "outcomes": {
+        "SEÑUELO": 2,
+        "REGISTRADO": 2
+      }
+    },
+    {
+      "sourceId": "e5ed09ff5209",
+      "ipMasked": "50.21.182.x",
+      "country": "US",
+      "probes": 4,
+      "firstSeen": "2026-12-28T06:02:05.635Z",
+      "lastSeen": "2026-12-28T06:02:08.828Z",
+      "maxScore": 0,
+      "avgScore": 0,
+      "uas": [
+        "browser"
+      ],
+      "uaCount": 1,
+      "rotatedIdentity": false,
+      "canaryHits": 0,
+      "traps": [
+        "login"
+      ],
+      "flags": [],
+      "outcomes": {
+        "REGISTRADO": 4
+      }
+    },
+    {
+      "sourceId": "3e88e4b8b34f",
+      "ipMasked": "88.198.43.x",
+      "country": "DE",
+      "probes": 3,
+      "firstSeen": "2026-12-26T17:13:25.921Z",
+      "lastSeen": "2026-12-26T17:23:24.967Z",
+      "maxScore": 0,
+      "avgScore": 0,
+      "uas": [
+        "browser"
+      ],
+      "uaCount": 1,
+      "rotatedIdentity": false,
+      "canaryHits": 0,
+      "traps": [
+        "creds"
+      ],
+      "flags": [],
+      "outcomes": {
+        "SEÑUELO": 3
+      }
+    }
+  ],
+  "canaryIncidents": [
+    {
+      "time": "2026-12-28T14:33:22.000Z",
+      "callbackIpMasked": "104.28.213.x",
+      "callbackCountry": "",
+      "uaShort": "other",
+      "path": "canary:36vjhzm2",
+      "detail": "AWS canary alert; ListAttachedUserPolicies leak_source=/.env"
+    }
+  ],
+  "dockerActivity": [
+    {
+      "time": "2026-12-31T13:06:54.956Z",
+      "method": "GET",
+      "path": "/tasks",
+      "score": 10,
+      "ipMasked": "62.164.197.x",
+      "reasons": [
+        "request_burst"
+      ]
+    },
+    {
+      "time": "2026-12-31T13:06:54.860Z",
+      "method": "GET",
+      "path": "/services",
+      "score": 10,
+      "ipMasked": "62.164.197.x",
+      "reasons": [
+        "request_burst"
+      ]
+    },
+    {
+      "time": "2026-12-31T00:10:44.922Z",
+      "method": "GET",
+      "path": "/services",
+      "score": 10,
+      "ipMasked": "192.111.253.x",
+      "reasons": [
+        "request_burst"
+      ]
+    },
+    {
+      "time": "2026-12-28T23:01:52.036Z",
+      "method": "GET",
+      "path": "/services",
+      "score": 10,
+      "ipMasked": "2.29.169.x",
+      "reasons": [
+        "request_burst"
+      ]
+    }
+  ],
+  "infostealer": {
+    "loginAttempts": 0,
+    "loginEvents": 0,
+    "uniqueAccountFps": 0,
+    "stuffingSourceCount": 0,
+    "sprayingPasswordCount": 0,
+    "crossIpCredentialReplayCount": 0,
+    "xmlrpcMulticallRequests": 0,
+    "xmlrpcPackedCredentials": 0,
+    "cookieIssued": 2,
+    "cookieReplays": 0,
+    "awsAssigned": 3,
+    "awsHits": 1,
+    "tokenReuseHits": 0,
+    "headerBodyReuseHits": 0,
+    "topDomains": [],
+    "topReplayPairs": [],
+    "recentSignals": [
+      {
+        "time": "2026-12-28T14:33:22.000Z",
+        "ipMasked": "104.28.213.x",
+        "country": "",
+        "kind": "aws_canary",
+        "domain": ""
+      }
+    ]
+  },
+  "mitre": [
+    {
+      "id": "T1083",
+      "name": "File and Directory Discovery",
+      "tactic": "Discovery",
+      "evidenceCount": 18
+    },
+    {
+      "id": "T1110",
+      "name": "Brute Force",
+      "tactic": "Credential Access",
+      "evidenceCount": 2
+    },
+    {
+      "id": "T1213",
+      "name": "Data from Information Repositories",
+      "tactic": "Collection",
+      "evidenceCount": 18
+    },
+    {
+      "id": "T1552.001",
+      "name": "Unsecured Credentials: Credentials In Files",
+      "tactic": "Credential Access",
+      "evidenceCount": 3
+    },
+    {
+      "id": "T1595.002",
+      "name": "Active Scanning: Vulnerability Scanning",
+      "tactic": "Reconnaissance",
+      "evidenceCount": 109
+    },
+    {
+      "id": "T1610",
+      "name": "Deploy Container",
+      "tactic": "Execution",
+      "evidenceCount": 4
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-12-26",
+      "probes": 7,
+      "artex": 0,
+      "canary": 0
+    },
+    {
+      "date": "2026-12-27",
+      "probes": 6,
+      "artex": 0,
+      "canary": 0
+    },
+    {
+      "date": "2026-12-28",
+      "probes": 29,
+      "artex": 1,
+      "canary": 1
+    },
+    {
+      "date": "2026-12-29",
+      "probes": 6,
+      "artex": 0,
+      "canary": 0
+    },
+    {
+      "date": "2026-12-30",
+      "probes": 2,
+      "artex": 0,
+      "canary": 0
+    },
+    {
+      "date": "2026-12-31",
+      "probes": 46,
+      "artex": 0,
+      "canary": 0
+    },
+    {
+      "date": "2027-01-01",
+      "probes": 13,
+      "artex": 0,
+      "canary": 0
+    }
+  ],
+  "iocs": {
+    "userAgentTags": [
+      "browser",
+      "other"
+    ],
+    "paths": [
+      "/credentials.json",
+      "/ads.txt",
+      "/Login",
+      "/.env",
+      "/.git/config",
+      "/.git/HEAD",
+      "/admin",
+      "/blog",
+      "/dashboard",
+      "/events",
+      "/news",
+      "/orders",
+      "/posts",
+      "/products",
+      "/services"
+    ],
+    "maskedIpRangesDefanged": [
+      "192[.]111[.]253[.]0/24",
+      "62[.]164[.]197[.]0/24",
+      "37[.]27[.]124[.]0/24",
+      "2[.]29[.]169[.]0/24",
+      "3[.]41[.]227[.]0/24",
+      "80[.]46[.]141[.]0/24",
+      "50[.]21[.]182[.]0/24",
+      "88[.]216[.]93[.]0/24",
+      "88[.]198[.]43[.]0/24",
+      "102[.]135[.]10[.]0/24",
+      "104[.]23[.]122[.]0/24",
+      "136[.]70[.]22[.]0/24",
+      "154[.]54[.]102[.]0/24",
+      "188[.]44[.]78[.]0/24",
+      "34[.]0[.]12[.]0/24",
+      "80[.]46[.]137[.]0/24",
+      "91[.]218[.]50[.]0/24",
+      "103[.]203[.]45[.]0/24",
+      "104[.]28[.]213[.]0/24",
+      "143[.]244[.]47[.]0/24",
+      "173[.]249[.]252[.]0/24",
+      "193[.]183[.]89[.]0/24",
+      "34[.]130[.]135[.]0/24",
+      "35[.]247[.]147[.]0/24",
+      "5[.]133[.]217[.]0/24",
+      "89[.]163[.]155[.]0/24"
+    ],
+    "actionableWarning": "Las IPs enmascaradas representan rangos /24 (p. ej. 185[.]210[.]18[.]0/24), NO direcciones individuales, y NO deben usarse como entradas de bloqueo en firewalls: bloquear un rango /24 completo puede bloquear a usuarios legítimos que comparten ese rango. Los valores source_id son identificadores internos de correlación (hash SHA-256 salado con HONEYPOT_SECRET), no IPs bloqueables."
+  }
+}

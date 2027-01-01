@@ -1,44 +1,46 @@
 {
   "meta": {
     "title": "Informe CTI — Honeypot pizca.me",
-    "generatedAt": "2026-12-31T15:30:29.094Z",
-    "from": "2026-12-24T15:30:29.094Z",
-    "to": "2026-12-31T15:30:29.094Z",
+    "generatedAt": "2027-01-01T15:55:39.875Z",
+    "from": "2026-12-25T15:55:39.875Z",
+    "to": "2027-01-01T15:55:39.875Z",
     "windowHours": 168,
     "tlp": "TLP:CLEAR",
     "source": "pizca.me honeypot",
     "lang": "es",
     "excludeSelfTest": true,
     "selfTestsExcluded": 161,
-    "windowTotalEvents": 257,
+    "windowTotalEvents": 270,
     "access": "full"
   },
   "summary": {
-    "probes": 96,
-    "uniqueSources": 22,
+    "probes": 109,
+    "uniqueSources": 27,
     "artexProbes": 1,
-    "artexPct": 1,
+    "artexPct": 0.9,
     "highScoreSources": 1,
     "canaryHits": 1,
-    "uniqueCountries": 9,
+    "uniqueCountries": 11,
     "countriesList": [
       "US",
       "DE",
       "FI",
       "LT",
       "BE",
+      "IN",
       "SE",
       "UA",
+      "CA",
       "PK",
       "SG"
     ],
     "tarpitMinutes": 0,
     "mazeEvents": 0,
-    "secretHits": 18
+    "secretHits": 21
   },
   "insights": [
-    "Se registraron 96 capturas desde 22 fuentes únicas; 1 (1 %) encajan con perfil ARTEX y 1 fuentes alcanzaron score >= 60.",
-    "El señuelo más golpeado fue other (59 impactos, 61.5 %), mientras la familia de cliente dominante fue \"browser\" (91 sondas).",
+    "Se registraron 109 capturas desde 27 fuentes únicas; 1 (0.9 %) encajan con perfil ARTEX y 1 fuentes alcanzaron score >= 60.",
+    "El señuelo más golpeado fue other (69 impactos, 63.3 %), mientras la familia de cliente dominante fue \"browser\" (98 sondas).",
     "Reúso confirmado de honeytokens: 1 callbacks/reintentos (indicio de que credenciales falsas fueron extraídas y usadas fuera de contexto).",
     "API Docker simulada: 4 peticiones contra endpoints Docker (0 fuentes con nombre de contenedor artex-poc/zz_artex); 0 eventos desviados a maze y 0 min de tarpit acumulado."
   ],
@@ -46,58 +48,58 @@
     {
       "trapId": "other",
       "label": "other",
-      "count": 59,
-      "share": 61.5
+      "count": 69,
+      "share": 63.3
     },
     {
       "trapId": "git",
       "label": "/.git/*",
       "count": 18,
-      "share": 18.8
+      "share": 16.5
     },
     {
       "trapId": "login",
       "label": "login",
-      "count": 7,
-      "share": 7.3
+      "count": 9,
+      "share": 8.3
     },
     {
       "trapId": "creds",
       "label": "credentials.json",
       "count": 5,
-      "share": 5.2
+      "share": 4.6
     },
     {
       "trapId": "docker",
       "label": "Docker API",
       "count": 4,
-      "share": 4.2
+      "share": 3.7
     },
     {
       "trapId": "env",
       "label": "/.env",
-      "count": 2,
-      "share": 2.1
+      "count": 3,
+      "share": 2.8
     },
     {
       "trapId": "canary",
       "label": "canary callback",
       "count": 1,
-      "share": 1
+      "share": 0.9
     }
   ],
   "userAgents": [
     {
       "uaShort": "browser",
       "family": "browser",
-      "count": 91,
-      "sources": 20
+      "count": 98,
+      "sources": 24
     },
     {
       "uaShort": "other",
       "family": "other",
-      "count": 5,
-      "sources": 2
+      "count": 11,
+      "sources": 3
     }
   ],
   "actors": [
@@ -199,6 +201,29 @@
       "outcomes": {
         "REGISTRADO": 11,
         "SEÑUELO": 2
+      }
+    },
+    {
+      "sourceId": "0ba0f2245c44",
+      "ipMasked": "3.41.227.x",
+      "country": "US",
+      "probes": 6,
+      "firstSeen": "2027-01-01T01:02:03.260Z",
+      "lastSeen": "2027-01-01T01:02:07.415Z",
+      "maxScore": 10,
+      "avgScore": 3.3,
+      "uas": [
+        "other"
+      ],
+      "uaCount": 1,
+      "rotatedIdentity": false,
+      "canaryHits": 0,
+      "traps": [
+        "other"
+      ],
+      "flags": [],
+      "outcomes": {
+        "REGISTRADO": 6
       }
     },
     {
@@ -381,9 +406,9 @@
     "crossIpCredentialReplayCount": 0,
     "xmlrpcMulticallRequests": 0,
     "xmlrpcPackedCredentials": 0,
-    "cookieIssued": 0,
+    "cookieIssued": 2,
     "cookieReplays": 0,
-    "awsAssigned": 2,
+    "awsAssigned": 3,
     "awsHits": 1,
     "tokenReuseHits": 0,
     "headerBodyReuseHits": 0,
@@ -407,6 +432,12 @@
       "evidenceCount": 18
     },
     {
+      "id": "T1110",
+      "name": "Brute Force",
+      "tactic": "Credential Access",
+      "evidenceCount": 2
+    },
+    {
       "id": "T1213",
       "name": "Data from Information Repositories",
       "tactic": "Collection",
@@ -416,13 +447,13 @@
       "id": "T1552.001",
       "name": "Unsecured Credentials: Credentials In Files",
       "tactic": "Credential Access",
-      "evidenceCount": 2
+      "evidenceCount": 3
     },
     {
       "id": "T1595.002",
       "name": "Active Scanning: Vulnerability Scanning",
       "tactic": "Reconnaissance",
-      "evidenceCount": 96
+      "evidenceCount": 109
     },
     {
       "id": "T1610",
@@ -467,6 +498,12 @@
       "probes": 46,
       "artex": 0,
       "canary": 0
+    },
+    {
+      "date": "2027-01-01",
+      "probes": 13,
+      "artex": 0,
+      "canary": 0
     }
   ],
   "iocs": {
@@ -476,11 +513,12 @@
     ],
     "paths": [
       "/credentials.json",
+      "/ads.txt",
       "/Login",
+      "/.env",
       "/.git/config",
       "/.git/HEAD",
       "/admin",
-      "/ads.txt",
       "/blog",
       "/dashboard",
       "/events",
@@ -488,21 +526,24 @@
       "/orders",
       "/posts",
       "/products",
-      "/services",
-      "/tickets"
+      "/services"
     ],
     "maskedIpRangesDefanged": [
       "192[.]111[.]253[.]0/24",
       "62[.]164[.]197[.]0/24",
       "37[.]27[.]124[.]0/24",
       "2[.]29[.]169[.]0/24",
+      "3[.]41[.]227[.]0/24",
       "80[.]46[.]141[.]0/24",
       "50[.]21[.]182[.]0/24",
       "88[.]216[.]93[.]0/24",
       "88[.]198[.]43[.]0/24",
+      "102[.]135[.]10[.]0/24",
       "104[.]23[.]122[.]0/24",
       "136[.]70[.]22[.]0/24",
+      "154[.]54[.]102[.]0/24",
       "188[.]44[.]78[.]0/24",
+      "34[.]0[.]12[.]0/24",
       "80[.]46[.]137[.]0/24",
       "91[.]218[.]50[.]0/24",
       "103[.]203[.]45[.]0/24",
@@ -510,6 +551,7 @@
       "143[.]244[.]47[.]0/24",
       "173[.]249[.]252[.]0/24",
       "193[.]183[.]89[.]0/24",
+      "34[.]130[.]135[.]0/24",
       "35[.]247[.]147[.]0/24",
       "5[.]133[.]217[.]0/24",
       "89[.]163[.]155[.]0/24"
