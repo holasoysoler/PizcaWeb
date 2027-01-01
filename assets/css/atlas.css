@@ -146,7 +146,7 @@ a:hover { color: var(--land, var(--sage)); }
 .atlas-osd-r { text-align: right; }
 
 /* ttymap plugin window */
-.atlas-win { position: absolute; top: 34px; left: 18px; z-index: 14; width: min(260px, 40%); background: #07102acc; border: 1px solid var(--cyan); box-shadow: 0 8px 28px #0007; backdrop-filter: blur(3px); }
+.atlas-win { position: absolute; top: 34px; left: 18px; z-index: 14; width: min(226px, 36%); background: #07102acc; border: 1px solid var(--cyan); box-shadow: 0 8px 28px #0007; backdrop-filter: blur(3px); }
 .atlas-win-head { display: flex; justify-content: space-between; padding: 5px 9px; border-bottom: 1px solid rgba(90, 215, 255, .35); color: var(--cyan); font-size: 9px; letter-spacing: .08em; }
 .atlas-win-body { padding: 6px 9px; }
 .ao-row { display: flex; justify-content: space-between; gap: 10px; white-space: nowrap; font-size: 10px; }

@@ -30,14 +30,14 @@ test('all four pages keep CSP (external scripts only) and carry the CRT Night At
     const html = read(page);
     assert.ok(!/<script\b(?![^>]*\bsrc=)/i.test(html), `${page}: no inline script`);
     assert.ok(!/\son[a-z]+\s*=/i.test(html), `${page}: no inline event handlers`);
-    assert.ok(html.includes('/assets/css/atlas.css?v=1'), `${page}: loads atlas.css`);
+    assert.ok(html.includes('/assets/css/atlas.css?v=2'), `${page}: loads atlas.css`);
     assert.ok(html.includes('Pizca'), `${page}: Pizca brand`);
   }
   const index = read('index.html');
   for (const id of ['atlasScreen', 'atlasBraille', 'atlasOrigins', 'atlasHudCenter', 'atlasTimecode', 'atlasCmd', 'atlasDegauss', 'atlasHelp', 'atlasTicker']) {
     assert.ok(index.includes(`id="${id}"`), `index.html has #${id}`);
   }
-  assert.ok(index.includes('/assets/js/atlas-map.js?v=2'));
+  assert.ok(index.includes('/assets/js/atlas-map.js?v=3'));
   assert.ok(!index.includes('voxelLogo'), 'voxel emblem removed from live site');
   assert.ok(!fs.existsSync(path.join(ROOT, 'assets/js/voxel-logo.js')), 'obsolete voxel script removed');
 });
