@@ -8,7 +8,7 @@ La portada muestra **telemetría real** de los señuelos. Recién desplegada emp
 
 | Pieza | Dónde vive | Función |
 | --- | --- | --- |
-| Landing estática | `index.html`, `assets/css/ledger.css`, `assets/css/cradle.css`, `assets/css/atlas.css`, `assets/js/ledger.js`, `assets/js/atlas-map.js` | HTML/CSS/JS sin build (Vite no hace falta en producción). Identidad **CRT Night Atlas** (mapa braille inspirado en ttymap + acabado CRT de los 90), bilingüe ES/EN, responsive desde 360px, mantiene enlaces y proyectos reales de Pablo. |
+| Landing estática | `index.html`, `assets/css/ledger.css`, `assets/js/ledger.js` | HTML/CSS/JS sin build (Vite no hace falta en producción). Bilingüe ES/EN, responsive desde 360px, mantiene enlaces y proyectos reales de Pablo. |
 | Interceptor de rutas | `middleware.js` (Routing Middleware de Vercel, runtime `nodejs`) | Deja pasar `/`, `/assets/*`, `/robots.txt`, `/.well-known/*` y `/api/*` mediante `next()`. Todo path señuelo (`.env`, `.git`, APIs Docker, `/c/*`, logins, probes) lo procesa el honeypot sin CSRF ni cookies. |
 | Lógica pura | `lib/honeypot/` | `detect.mjs` (marcadores y scoring ARTEX), `decoys.mjs` (señuelos inertes + simulador Docker + maze), `store.mjs` (Upstash REST por `fetch` + respaldo en memoria) y `handler.mjs`. |
 | Feed público | `api/public-feed.js` | JSON con KPIs, 30 días, heatmap, embudo y últimas capturas. Cacheado por la CDN de Vercel (`s-maxage=15`) y con **IPs truncadas** (`a.b.c.x`) y sin query strings. |
