@@ -4,7 +4,7 @@
   const STR = {
     es: {
       pageTitle: 'Informes CTI · Pizca',
-      skipLink: 'Saltar al informe', navHome: 'Pizca', navTelemetry: 'El abismo', navReports: 'Informes', navDashboard: 'Panel',
+      skipLink: 'Saltar al informe', navHome: 'Bestiario', navTormenta: 'Tormenta', navReports: 'Informes', navDashboard: 'Panel', navPolicy: 'Política',
       pillTlp: 'TLP:CLEAR · EN VIVO', kicker: 'INTELIGENCIA DE AMENAZAS · HONEYPOT EN VIVO · TLP:CLEAR',
       title: 'Informes CTI del honeypot',
       lead: 'Informes generados automáticamente sobre capturas reales de este dominio señuelo: perfiles de agentes autónomos (ARTEX y otros), reúso de credenciales falsas, técnica ATT&CK con evidencia e IOCs enmascarados.',
@@ -61,7 +61,7 @@
     },
     en: {
       pageTitle: 'CTI Reports · Pizca',
-      skipLink: 'Skip to report', navHome: 'Pizca', navTelemetry: 'The abyss', navReports: 'Reports', navDashboard: 'Maze panel',
+      skipLink: 'Skip to report', navHome: 'Bestiary', navTormenta: 'Signal storm', navReports: 'Reports', navDashboard: 'Maze panel', navPolicy: 'Policy',
       pillTlp: 'TLP:CLEAR · LIVE', kicker: 'THREAT INTELLIGENCE · LIVE HONEYPOT · TLP:CLEAR',
       title: 'Honeypot CTI reports',
       lead: 'Reports generated automatically over real captures from this decoy domain: profiles of autonomous agents (ARTEX and others), fake credential reuse, evidence-backed ATT&CK techniques and masked IOCs.',

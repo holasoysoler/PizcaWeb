@@ -5,7 +5,7 @@
     es: {
       pageTitle: 'Política de seguridad · Pizca',
       skipLink: 'Saltar al contenido',
-      navHome: 'Pizca', navTelemetry: 'El abismo', navReports: 'Informes',
+      navHome: 'Bestiario', navTormenta: 'Tormenta', navReports: 'Informes', navDashboard: 'Panel', navPolicy: 'Política',
       kicker: 'SECURITY.TXT · DIVULGACIÓN COORDINADA · HONEYPOT ACTIVO',
       title: 'Política de seguridad y aviso de honeypot',
       sub: 'Qué forma parte de la trampa a propósito y qué puedes reportarnos como una vulnerabilidad real en <strong>pizca.me</strong>.',
@@ -14,7 +14,7 @@
     en: {
       pageTitle: 'Security Policy · Pizca',
       skipLink: 'Skip to content',
-      navHome: 'Pizca', navTelemetry: 'The abyss', navReports: 'Reports',
+      navHome: 'Bestiary', navTormenta: 'Signal storm', navReports: 'Reports', navDashboard: 'Maze panel', navPolicy: 'Policy',
       kicker: 'SECURITY.TXT · COORDINATED DISCLOSURE · ACTIVE HONEYPOT',
       title: 'Security Policy & Honeypot Notice',
       sub: 'What is deliberately part of the trap, and what you can report to us as a real vulnerability on <strong>pizca.me</strong>.',

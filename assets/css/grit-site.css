@@ -1,0 +1,88 @@
+/* Grit-site skin for /reports.html, /dashboard.html and /security.html.
+   Same high-contrast 90s CRT palette as the Bestiario landing: charcoal,
+   phosphor-white, amber and red; subtle scanlines, square corners, no gloss. */
+:root {
+  color-scheme: dark;
+  --bg: #0e0d0b; --raise: #14120e; --raise-2: #1c1915; --rule: #5a5042; --rule-strong: #7c6e5a;
+  --ink: #f4eee2; --soft: #c7bca8; --muted: #a89d8a; --sage: #f4eee2; --acid: #f4eee2;
+  --amber: #ffb300; --coral: #ff4d3d; --blood: #ff4d3d; --blood-hot: #ff4d3d;
+  --bone: #f4eee2; --ash: #c7bca8; --dull: #a89d8a;
+  /* Trapman dashboard variables */
+  --surface: #14120e; --line: #5a5042; --line-strong: #7c6e5a; --bar: #ffb300;
+  --track: #1c1915; --sel: #2b2317; --edge: #7c6e5a; --deep: #ff4d3d; --white: #f4eee2;
+  --bad: #ff4d3d; --seen: #a89d8a; --panel: #14120e; --ink2: #f4eee2;
+}
+html, body { background: #0e0d0b; color: var(--ink); font: 12px/1.55 var(--mono); }
+.reports h1, .rp-main h1, .policy-wrap h1, .sec-main h1, .tp-main h1, .tp-gate h1,
+.reports h2, .policy-wrap h2, .tp-main h2, .card h2, .sec-title, .foot, .sub, .rp-hero .sub,
+.policy-wrap p, .policy-wrap li, .tp-gate p, .tp-main p { font-family: var(--mono) !important; }
+body { position: relative; }
+body::before { content: ""; position: fixed; inset: 0; z-index: 80; pointer-events: none; opacity: .22;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0,0,0,.26) 3px 4px); }
+body::after { content: ""; position: fixed; inset: 0; z-index: 81; pointer-events: none; opacity: .05; mix-blend-mode: screen;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"); }
+* { border-radius: 0 !important; }
+a { color: var(--ink); text-decoration: none; border-bottom: 1px dotted #7c6e5a; }
+a:hover { color: #0e0d0b; background: var(--amber); border-bottom-color: var(--amber); }
+:focus-visible { outline: 1px dashed var(--amber); outline-offset: 2px; }
+::selection { background: var(--amber); color: #0e0d0b; }
+
+.dosbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 4px 8px; background: var(--amber); color: #0e0d0b;
+  font: 700 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.dosbar .right { margin-left: auto; }
+.topbar { height: auto; min-height: 56px; border-bottom: 1px solid var(--rule); background: #15130f; }
+.brand { font: 700 14px/1.2 var(--mono); letter-spacing: .08em; color: var(--ink); }
+.brand::before { content: "⠿ "; color: var(--amber); }
+.brand-code { color: var(--amber); font-size: 10px; }
+.brand-sub { color: var(--muted); font-size: 9px; letter-spacing: .18em; }
+.topnav a, .topnav a:visited { color: var(--soft); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; border-bottom: 0; }
+.topnav a:hover, .topnav a[aria-current=page] { color: var(--amber); background: #2b2317; }
+.lang-btn { border-radius: 0; border-color: var(--rule); background: #14120e; color: var(--amber); font-size: 10px; }
+.status-pill { border-radius: 0; border-color: var(--amber); background: #1c1710; color: var(--amber); font-size: 9.5px; letter-spacing: .12em; }
+.status-pill::before { content: "◉ "; }
+.status-dot { display: none; }
+.skip:focus { background: var(--amber); color: #0e0d0b; }
+
+/* Reports */
+.rp-hero h1, .rp-main h1, .sec-main h1, .policy-wrap h1 { font-family: var(--mono); font-weight: 700; color: var(--ink); }
+.kicker, [data-rp="kicker"], [data-rp="pillTlp"] { color: var(--amber); font-family: var(--mono); letter-spacing: .14em; }
+.sub, .rp-hero .sub, .policy-wrap p, .policy-wrap li { color: var(--soft); }
+.access-bar, .unlock-panel, .rp-card, .card, .panel, .stat-card, .kpi, .rp-panel, .sec-card, .cti-card, .report-card {
+  border: 1px solid var(--rule); border-radius: 0 !important; background: var(--raise); color: var(--ink);
+}
+.btn-primary, .btn-ghost, button { border-radius: 0 !important; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; }
+.btn-primary { background: var(--amber); border-color: var(--amber); color: #0e0d0b; font-weight: 700; }
+.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: #0e0d0b; }
+.btn-ghost { background: #14120e; border-color: var(--rule-strong); color: var(--amber); }
+.btn-ghost:hover { border-color: var(--amber); color: var(--ink); background: #2b2317; }
+.token-form input, input[type=password], input[type=text], select { border-radius: 0; background: #000; border: 1px solid var(--rule-strong); color: var(--ink); font-family: var(--mono); }
+.table-wrap, .tbl-wrap, table { font-family: var(--mono); }
+th { color: var(--amber); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; background: #1c1915; }
+td { color: var(--soft); border-bottom-color: var(--rule); }
+tr:hover td { background: #2b2317; color: var(--ink); }
+h2, h3, h4 { font-family: var(--mono); color: var(--ink); }
+.sec-head, .rp-section-title, .section-title { color: var(--amber); border-bottom-color: var(--rule); }
+
+/* Security policy */
+.policy-wrap code, .policy-wrap .code, code { background: #1c1915; border: 1px solid var(--rule); color: var(--amber); padding: 0 4px; border-radius: 0; }
+.policy-wrap .hero, .policy-hero, .policy-section, .sec-card { border-color: var(--rule); }
+.policy-wrap h2 { color: var(--amber); }
+
+/* Trapman dashboard */
+.tp-main { --bg: #0e0d0b; --surface: #14120e; --ink: #f4eee2; --soft: #c7bca8; --muted: #a89d8a;
+  --line: #5a5042; --line-strong: #7c6e5a; --bar: #ffb300; --track: #1c1915; --sel: #2b2317; --edge: #7c6e5a; --deep: #ff4d3d; }
+.tp-main h1, .tp-main h2, .tp-main .panel, .tp-main .tile, .tp-gate .panel { background: var(--surface); color: var(--ink); border-color: var(--rule); }
+.tp-main .panel, .tp-main .tile, .tp-gate .panel { border: 1px solid var(--rule); }
+#tiles .tile b { color: var(--amber); }
+.tp-main .btn.main, .tp-main .btn, .tp-gate .btn.main { background: var(--amber); border-color: var(--amber); color: #0e0d0b; font-weight: 700; }
+.tp-main .btn:hover { background: var(--ink); border-color: var(--ink); }
+.tp-main table th { color: var(--amber); border-bottom-color: var(--rule); }
+.tp-main table td { color: var(--soft); border-bottom-color: var(--rule); }
+.tp-main .key i { border-radius: 0; }
+.tp-main #state.bad { color: #ff4d3d; border-left-color: #ff4d3d; }
+.tp-gate input[type=password] { border: 1px solid var(--amber); color: var(--ink); }
+.tp-gate .hint, .tp-main .muted { color: var(--muted); }
+
+.foot { color: var(--muted); border-top-color: var(--rule); font-size: 10px; }
+.foot a, .foot-links a { color: var(--amber); }
+@media (max-width: 720px) { .topbar { min-height: 56px; } .brand-sub { display: none; } .dosbar { font-size: 9px; } }
