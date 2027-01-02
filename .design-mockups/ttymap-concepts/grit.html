@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIZCA // CRT-GRIT · OSINT HONEYPOT</title>
+<link rel="stylesheet" href="/assets/css/grit.css">
+<script src="/assets/js/mvt.js" defer></script>
+<script src="/assets/js/atlas-tiles.js" defer></script>
+<script src="/assets/js/atlas-globe.js" defer></script>
+<script src="/assets/js/grit-atlas.js" defer></script>
+</head>
+<body>
+<div class="tracking" aria-hidden="true"></div>
+<div class="shell">
+  <div class="dosbar"><span>C:\PIZCA\OSINT&gt; atlas.exe /openfreemap /braille /no-gloss</span><span class="right">[TLP:CLEAR] [NO EXEC] [NO HACK BACK]</span></div>
+  <header class="topbar">
+    <div class="brand">PIZCA <span class="code">// 001</span> <span style="color:#1e8c1e">GRIMOIRE</span></div>
+    <nav class="topnav"><a href="#tube" class="on">ATLAS</a><a href="#secTraps">TRAPS</a><a href="#secCap">RX LOG</a><a href="grit-reports.html">CTI</a><a href="grit-dashboard.html">PANEL</a><a href="grit-security.html">POLÍTICA</a></nav>
+    <span class="pill rec">7 SEÑUELOS ARMADOS</span>
+  </header>
+
+  <section class="tube" id="tube">
+    <div class="tube-osd"><span><span class="red">● REC</span> &nbsp; SP &nbsp; TRACKING: AUTO &nbsp; CH01/ATLAS</span><span id="tc">TC 00:00:00:00</span></div>
+    <div class="tube-screen" id="atlasScreen">
+      <div class="glitch" aria-hidden="true"></div>
+      <div id="atlasBraille" role="img" aria-label="Mapa braille OpenStreetMap con orígenes de sondas"></div>
+      <div class="plugin"><div class="h"><span>origins.exe</span><span>RX</span></div><div id="pluginRows"></div><div class="r" id="pluginActive" style="border-top:1px solid #ffaa00;color:#ffaa00">PLUGINS: —</div></div>
+      <div class="hud"><b id="hudMode">GLOBE / ORTHO 3D</b><div id="hudCenter">center: 22.0, -6.0</div><div id="hudZoom">zoom: 1.00</div><b id="hudProbes">probes: 0 / sources: 0</b><div id="hudPos">wheel: zoom · drag: rotate</div><div id="hudTiles">tiles 0/0</div></div>
+      <div class="copy">
+        <h1>UN ABISMO PARA <em>AGENTES HAMBRIENTOS</em></h1>
+        <p>Archivos inertes, credenciales falsas y una red sin salida. No ejecutamos nada: solo guardamos lo que el agente escribe.</p>
+        <div class="ctas"><a class="cta" href="#grid">ENTRAR EN EL ABISMO</a><a class="cta alt" href="grit-reports.html">ABRIR EL GRIMORIO →</a></div>
+      </div>
+      <div class="cmdline"><span class="p">C:\&gt;</span><input id="atlasCmd" placeholder="map · traps · captures · reports · glitch · tiles · ?" autocomplete="off" spellcheck="false" aria-label="Comando"><span class="keys"><kbd>h</kbd><kbd>j</kbd><kbd>k</kbd><kbd>l</kbd> <kbd>a</kbd><kbd>z</kbd> <kbd>3</kbd> <kbd>:</kbd> <kbd>?</kbd></span></div>
+      <div class="ticker"><span id="tickerText">CARGANDO FEED... </span></div>
+    </div>
+    <div class="attr"><span id="attrText">OpenFreeMap © OpenMapTiles · Data from OpenStreetMap</span><span id="attrStatus">FEED /api/public-feed</span></div>
+  </section>
+
+  <div class="controls">
+    <button type="button" class="ch on" data-mode="globe"><b>CH01</b>GLOBO 3D</button>
+    <button type="button" class="ch" data-mode="flat"><b>CH02</b>MAPA PLANO</button>
+    <a class="ch" href="#secTraps"><b>CH03</b>TRAPS</a>
+    <a class="ch" href="#secCap"><b>CH04</b>RX LOG</a>
+    <a class="ch" href="grit-reports.html"><b>CH05</b>INFORMES</a>
+    <a class="ch" href="grit-dashboard.html"><b>CH06</b>PANEL</a>
+    <button type="button" class="ch" data-plugin="directions"><b>[D]</b>TRAZA</button>
+    <button type="button" class="ch" data-plugin="weather"><b>[W]</b>VIENTO</button>
+    <button type="button" class="ch" data-plugin="creatures"><b>[C]</b>BESTIA</button>
+    <button type="button" class="ch" data-plugin="boats"><b>[B]</b>SONDA</button>
+    <button type="button" class="ch" data-cam="left">←</button>
+    <button type="button" class="ch" data-cam="up">↑</button>
+    <button type="button" class="ch" data-cam="down">↓</button>
+    <button type="button" class="ch" data-cam="right">→</button>
+    <button type="button" class="ch" data-cam="in"><b>+</b>ZOOM</button>
+    <button type="button" class="ch" data-cam="out"><b>-</b>ZOOM</button>
+    <button type="button" class="ch" id="spinBtn">[SPIN ON]</button>
+    <button type="button" class="glitch-btn" id="glitchBtn">[DEGAUSS / GLITCH]</button>
+  </div>
+
+  <div class="grid" id="grid">
+    <div class="cell"><div class="k">FUENTES ÚNICAS</div><div class="v g" id="gridSources">0</div><div class="d">HASH SALADO /24</div></div>
+    <div class="cell"><div class="k">SONDAS</div><div class="v" id="gridProbes">0</div><div class="d">REGISTRO 2000 EV</div></div>
+    <div class="cell"><div class="k">ARTEX IA</div><div class="v g" id="gridArtex">0</div><div class="d">SCORE &gt;= 60</div></div>
+    <div class="cell"><div class="k">CANARIES</div><div class="v" id="gridCanary">0</div><div class="d">TOKEN REUTILIZADO</div></div>
+  </div>
+
+  <div class="cols">
+    <section class="sec"><div class="sec-h"><span>[30D] ACTIVIDAD / SONDAS DIARIAS</span><span>UTC</span></div><div class="sec-b"><pre class="raw" id="rawChart"></pre></div></section>
+    <section class="sec" id="secTraps"><div class="sec-h"><span>[07] SEÑUELOS INERTES</span><span>NO EXEC</span></div><div class="sec-b"><pre class="raw" id="rawTraps"></pre></div></section>
+  </div>
+
+  <section class="sec" id="secCap"><div class="sec-h"><span>[RX] ÚLTIMAS CAPTURAS</span><span>IP ENMASCARADA · 15s</span></div>
+    <div style="overflow-x:auto"><table><thead><tr><th>UTC</th><th>IP</th><th>CC</th><th>CLIENTE</th><th>PATH</th><th>SCORE</th><th>OUTCOME</th></tr></thead><tbody id="capRows"></tbody></table></div>
+  </section>
+
+  <div class="foot"><span>PABLO SOLER · CYBERSECURITY · ESPAÑA / REMOTO · BRAILLE DESDE OPENFREEMAP / OPENSTREETMAP</span><span><a href="grit-reports.html">INFORMES</a><a href="grit-dashboard.html">PANEL</a><a href="grit-security.html">POLÍTICA</a><a href="/">↗ SITIO ACTUAL (ANTIGUO)</a></span></div>
+</div>
+
+<div class="help" id="help" aria-hidden="true"><div class="plugin"><div class="h"><span>help.exe</span><button type="button" id="helpClose">ESC</button></div><pre>
+<b>RUEDA</b>    zoom del globo (scroll)
+<b>DRAG</b>     rotar el globo / desplazar mapa
+<b>1 / 2</b>    globo 3D / mapa plano OSM
+<b>ESPACIO</b>  auto-rotación on/off
+<b>h j k l</b>  rotar / mover
+<b>a / z</b>    zoom
+<b>D</b>        traza de agentes (ttymap-directions)
+<b>W</b>        viento de señal (ttymap-weather)
+<b>C</b>        bestiario ARTEX (ttymap-creatures)
+<b>B</b>        sonda en ruta (ttymap-boats)
+<b>3</b>        glitch / degauss
+<b>:</b>        consola de comandos
+<b>?</b>        esta ayuda
+
+COMANDOS: globe · flat · spin · directions · weather · creatures · boats
+plugins · traps · captures · reports · dashboard · security · glitch · tiles · reset · help
+
+Un script o un agente puede conducir el mapa:
+aquí precisamente empieza la trampa.
+</pre></div></div>
+</body>
+</html>

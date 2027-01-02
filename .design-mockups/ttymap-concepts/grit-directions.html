@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIZCA // RUTA DEL AGENTE · CRT-GRIT</title>
+<link rel="stylesheet" href="/assets/css/grit.css"><link rel="stylesheet" href="/assets/css/grit-plugins.css">
+<script src="/assets/js/mvt.js" defer></script><script src="/assets/js/atlas-tiles.js" defer></script>
+<script src="/assets/js/grit-plugins-common.js" defer></script><script src="/assets/js/grit-directions.js" defer></script></head>
+<body><div id="chrome"></div>
+<div class="stage" id="stage">
+  <pre id="dirMap"></pre>
+  <div class="osd"><span><span class="red">● REC</span> &nbsp; DIRECTIONS / KILL-CHAIN · CH03</span><span id="osdRight">ROUTE 1 OF 6 · n NEXT · p FLY</span></div>
+  <div class="win" id="dirWin"><div class="h"><span>directions.exe</span><span id="dirCount">1 OF 6</span></div><div class="b" id="dirBody">CARGANDO RUTAS...</div></div>
+  <div class="win" style="left:8px;top:30px;width:160px"><div class="h"><span>from</span><span>TO</span></div><div class="b" id="dirFrom">— → PIZCA (ES)</div></div>
+</div>
+<div class="pad"><button data-d="n"><b>n</b>NEXT ROUTE</button><button data-d="p"><b>p</b>FLY ROUTE</button><button data-d="j"><b>j</b>STEP ↓</button><button data-d="k"><b>k</b>STEP ↑</button><button data-d="a">ZOOM +</button><button data-d="z">ZOOM -</button><span class="right" id="hint">Ruta real de un agente hacia el señuelo · OSM</span></div>
+<section class="sec" style="margin-top:8px"><div class="sec-h"><span>[TURNS] CADA PASSO DE LA CADENA</span><span>SEÑUELOS INERTES</span></div><div class="sec-b"><pre class="raw" id="chain"></pre></div></section>
+<div id="foot"></div></body></html>

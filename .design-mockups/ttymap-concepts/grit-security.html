@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIZCA // SECURITY.TXT · CRT-GRIT</title>
+<link rel="stylesheet" href="/assets/css/grit.css">
+</head>
+<body>
+<div class="tracking" aria-hidden="true"></div>
+<div class="shell">
+  <div class="dosbar"><span>C:\PIZCA\POLICY&gt; type security.txt</span><span class="right">[TLP:CLEAR] [DISCLOSURE] [NO HACK BACK]</span></div>
+  <header class="topbar">
+    <div class="brand">PIZCA <span class="code">// 001</span> <span style="color:#1e8c1e">GRIMOIRE</span></div>
+    <nav class="topnav"><a href="grit.html">ATLAS</a><a href="grit.html#secTraps">TRAPS</a><a href="grit.html#secCap">RX LOG</a><a href="grit-reports.html">CTI</a><a href="grit-dashboard.html">PANEL</a><a href="grit-security.html" class="on">POLÍTICA</a></nav>
+    <span class="pill rec">CH07 · SECURITY.TXT</span>
+  </header>
+  <section class="sec" style="margin-top:10px"><div class="sec-h"><span>[AVISO] AQUÍ HAY UN HONEYPOT</span><span>LEE ANTES DE REPORTAR</span></div>
+    <div class="sec-b"><pre class="raw">
+pizca.me es una landing personal de cybersecurity y un sensor honeypot
+defensivo para registrar agentes autónomos (ARTEX y otros) y escáneres.
+
+Los siguientes elementos son SEÑUELOS INTENCIONADOS Y SINTÉTICOS:
+
+  [x] /.env  /.env.*  /.git/config  /credentials.json  /wp-config.php
+  [x] Formularios de login y claves API falsas
+  [x] API tipo Docker Engine (/version, /v1.*/containers/...): simulación
+      en memoria, NO ejecuta contenedores ni comandos
+  [x] /ops-backup/ e /internal-archive/: laberinto generado
+  [x] *.pizca.me: maze infinito Trapman, sin salida ni datos reales
+
+POR FAVOR, NO reportes la existencia de estos ficheros ni sus credenciales
+falsas como una fuga de secretos: NO HAY SECRETOS REALES.
+
+Qué SÍ se registra:
+  · IP enmascarada a.b.c.x y hash salado SHA-256 del /24
+  · método, ruta, user-agent declarado, país/ASN de cabeceras
+  · eventos del maze (sin bodies de formularios ni cookies)
+
+Qué NO se hace:
+  · NO se ejecuta código del visitante
+  · NO se contacta hosts externos del visitante
+  · NO se hackea de vuelta (no hack back)
+  · NO se guardan credenciales reales ni capturas completas
+
+Divulgación coordinada: pablo.soler (Cybersecurity, España / remoto).
+TLP:CLEAR · uso defensivo y de investigación.
+</pre></div>
+  </section>
+  <div class="foot"><span>PABLO SOLER · CYBERSECURITY · ESPAÑA / REMOTO</span><span><a href="grit.html">← ATLAS</a><a href="grit-reports.html">INFORMES</a><a href="grit-dashboard.html">PANEL</a><a href="/">↗ SITIO ACTUAL (ANTIGUO)</a></span></div>
+</div>
+</body>
+</html>

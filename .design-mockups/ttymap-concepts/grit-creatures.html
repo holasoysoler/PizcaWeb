@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIZCA // BESTIARIO ARTEX · CRT-GRIT</title>
+<link rel="stylesheet" href="/assets/css/grit.css"><link rel="stylesheet" href="/assets/css/grit-plugins.css">
+<script src="/assets/js/mvt.js" defer></script><script src="/assets/js/atlas-tiles.js" defer></script>
+<script src="/assets/js/atlas-globe.js" defer></script><script src="/assets/js/grit-plugins-common.js" defer></script>
+<script src="/assets/js/grit-creatures.js" defer></script></head>
+<body><div id="chrome"></div>
+<div class="stage" id="stage">
+  <div id="sky"></div>
+  <pre id="horizon"></pre>
+  <pre id="creatureLayer"></pre>
+  <div id="creatureLabel"></div>
+  <div class="osd"><span><span class="red">● REC</span> &nbsp; FLIGHT / TPS · BESTIARIO ARTEX · CH01</span><span id="osdRight">HDG 000° · ALT 370m · SPD 540 km/h</span></div>
+  <div class="win" style="left:8px;top:30px"><div class="h"><span>artex.exe</span><span>5 PROFILES</span></div><div class="b" id="profiles"></div></div>
+  <div class="dials"><div class="dial">HDG<b id="dHdg">000°</b></div><div class="dial">SPD<b id="dSpd">540</b></div><div class="dial">ALT<b id="dAlt">370</b></div><div class="dial">LUA<b>0.4ms</b></div></div>
+</div>
+<div class="pad"><button data-p="1" class="on"><b>1</b>KRAKEN</button><button data-p="2"><b>2</b>WYVERN</button><button data-p="3"><b>3</b>DRAGON</button><button data-p="4"><b>4</b>PHOENIX</button><button data-p="5"><b>5</b>WHALE</button><button data-cam="left">←STEER</button><button data-cam="right">STEER→</button><button data-cam="up">↑THROTTLE</button><button data-cam="down">↓ASTERN</button><button data-cam="ride">[R] RIDE</button><span class="right" id="hint">El agente vuela sobre el mapa real · ↑↓←→</span></div>
+<section class="sec" style="margin-top:8px"><div class="sec-h"><span>[CRIATURA] PERFIL DE AGENTE OBSERVADO</span><span>DECLARADO / SANITIZADO</span></div><div class="sec-b"><pre class="raw" id="dossier"></pre></div></section>
+<div id="foot"></div></body></html>

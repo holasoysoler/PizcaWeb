@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIZCA // PANEL MAZE · CRT-GRIT</title>
+<link rel="stylesheet" href="/assets/css/grit.css">
+</head>
+<body>
+<div class="tracking" aria-hidden="true"></div>
+<div class="shell">
+  <div class="dosbar"><span>C:\PIZCA\ADMIN&gt; maze_panel.exe /trapman /token</span><span class="right">[ACCESO RESTRINGIDO] [NO EXEC]</span></div>
+  <header class="topbar">
+    <div class="brand">PIZCA <span class="code">// 001</span> <span style="color:#1e8c1e">GRIMOIRE</span></div>
+    <nav class="topnav"><a href="grit.html">ATLAS</a><a href="grit.html#secTraps">TRAPS</a><a href="grit.html#secCap">RX LOG</a><a href="grit-reports.html">CTI</a><a href="grit-dashboard.html" class="on">PANEL</a><a href="grit-security.html">POLÍTICA</a></nav>
+    <span class="pill rec">CH06 · MAZE</span>
+  </header>
+
+  <section class="sec" style="margin-top:10px" id="gate"><div class="sec-h"><span>[AUTH] HONEYPOT_ADMIN_TOKEN</span><span>SESSIONSTORAGE</span></div>
+    <div class="sec-b"><form id="f"><pre class="raw">INTRODUCE TOKEN DE ADMINISTRADOR PARA LEER /api/trapman-dashboard</pre>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><input id="tok" type="password" placeholder="token..." autocomplete="off" style="background:#000;border:1px solid #1e8c1e;color:#39ff39;padding:6px 8px;font:inherit;min-width:220px"><button class="cta" type="submit">ENTRAR</button></div>
+      <pre class="raw" id="err" style="margin-top:6px;color:#ff2a00"></pre>
+    </form></div>
+  </section>
+
+  <div id="dash" hidden>
+    <div class="grid" style="margin-top:10px">
+      <div class="cell"><div class="k">OPERATORS</div><div class="v g" id="v1">0</div></div>
+      <div class="cell"><div class="k">HOSTS VISITADOS</div><div class="v" id="v2">0</div></div>
+      <div class="cell"><div class="k">REQUESTS</div><div class="v g" id="v3">0</div></div>
+      <div class="cell"><div class="k">BAITS USED</div><div class="v" id="v4">0</div></div>
+    </div>
+    <section class="sec"><div class="sec-h"><span>[SESSIONS] OPERADORES EN EL MAZE</span><span>IP ENMASCARADA</span></div>
+      <div style="overflow-x:auto"><table><thead><tr><th>CLIENT</th><th>LOOKS LIKE</th><th>DEPTH</th><th>BAITS</th><th>REQUESTS</th><th>LAST SEEN</th></tr></thead><tbody id="sess"></tbody></table></div>
+    </section>
+    <section class="sec"><div class="sec-h"><span>[TECHNIQUES] TÉCNICAS OBSERVADAS</span><span>PATRONES</span></div><div class="sec-b"><pre class="raw" id="tech"></pre></div></section>
+  </div>
+  <div class="foot"><span>PABLO SOLER · CYBERSECURITY · TRAPMAN v1.0.5 (APACHE-2.0) · ADAPT/FIREWALL OFF</span><span><a href="grit.html">← ATLAS</a><a href="grit-reports.html">CTI</a><a href="grit-security.html">POLÍTICA</a><a href="/">↗ SITIO ACTUAL (ANTIGUO)</a></span></div>
+</div>
+<script src="/assets/js/grit-dashboard.js" defer></script>
+</body>
+</html>

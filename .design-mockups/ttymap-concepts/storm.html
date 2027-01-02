@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 · TORMENTA DE SEÑAL // PIZCA CRT-GRIT</title>
+<link rel="stylesheet" href="/assets/css/grit.css">
+<link rel="stylesheet" href="/assets/css/grit-nomap.css">
+<script src="/assets/js/grit-storm.js" defer></script></head>
+<body>
+<div class="tracking" aria-hidden="true"></div>
+<div class="shell">
+  <div class="dosbar"><span>C:\PIZCA\SIGNAL&gt; storm.exe /waterfall /kill-chain /no-map</span><span class="right">[TLP:CLEAR] [TELEMETRÍA EN VIVO] [NO EXEC]</span></div>
+  <header class="topbar">
+    <div class="brand">PIZCA <span class="code">// 001</span> <span style="color:#ffaa00">SIGNAL</span></div>
+    <nav class="topnav"><a href="zoo.html">01 BESTIARIO</a><a href="storm.html" class="on">02 TORMENTA</a><a href="/">↗ SITIO ACTUAL (ANTIGUO)</a></nav>
+    <span class="pill rec">RECEPTOR EN VIVO · 15s</span>
+  </header>
+
+  <div class="storm-grid">
+    <section class="storm-col">
+      <div class="storm-h"><span>[01] CASCADA DE SEÑAL · 30 DÍAS</span><span id="wMode">ARROWS</span></div>
+      <div class="storm-body"><pre class="storm-waterfall" id="waterfall"></pre></div>
+    </section>
+    <section class="storm-col">
+      <div class="storm-h"><span>[02] OSCILOSCOPIO / MAGNITUD</span><span id="scopeHz">15s / RX</span></div>
+      <div class="storm-kpis">
+        <div class="storm-kpi"><div class="k">FUENTES</div><div class="v g" id="kSources">0</div></div>
+        <div class="storm-kpi"><div class="k">SONDAS</div><div class="v" id="kProbes">0</div></div>
+        <div class="storm-kpi"><div class="k">ARTEX ≥60</div><div class="v g" id="kArtex">0</div></div>
+        <div class="storm-kpi"><div class="k">CANARIES</div><div class="v" id="kCanary">0</div></div>
+      </div>
+      <div class="storm-body"><pre class="storm-scope" id="scope"></pre></div>
+    </section>
+    <section class="storm-col">
+      <div class="storm-h"><span>[03] ESCALERA DE ATAQUE</span><span id="suspect">SUSPECT 1/8</span></div>
+      <div class="storm-body"><div class="storm-ladder" id="ladder"></div></div>
+    </section>
+  </div>
+
+  <div class="storm-ticker"><span id="ticker">CARGANDO RECEPTOR...</span></div>
+
+  <div class="storm-pad">
+    <button data-s="w"><b>W</b>ARROWS / TRAILS</button>
+    <button data-s="d"><b>D</b>SIGUIENTE SOSPECHOSO</button>
+    <button data-s="p"><b>p</b>PLAY / PAUSE</button>
+    <button data-s="up">↑ SUBIR BLOQUE</button>
+    <button data-s="down">↓ BAJAR BLOQUE</button>
+    <button data-s="f">[f] DEGAUSS</button>
+    <span class="right" id="status">RX actuator · sin geografía · solo señal</span>
+  </div>
+
+  <section class="storm-readout"><div class="h">[LECTURA] VENTANA DE PUNTO · BLOQUE SELECCIONADO</div><pre id="readout"></pre></section>
+  <div class="foot"><span>PABLO SOLER · CYBERSECURITY · INSPIRADO EN TTYMAP-WEATHER Y TTYMAP-DIRECTIONS · SIN MAPA</span><span><a href="zoo.html">← 01 BESTIARIO</a><a href="/">↗ SITIO ACTUAL (ANTIGUO)</a></span></div>
+</div>
+</body></html>

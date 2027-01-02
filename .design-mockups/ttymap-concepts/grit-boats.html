@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIZCA // CAZASONDAS · CRT-GRIT</title>
+<link rel="stylesheet" href="/assets/css/grit.css"><link rel="stylesheet" href="/assets/css/grit-plugins.css">
+<script src="/assets/js/mvt.js" defer></script><script src="/assets/js/atlas-tiles.js" defer></script>
+<script src="/assets/js/atlas-globe.js" defer></script><script src="/assets/js/grit-plugins-common.js" defer></script>
+<script src="/assets/js/grit-boats.js" defer></script></head>
+<body><div id="chrome"></div>
+<div class="stage" id="stage">
+  <pre id="seaMap"></pre>
+  <pre id="wake"></pre>
+  <div id="boat">&lt;■&gt;</div>
+  <pre id="minimap"></pre>
+  <div class="osd"><span><span class="red">● REC</span> &nbsp; BOATS / PROBE VESSEL · CH04</span><span id="osdRight">PORT: OPENFREEMAP · CAM 36m</span></div>
+  <div class="win" style="left:8px;top:30px"><div class="h"><span>helm.exe</span><span>SEA</span></div><div class="b" id="helm">↑ THROTTLE · ↓ ASTERN<br>← → STEER · f STOP<br>La costa detiene la sonda</div></div>
+  <div class="dials"><div class="dial">KNOTS<b id="dSpd">0</b></div><div class="dial">HDG<b id="dHdg">090°</b></div><div class="dial">RUDDER<b id="dRud">0°</b></div><div class="dial">SCORE<b id="dScore">0</b></div></div>
+</div>
+<div class="pad"><button data-b="up">↑THROTTLE</button><button data-b="down">↓ASTERN</button><button data-b="left">←PORT</button><button data-b="right">STBD→</button><button data-b="stop">[f]STOP</button><button data-b="zoom">+ CAM</button><span class="right" id="hint">Navega sobre el océano real de OpenStreetMap · evita la costa</span></div>
+<section class="sec" style="margin-top:8px"><div class="sec-h"><span>[LOG] TELEMETRÍA DE NAVEGACIÓN</span><span>ESTELA = PETICIONES</span></div><div class="sec-b"><pre class="raw" id="navlog"></pre></div></section>
+<div id="foot"></div></body></html>

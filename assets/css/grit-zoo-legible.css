@@ -1,0 +1,55 @@
+/* Bestiario ARTEX — high-contrast 90s phosphor-white + amber on charcoal.
+   Same CRT grit, drastically better legibility: subtle scanlines, no chroma bleed on text. */
+.zoo-legible { --bg:#0e0d0b; --ink:#f4eee2; --soft:#c7bca8; --dim:#a89d8a;
+  --amber:#ffb300; --red:#ff4d3d; --dark:#1c1915; --rule:#5a5042;
+  color-scheme: dark; }
+body.zoo-legible { background:#0e0d0b; color:var(--ink); font-size:12px; line-height:1.5; }
+body.zoo-legible::before { opacity:.22; }
+body.zoo-legible::after { opacity:.05; }
+.zoo-legible .tracking { opacity:.4; }
+.zoo-legible a { color:var(--ink); }
+.zoo-legible a:hover { background:var(--amber); color:#0e0d0b; }
+.zoo-legible .dosbar { background:var(--amber); color:#0e0d0b; font-size:11px; }
+.zoo-legible .dosbar .rev { background:#0e0d0b; color:var(--amber); }
+.zoo-legible .topbar { background:#15130f; border-color:var(--rule); }
+.zoo-legible .brand { color:var(--ink); text-shadow:none; }
+.zoo-legible .brand .code { color:var(--amber); }
+.zoo-legible .topnav a { color:var(--soft); }
+.zoo-legible .topnav a:hover, .zoo-legible .topnav a.on { color:var(--amber); background:#2b2317; }
+.zoo-legible .pill { border-color:var(--amber); color:var(--amber); background:#1c1710; }
+.zoo-legible .zoo-stage { border-color:var(--rule); outline:1px solid #0e0d0b; background:#0e0d0b; }
+.zoo-legible .zoo-stage::after {
+  background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.26) 3px 4px),
+             radial-gradient(ellipse 85% 85% at 50% 45%,transparent 62%,rgba(0,0,0,.45) 100%);
+  opacity:.35; }
+.zoo-legible .zoo-floor { color:#6d6354; opacity:.75; }
+.zoo-legible .zoo-beam { background:linear-gradient(180deg,transparent,#ffb30022 40%,transparent); }
+.zoo-legible .zoo-creature { color:#fff9ec; text-shadow:-2px 0 rgba(255,77,61,.45),2px 0 rgba(255,179,0,.45); }
+.zoo-legible .zoo-name { color:var(--amber); font-size:12px; letter-spacing:.16em; text-shadow:0 0 4px #000; }
+.zoo-legible .zoo-meter { color:var(--amber); font-size:11px; }
+.zoo-legible .zoo-osd { color:var(--amber); font-size:10px; }
+.zoo-legible .zoo-osd .rec { color:var(--red); }
+.zoo-legible .zoo-list { border-color:var(--amber); background:#14120ee6; }
+.zoo-legible .zoo-list .h { background:var(--amber); color:#0e0d0b; }
+.zoo-legible .zoo-list .row { color:var(--soft); }
+.zoo-legible .zoo-list .row b { color:var(--red); }
+.zoo-legible .zoo-list .row.on, .zoo-legible .zoo-list .row:hover { background:#2b2317; color:#fff9ec; }
+.zoo-legible .zoo-dial { border-color:var(--amber); color:var(--amber); background:#0e0d0b; }
+.zoo-legible .zoo-dial b { color:#fff9ec; }
+.zoo-legible .zoo-thumbs { background:var(--rule); border-color:var(--rule); }
+.zoo-legible .zoo-thumb { background:#14120e; color:var(--soft); }
+.zoo-legible .zoo-thumb b { color:var(--amber); }
+.zoo-legible .zoo-thumb.on, .zoo-legible .zoo-thumb:hover { background:#2b2317; color:#fff9ec; }
+.zoo-legible .pad { color:var(--soft); border-top-color:var(--rule); }
+.zoo-legible .pad button { border-color:var(--rule); background:#14120e; color:var(--soft); }
+.zoo-legible .pad button b { color:var(--amber); }
+.zoo-legible .pad button:hover, .zoo-legible .pad button.on { border-color:var(--amber); color:var(--amber); background:#2b2317; }
+.zoo-legible .pad .right { color:var(--red); }
+.zoo-legible .zoo-dossier { border-color:var(--rule); }
+.zoo-legible .zoo-dossier .h { background:#2b2317; color:var(--amber); font-size:11px; }
+.zoo-legible .zoo-dossier pre { color:var(--ink); font-size:11px; line-height:1.6; }
+.zoo-legible .foot { color:var(--dim); border-color:var(--rule); font-size:10px; }
+.zoo-legible .foot a { color:var(--amber); }
+.zoo-legible .help .zoo-list { border-color:var(--amber); }
+.zoo-legible .help pre { color:var(--soft); }
+@media (max-width:950px) { .zoo-legible .zoo-creature { font-size:14px; } }

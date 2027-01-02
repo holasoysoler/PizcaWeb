@@ -1,0 +1,49 @@
+/* Four distinct CRT-GRIT plugin stages. Loaded after grit.css. */
+.stage { position:relative; height:min(64vh,600px); border:2px solid var(--dim); background:#000; overflow:hidden; margin-top:8px; }
+.stage::after { content:""; position:absolute; inset:0; pointer-events:none; z-index:20;
+  background:repeating-linear-gradient(0deg, transparent 0 2px, rgba(0,0,0,.5) 2px 4px); }
+.stage pre { margin:0; position:absolute; font:400 8px/11px var(--mono); white-space:pre; user-select:none; }
+.osd { position:absolute; top:6px; left:8px; right:8px; z-index:22; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; color:var(--amber); font-size:9px; letter-spacing:.1em; }
+.osd .red { color:var(--red); }
+.win { position:absolute; z-index:22; border:1px solid var(--cyan); background:#000e; font-size:9.5px; color:var(--cyan); min-width:170px; }
+.win .h { display:flex; justify-content:space-between; background:var(--cyan); color:#000; font-weight:700; padding:1px 6px; }
+.win .b { padding:5px 7px; line-height:1.5; }
+.dials { position:absolute; z-index:22; right:8px; bottom:8px; display:flex; gap:5px; }
+.dial { width:76px; height:76px; border:1px solid var(--amber); border-radius:50% !important; background:#000; color:var(--amber); display:grid; place-items:center; text-align:center; font-size:8px; line-height:1.25; }
+.dial b { display:block; font-size:15px; color:var(--ink); }
+.pad { display:flex; gap:6px; align-items:center; flex-wrap:wrap; padding:7px 0; font-size:9.5px; }
+.pad button { cursor:pointer; border:1px solid var(--dim); background:#000; color:var(--dim); padding:4px 8px; font:inherit; }
+.pad button:hover, .pad button.on { border-color:var(--ink); color:var(--ink); background:var(--dark); }
+.pad button b { color:var(--amber); }
+.pad .right { margin-left:auto; color:var(--red); }
+/* A · creatures / flight */
+#sky { position:absolute; inset:0; background:linear-gradient(180deg,#01040f 0%,#071a3c 52%,#0a1f10 72%,#000 100%); }
+#creatureLayer { position:absolute; inset:0; z-index:12; pointer-events:none; color:var(--ink); font:700 18px/1.02 var(--mono); white-space:pre; text-shadow:-2px 0 rgba(255,0,0,.55),2px 0 rgba(0,0,255,.55); }
+#creatureLabel { position:absolute; top:45%; left:50%; transform:translateX(-50%); z-index:14; color:var(--amber); font-size:10px; letter-spacing:.14em; text-shadow:0 0 4px #000; }
+#horizon { position:absolute; left:0; right:0; bottom:0; z-index:10; color:var(--sage); }
+/* B · weather */
+#mapPre { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:var(--ink); }
+#windLayer span { background:#000c; border:1px solid #553800; padding:0 2px; font-weight:700; font-size:11px; }
+#seaMap, #dirMap { position:absolute; inset:0; }
+#mapPre .bm-sea { color:var(--blue); }
+#mapPre .bm-land { color:var(--dim); }
+#mapPre .bm-coast { color:var(--white); }
+#windLayer { position:absolute; inset:0; z-index:14; pointer-events:none; color:var(--amber); font-size:9.5px; }
+#windLayer span { position:absolute; transform:translate(-50%,-50%); white-space:nowrap; }
+.wxwin { right:8px; top:30px; width:210px; }
+/* C · directions */
+#dirMap { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:var(--dim); }
+#dirMap .bm-sea { color:var(--blue); }
+#dirMap .bm-land { color:#1e8c1e; }
+#dirMap .bm-route { color:#ff00aa; }
+#dirWin { right:8px; top:30px; width:290px; }
+#dirWin .step { display:flex; gap:8px; padding:1px 0; }
+#dirWin .step.sel { background:var(--dark); color:var(--ink); }
+#dirWin .step b { color:var(--amber); }
+/* D · boats */
+#seaMap { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:var(--blue); }
+#seaMap .bm-land { color:var(--dim); }
+#seaMap .bm-coast { color:var(--white); }
+#wake { position:absolute; inset:0; z-index:13; color:var(--white); pointer-events:none; }
+#boat { position:absolute; z-index:16; font-size:16px; font-weight:700; color:var(--red); transform:translate(-50%,-50%); text-shadow:0 0 6px #ff2a00; }
+#minimap { position:absolute; left:8px; bottom:8px; z-index:22; width:150px; height:96px; border:1px solid var(--dim); background:#000; color:var(--dim); font:7px/8px var(--mono); white-space:pre; overflow:hidden; padding:2px; }

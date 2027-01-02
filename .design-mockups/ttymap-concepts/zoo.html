@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01 · BESTIARIO ARTEX // PIZCA CRT-GRIT</title>
+<link rel="stylesheet" href="/assets/css/grit.css">
+<link rel="stylesheet" href="/assets/css/grit-nomap.css">
+<link rel="stylesheet" href="/assets/css/grit-zoo-legible.css">
+<script src="/assets/js/grit-zoo.js" defer></script></head>
+<body class="zoo-legible">
+<div class="tracking" aria-hidden="true"></div>
+<div class="shell">
+  <div class="dosbar"><span>C:\PIZCA\ZOO&gt; creatures.exe /specimen /no-map /camera:orbit</span><span class="right">[TLP:CLEAR] [NO EXEC] [NO HACK BACK]</span></div>
+  <header class="topbar">
+    <div class="brand">PIZCA <span class="code">// 001</span> <span style="color:#1e8c1e">BESTIARIO</span></div>
+    <nav class="topnav"><a href="zoo.html" class="on">01 BESTIARIO</a><a href="storm.html">02 TORMENTA</a><a href="/">↗ SITIO ACTUAL (ANTIGUO)</a></nav>
+    <span class="pill rec">5 ESPÉCIMENES EN CAPTIVIDAD</span>
+  </header>
+
+  <section class="zoo-stage" id="stage">
+    <pre class="zoo-floor" id="floor"></pre>
+    <div class="zoo-beam" aria-hidden="true"></div>
+    <div class="zoo-name" id="zooName">KRAKEN // ARTEX</div>
+    <pre class="zoo-creature hot" id="creature"></pre>
+    <div class="zoo-meter" id="meter"></div>
+    <div class="zoo-osd"><span><span class="rec">● REC</span> &nbsp; ZOO / FLIGHT CAM · TLP:CLEAR</span><span id="osd">ORBIT 000° · ZOOM 1.0 · 0.4ms</span></div>
+    <div class="zoo-list"><div class="h"><span>artex.exe</span><span>5 SPECIMENS</span></div><div id="list"></div></div>
+    <div class="zoo-dials">
+      <div class="zoo-dial">SCORE<b id="dScore">0</b></div>
+      <div class="zoo-dial">REQ<b id="dReq">0</b></div>
+      <div class="zoo-dial">DEPTH<b id="dDepth">0</b></div>
+      <div class="zoo-dial">ORBIT<b id="dOrbit">0°</b></div>
+    </div>
+  </section>
+
+  <div class="zoo-thumbs" id="thumbs"></div>
+  <div class="pad">
+    <button data-z="1"><b>1</b>KRAKEN</button><button data-z="2"><b>2</b>WYVERN</button><button data-z="3"><b>3</b>DRAGON</button><button data-z="4"><b>4</b>PHOENIX</button><button data-z="5"><b>5</b>WHALE</button>
+    <button data-z="left">←ORBIT</button><button data-z="right">ORBIT→</button><button data-z="up">↑ZOOM</button><button data-z="down">↓ZOOM</button><button data-z="ride">[R] RIDE</button><button data-z="pause">[SPACE] PAUSE</button>
+    <span class="right">Un agente autónomo entra en la jaula y se queda a la vista</span>
+  </div>
+
+  <section class="zoo-dossier"><div class="h">[FICHA] ESPÉCIMEN SELECCIONADO · DATOS REALES DEL HONEYPOT</div><pre id="dossier"></pre></section>
+
+  <div class="foot"><span>PABLO SOLER · CYBERSECURITY · INSPIRADO EN TTYMAP-CREATURES Y TTYMAP-BOATS · SIN MAPA</span><span><a href="storm.html">→ 02 TORMENTA DE SEÑAL</a><a href="/">↗ SITIO ACTUAL (ANTIGUO)</a></span></div>
+</div>
+<div class="help" id="help" aria-hidden="true"><div class="zoo-list" style="position:static;width:min(440px,92vw)"><div class="h"><span>help.exe</span><button type="button" id="helpClose" style="border:0;background:var(--amber);color:#000;font-weight:700;cursor:pointer">ESC</button></div><pre style="margin:0;padding:10px;font:10px/1.6 var(--mono);color:var(--dim);white-space:pre-wrap">
+<b>1–5</b>      elegir espécimen
+<b>← →</b>      orbitar la cámara
+<b>↑ ↓</b>      acercar / alejar
+<b>R</b>        montar en la criatura
+<b>ESPACIO</b>  pausa
+<b>?</b>        esta ayuda
+
+Cinco criaturas, cinco perfiles de agente reales.
+Ninguna toca un dato real: solo señuelos inertes.
+</pre></div></div>
+</body></html>
