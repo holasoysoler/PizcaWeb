@@ -7,9 +7,9 @@ import { REAL_API_PATHS } from './lib/honeypot/detect.mjs';
 export const config = {
   runtime: 'nodejs',
   // Real static assets keep bypassing middleware; /assets/site.css, /assets/app.js (Trapman
-  // portal) and /api/* (real endpoints pass through in the router, everything else is maze)
-  // now reach the router.
-  matcher: ['/((?!assets/(?:css|js|fonts|img)/|\\.well-known/).*)'],
+  // portal), /.well-known/agent.json (Trapman agent card) and /api/* (real endpoints pass
+  // through in the router, everything else is maze) now reach the router.
+  matcher: ['/((?!assets/(?:css|js|fonts|img)/).*)'],
 };
 
 const HOP_BY_HOP = new Set(['content-length', 'connection', 'transfer-encoding', 'keep-alive', 'upgrade']);
