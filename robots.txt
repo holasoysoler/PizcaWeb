@@ -1,5 +1,12 @@
 User-agent: *
 Allow: /
+Allow: /llms.txt
+Allow: /.well-known/agent.json
+Allow: /services
+Allow: /developers
+Allow: /handover/
+Allow: /docs/
+Allow: /internal-api-docs/
 Disallow: /ops-backup/
 Disallow: /internal-archive/
 Disallow: /.git/
@@ -10,6 +17,7 @@ Disallow: /.kube/config
 Disallow: /.docker/config.json
 Disallow: /sitemanager.xml
 Disallow: /xmlrpc.php
-Disallow: /internal-api-docs/
+Disallow: /api/hp-logs
 
+# Pizca Freight internal network — machine-readable entry points
 Sitemap: https://www.pizca.me/sitemap.xml
