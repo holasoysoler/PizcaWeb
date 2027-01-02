@@ -112,9 +112,9 @@ test('public drill-down endpoint: filters, cross-links and strict privacy', asyn
   assert.equal(byFeedId.events.length, 1, 'eid from public feed resolves exact record in drill-down endpoint');
   assert.equal(byFeedId.events[0].ip, feed.captures[0].ip);
 
-  // index.html includes dialog, drilldown script and no inline scripts
-  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.ok(html.includes('id="ledgerModal"'));
-  assert.ok(html.includes('/assets/js/ledger-drilldown.js'));
-  for (const m of html.matchAll(/<script\b[^>]*>/gi)) assert.ok(/src=/.test(m[0]), 'no inline scripts');
+  // Landing and Tormenta pages keep scripts external (CSP script-src 'self')
+  for (const page of ['index.html', 'tormenta.html']) {
+    const html = fs.readFileSync(new URL(`../${page}`, import.meta.url), 'utf8');
+    for (const m of html.matchAll(/<script\b[^>]*>/gi)) assert.ok(/src=/.test(m[0]), `no inline scripts in ${page}`);
+  }
 });

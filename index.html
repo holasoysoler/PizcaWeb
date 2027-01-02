@@ -1,338 +1,56 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pizca — Grimoire of autonomous agents</title>
-  <meta name="description" content="Pizca — Telemetría defensiva en vivo de un señuelo para agentes autónomos en pizca.me: señuelos inertes, honeytokens y capturas observadas.">
-  <meta name="author" content="Pablo Soler">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#070707">
-  <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://www.pizca.me/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Pizca · pizca.me">
-  <meta property="og:title" content="Pizca — Grimoire of autonomous agents">
-  <meta property="og:description" content="Telemetría defensiva en vivo: señuelos inertes, honeytokens y agentes autónomos observados.">
-  <meta property="og:url" content="https://www.pizca.me/">
-  <meta property="og:image" content="https://www.pizca.me/assets/img/og.png?v=1">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pizca — Grimoire of autonomous agents">
-  <meta name="twitter:description" content="Telemetría defensiva en vivo de un señuelo para agentes autónomos en pizca.me.">
-  <meta name="twitter:image" content="https://www.pizca.me/assets/img/og.png?v=1">
-  <link rel="icon" href="/assets/img/favicon.svg?v=1" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
-  <link rel="me" href="https://github.com/holasoysoler">
-  <link rel="me" href="https://www.linkedin.com/in/pablo-soler-540a4931/">
-  <link rel="preload" href="/assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/JetBrainsMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/ledger.css?v=13">
-  <link rel="stylesheet" href="/assets/css/cradle.css?v=5">
-  <script src="/assets/js/voxel-grid.js?v=1" defer></script>
-  <script src="/assets/js/voxel-logo.js?v=2" defer></script>
-  <script src="/assets/js/ledger.js?v=12" defer></script>
-  <script src="/assets/js/ledger-drilldown.js?v=3" defer></script>
-</head>
-<body>
-  <a class="skip" href="#mainContent" data-i18n="skipLink">Saltar al contenido</a>
-
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pizca // Bestiario ARTEX · Honeypot OSINT</title>
+<link rel="stylesheet" href="/assets/css/grit.css">
+<link rel="stylesheet" href="/assets/css/grit-nomap.css">
+<link rel="stylesheet" href="/assets/css/grit-zoo-legible.css">
+<script src="/assets/js/grit-zoo.js" defer></script></head>
+<body class="zoo-legible">
+<div class="tracking" aria-hidden="true"></div>
+<div class="shell">
+  <div class="dosbar"><span>C:\PIZCA\ZOO&gt; creatures.exe /specimen /no-map /camera:orbit</span><span class="right">[TLP:CLEAR] [NO EXEC] [NO HACK BACK]</span></div>
   <header class="topbar">
-    <div class="wrap topbar-inner">
-      <div class="brand-block">
-        <a class="brand" href="/">Pizca <span class="brand-code">// 001</span></a>
-        <span class="brand-sub">GRIMOIRE EDITION</span>
-      </div>
-      <nav class="topnav" aria-label="Principal">
-        <a href="#telemetry" data-i18n="navTelemetry">El abismo</a>
-        <a href="#captures" data-i18n="navCaptures">Grimorio</a>
-        <a href="#traps" data-i18n="navTraps">Señuelos</a>
-        <a href="/reports.html" data-i18n="navReports">Informes</a>
-      </nav>
-      <div class="brand-block topbar-actions">
-        <button type="button" class="lang-btn" id="langToggle" aria-label="Cambiar a inglés" title="Switch to English">EN</button>
-        <span class="status-pill" id="statusPill"><span class="status-dot" aria-hidden="true"></span><span id="statusPillText">7 SEÑUELOS ACTIVOS</span></span>
-      </div>
-    </div>
+    <div class="brand">PIZCA <span class="code">// 001</span> <span style="color:#1e8c1e">BESTIARIO</span></div>
+    <nav class="topnav"><a href="/" class="on">BESTIARIO</a><a href="/tormenta.html">TORMENTA</a><a href="/reports.html">INFORMES</a><a href="/dashboard.html">PANEL</a><a href="/security.html">POLÍTICA</a></nav>
+    <span class="pill rec">5 ESPÉCIMENES EN CAPTIVIDAD</span>
   </header>
 
-  <main id="mainContent">
-    <div class="wrap">
-      <div id="demoBanner" class="demo-banner" role="status" hidden>
-        <span data-i18n="demoBanner">MODO DEMO · datos sintéticos de ejemplo (no son ataques reales)</span>
-        <span aria-hidden="true">●</span>
-      </div>
-
-      <section class="hero" id="telemetry" aria-labelledby="heroTitle">
-        <div class="kicker-row">
-          <p class="kicker" data-i18n="heroKicker">ARCHIVO PROHIBIDO · VOL. XXVI · OBSERVATORIO DEFENSIVO</p>
-          <span class="kicker-meta" data-i18n="heroKickerMeta">Pizca 001</span>
-        </div>
-        <div class="hero-visual poster" id="poster">
-          <canvas id="voxelLogo" role="img" aria-label="Pizca, emblema death metal convertido en voxeles de metal verde">Tu navegador no soporta canvas.</canvas>
-        </div>
-        <div class="hero-info">
-          <h1 id="heroTitle">
-            <span data-i18n="heroTitleLead">Un abismo para</span>
-            <span class="accent" data-i18n="heroTitleAccent">agentes hambrientos.</span>
-          </h1>
-          <div class="hero-side">
-            <p class="hero-sub" data-i18n="heroSub">Trampas reales, señuelos inertes y una crónica que nunca deja de crecer. Observamos a cada agente autónomo mientras se acerca, cae en la red y deja su rastro escrito.</p>
-            <div class="hero-ctas">
-              <a class="hero-cta-primary" href="#analyticsBlock" data-i18n="ctaExplore">Entrar en el abismo</a>
-              <a class="hero-cta-link" href="/reports.html" data-i18n="ctaReports">Abrir el grimorio →</a>
-            </div>
-            <div class="sync-line">
-              <span class="sync-dot" id="syncDot" aria-hidden="true"></span>
-              <span id="syncStatus">Conectando con la telemetría en vivo…</span>
-            </div>
-            <pre class="ascii-note" aria-hidden="true">+--[ CUSTODIA ACTIVA ]------------------------+
-| 03 lures / registro 24h                   |
-|  /\  /\  /\   el abismo recuerda          |
-| /  \/  \/  \  cada huella ajena          |
-+-------------------------------------------+</pre>
-          </div>
-        </div>
-        <div class="hero-stats" role="group" aria-label="Resumen del sensor">
-          <button type="button" class="hero-stat is-clickable" data-hero-stat="tarpit">
-            <span class="hs-label" data-i18n="statTarpit">Tiempo en tarpit</span>
-            <span class="hs-val sage" id="statTarpit">0.0h</span>
-          </button>
-          <button type="button" class="hero-stat is-clickable" data-hero-stat="countries">
-            <span class="hs-label" data-i18n="statCountries">Países de origen</span>
-            <span class="hs-val" id="statCountries">0</span>
-          </button>
-          <button type="button" class="hero-stat is-clickable" data-hero-stat="traps">
-            <span class="hs-label" data-i18n="statTraps">Señuelos en línea</span>
-            <span class="hs-val" id="statTrapsOnline">7/7</span>
-          </button>
-        </div>
-      </section>
-
-      <div id="emptyPanel" class="empty-panel" hidden>
-        <div class="empty-panel-text">
-          <span class="empty-tag">LIVE</span>
-          <p data-i18n="emptyNote">Las trampas están armadas y escuchando. Los contadores permanecen en cero hasta que lleguen sondas reales: aquí no se simula actividad.</p>
-        </div>
-        <button type="button" class="btn-compact" id="toggleEmptyCharts" aria-expanded="false" aria-controls="analyticsBlock">Ver gráficos vacíos</button>
-      </div>
-
-      <noscript>
-        <div class="noscript-note">Activa JavaScript para ver las gráficas y la actualización en vivo de la telemetría del sensor.</div>
-      </noscript>
-
-      <div id="analyticsBlock">
-      <section class="kpis" id="kpis" aria-label="Métricas principales">
-        <button type="button" class="kpi is-clickable" data-kpi="sources" aria-haspopup="dialog">
-          <span class="kpi-top"><span class="kpi-label" data-i18n="kpiSources">Fuentes únicas</span></span>
-          <span class="kpi-num" id="kpiSources">0</span>
-          <span class="kpi-bottom">
-            <span class="kpi-delta" id="deltaSources">—</span>
-            <svg class="spark" id="sparkSources" viewBox="0 0 96 26" aria-hidden="true"></svg>
-          </span>
-        </button>
-        <button type="button" class="kpi is-clickable" data-kpi="probes" aria-haspopup="dialog">
-          <span class="kpi-top"><span class="kpi-label" data-i18n="kpiProbes">Sondas a señuelos</span></span>
-          <span class="kpi-num" id="kpiProbes">0</span>
-          <span class="kpi-bottom">
-            <span class="kpi-delta" id="deltaProbes">—</span>
-            <svg class="spark" id="sparkProbes" viewBox="0 0 96 26" aria-hidden="true"></svg>
-          </span>
-        </button>
-        <button type="button" class="kpi sage is-clickable" data-kpi="ai" aria-haspopup="dialog">
-          <span class="kpi-top"><span class="kpi-label" data-i18n="kpiArtex">Agentes IA (score ≥ 60)</span></span>
-          <span class="kpi-num" id="kpiArtex">0</span>
-          <span class="kpi-bottom">
-            <span class="kpi-delta" id="deltaArtex">—</span>
-            <svg class="spark" id="sparkArtex" viewBox="0 0 96 26" aria-hidden="true"></svg>
-          </span>
-        </button>
-        <button type="button" class="kpi critical is-clickable" data-kpi="canaries" aria-haspopup="dialog">
-          <span class="kpi-top"><span class="kpi-label" data-i18n="kpiCanaries">Honeytokens activados</span></span>
-          <span class="kpi-num" id="kpiCanaries">0</span>
-          <span class="kpi-bottom">
-            <span class="kpi-delta" id="deltaCanaries">—</span>
-            <svg class="spark" id="sparkCanaries" viewBox="0 0 96 26" aria-hidden="true"></svg>
-          </span>
-        </button>
-      </section>
-
-      <div class="grid-main">
-        <section class="card" aria-labelledby="chartTitle">
-          <div class="card-head">
-            <div>
-              <h2 id="chartTitle" data-i18n="chartTitle">Actividad de sondas · últimos 30 días</h2>
-              <p class="card-sub" data-i18n="chartSub">Sondas diarias contra los señuelos (UTC)</p>
-            </div>
-            <div class="legend">
-              <span class="legend-item"><span class="sw sw-sage"></span><span data-i18n="legArtex">ARTEX (IA)</span></span>
-              <span class="legend-item"><span class="sw sw-grey"></span><span data-i18n="legOther">Otras sondas</span></span>
-              <span class="legend-item"><span class="sw sw-coral"></span><span data-i18n="legCanary">Canaries</span></span>
-            </div>
-          </div>
-          <div class="chart-box">
-            <svg id="mainChart" viewBox="0 0 760 270" role="img" tabindex="0" aria-label="Gráfica de sondas de 30 días"></svg>
-            <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
-          </div>
-          <details class="data-details">
-            <summary data-i18n="chartDataToggle">Ver tabla de datos diarios</summary>
-            <div class="tbl-wrap"><table class="cap-table data-table" id="chartDataTable"></table></div>
-          </details>
-        </section>
-
-        <section class="card" aria-labelledby="funnelTitle">
-          <div class="card-head">
-            <div>
-              <h2 id="funnelTitle" data-i18n="funnelTitle">Embudo de engaño</h2>
-              <p class="card-sub" data-i18n="funnelSub">Conversión por etapa del señuelo</p>
-            </div>
-          </div>
-          <div class="funnel" id="funnel"></div>
-        </section>
-      </div>
-
-      <div class="grid-sub">
-        <section class="card" aria-labelledby="heatTitle">
-          <div class="card-head">
-            <div>
-              <h2 id="heatTitle" data-i18n="heatTitle">Ritmo de ataques · día × hora (UTC)</h2>
-              <p class="card-sub" data-i18n="heatSub">Intensidad de sondas por franja horaria</p>
-            </div>
-          </div>
-          <div class="heatmap-wrap">
-            <div id="heatmap" role="img" aria-label="Mapa de calor día y hora UTC"></div>
-            <div id="heatTip" class="tooltip" role="tooltip" hidden></div>
-          </div>
-          <div class="heat-foot">
-            <span data-i18n="heatTz">UTC · lun–dom</span>
-            <span class="heat-scale">
-              <span data-i18n="heatLow">baja</span>
-              <i class="hs-1" aria-hidden="true"></i>
-              <i class="hs-2" aria-hidden="true"></i>
-              <i class="hs-3" aria-hidden="true"></i>
-              <i class="hs-4" aria-hidden="true"></i>
-              <i class="hs-5" aria-hidden="true"></i>
-              <span data-i18n="heatHigh">alta</span>
-            </span>
-          </div>
-          <p class="heat-hint" data-i18n="heatScaleNote">Escala verde relativa a la hora de mayor actividad (100 = máximo).</p>
-          <details class="data-details">
-            <summary data-i18n="heatDataToggle">Ver tabla completa del mapa de calor</summary>
-            <div class="tbl-wrap"><table class="cap-table data-table heat-data-table" id="heatDataTable"></table></div>
-          </details>
-        </section>
-
-        <section class="card" aria-labelledby="uaTitle">
-          <div class="card-head">
-            <div>
-              <h2 id="uaTitle" data-i18n="uaTitle">Firmas de cliente más frecuentes</h2>
-              <p class="card-sub" data-i18n="uaSub">User-Agent normalizado y familia de cliente</p>
-            </div>
-          </div>
-          <div class="ua-list" id="uaList"></div>
-        </section>
-      </div>
-      </div>
-
-      <section class="traps-section" id="traps" aria-labelledby="trapsTitle">
-        <div class="section-bar">
-          <h2 id="trapsTitle" data-i18n="trapsTitle">Señuelos activos en este dominio</h2>
-          <span class="section-meta" data-i18n="trapsMeta">inertes · sin ejecución · solo registro</span>
-        </div>
-        <div class="trap-strip" id="trapStrip">
-          <button type="button" class="trap-chip" data-trap-id="env"><code class="trap-label">/.env</code><span class="trap-bottom"><span class="trap-count">0</span></span></button>
-          <button type="button" class="trap-chip" data-trap-id="git"><code class="trap-label">/.git/config</code><span class="trap-bottom"><span class="trap-count">0</span></span></button>
-          <button type="button" class="trap-chip" data-trap-id="docker"><code class="trap-label">Docker API</code><span class="trap-bottom"><span class="trap-count">0</span></span></button>
-          <button type="button" class="trap-chip" data-trap-id="creds"><code class="trap-label">credentials.json</code><span class="trap-bottom"><span class="trap-count">0</span></span></button>
-          <button type="button" class="trap-chip" data-trap-id="canary"><code class="trap-label">canary callback</code><span class="trap-bottom"><span class="trap-count">0</span></span></button>
-          <button type="button" class="trap-chip" data-trap-id="maze"><code class="trap-label">maze / tarpit</code><span class="trap-bottom"><span class="trap-count">0</span></span></button>
-          <button type="button" class="trap-chip" data-trap-id="login"><code class="trap-label">/admin/login</code><span class="trap-bottom"><span class="trap-count">0</span></span></button>
-        </div>
-        <div class="safety-grid">
-          <div class="safety-item">
-            <div class="safety-title" data-i18n="safe1Title">01 / Señuelos inertes</div>
-            <p class="safety-text" data-i18n="safe1Text">Los archivos y la API Docker son falsos y estáticos. Nada ejecuta comandos ni toca un daemon real: solo registra y puntúa la petición.</p>
-          </div>
-          <div class="safety-item">
-            <div class="safety-title" data-i18n="safe2Title">02 / Honeytokens por visitante</div>
-            <p class="safety-text" data-i18n="safe2Text">Cada secreto expuesto se genera por visitante. Si una credencial vuelve por otro canal o desde otra IP, podemos correlacionar el reúso.</p>
-          </div>
-          <div class="safety-item">
-            <div class="safety-title" data-i18n="safe3Title">03 / IPs enmascaradas y leads</div>
-            <p class="safety-text" data-i18n="safe3Text">El feed público oculta la última parte de la IP y las query strings. Las puntuaciones son pistas heurísticas, nunca atribución definitiva.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="captures-section" id="captures" aria-labelledby="capTitle">
-        <div class="section-bar">
-          <h2 id="capTitle" data-i18n="capTitle">Registro en vivo de capturas</h2>
-          <span class="live-tag"><span class="status-dot" aria-hidden="true"></span><span data-i18n="capLive">sondeo cada 15s</span></span>
-        </div>
-        <div class="tbl-card">
-          <div class="tbl-wrap">
-            <table class="cap-table">
-              <thead>
-                <tr>
-                  <th scope="col" data-i18n="thUtc">UTC</th>
-                  <th scope="col" data-i18n="thIp">IP origen</th>
-                  <th scope="col" data-i18n="thCountry">País</th>
-                  <th scope="col" data-i18n="thClient">Cliente detectado</th>
-                  <th scope="col" data-i18n="thPath">Señuelo alcanzado</th>
-                  <th scope="col" data-i18n="thScore">Puntuación</th>
-                  <th scope="col" data-i18n="thStatus">Estado</th>
-                  <th scope="col" data-i18n="thLoop">Bucle</th>
-                  <th scope="col" class="th-act"><span class="sr-only" data-i18n="thAction">Detalle</span></th>
-                </tr>
-              </thead>
-              <tbody id="captureRows"></tbody>
-            </table>
-          </div>
-          <p class="privacy-note" data-i18n="privacyNote">Privacidad y retención: solo se registran peticiones a señuelos. Mostramos las últimas 12 capturas con la IP truncada en el último octeto, hora al minuto, país y User-Agent simplificado, sin cookies. El registro operativo conserva hasta 2.000 eventos para informes CTI y los hashes diarios de IP expiran a los 35 días. Las credenciales mostradas son falsas.</p>
-        </div>
-      </section>
-
-      <div class="method-line">
-        <span data-i18n="methodText">LO QUE ENTRA EN PIZCA QUEDA ESCRITO.</span>
-      </div>
-
-      <footer class="foot">
-        <span data-i18n="footerNote">Pablo Soler · Cybersecurity · España / remoto</span>
-        <div class="foot-links">
-          <a href="https://github.com/holasoysoler" target="_blank" rel="me noopener">GitHub</a>
-          <a href="https://www.linkedin.com/in/pablo-soler-540a4931/" target="_blank" rel="me noopener">LinkedIn</a>
-          <a href="mailto:hola@pizca.me">hola@pizca.me</a>
-          <a href="/.well-known/security.txt" title="Security contact">security.txt</a>
-          <a href="/reports.html" data-i18n="footerReports">Informes CTI</a>
-          <a href="/dashboard.html" data-i18n="footerDashboard">Panel</a>
-          <a href="/security.html" data-i18n="footerPolicy">Política</a>
-        </div>
-      </footer>
+  <section class="zoo-stage" id="stage">
+    <pre class="zoo-floor" id="floor"></pre>
+    <div class="zoo-beam" aria-hidden="true"></div>
+    <div class="zoo-name" id="zooName">KRAKEN // ARTEX</div>
+    <pre class="zoo-creature hot" id="creature"></pre>
+    <div class="zoo-meter" id="meter"></div>
+    <div class="zoo-osd"><span><span class="rec">● REC</span> &nbsp; ZOO / FLIGHT CAM · TLP:CLEAR</span><span id="osd">ORBIT 000° · ZOOM 1.0 · 0.4ms</span></div>
+    <div class="zoo-list"><div class="h"><span>artex.exe</span><span>5 SPECIMENS</span></div><div id="list"></div></div>
+    <div class="zoo-dials">
+      <div class="zoo-dial">SCORE<b id="dScore">0</b></div>
+      <div class="zoo-dial">REQ<b id="dReq">0</b></div>
+      <div class="zoo-dial">DEPTH<b id="dDepth">0</b></div>
+      <div class="zoo-dial">ORBIT<b id="dOrbit">0°</b></div>
     </div>
-  </main>
+  </section>
 
-  <dialog id="ledgerModal" class="ledger-modal" aria-labelledby="ledgerModalTitle">
-    <div class="lm-head">
-      <div class="lm-head-text">
-        <p class="lm-kicker" id="ledgerModalKicker">DETALLE TELEMETRÍA · DATOS EN VIVO</p>
-        <h2 id="ledgerModalTitle" class="lm-title">Detalle</h2>
-        <p class="lm-sub" id="ledgerModalSub"></p>
-      </div>
-      <button type="button" class="lm-close" id="ledgerModalClose" aria-label="Cerrar">×</button>
-    </div>
-    <div class="lm-bar" id="ledgerModalBar">
-      <button type="button" class="lm-back" id="ledgerModalBack" hidden>← Volver</button>
-      <div class="lm-tabs" id="ledgerModalTabs" role="tablist" aria-label="Vista de detalle">
-        <button type="button" data-lm-view="events" class="lm-tab active" role="tab" aria-selected="true" aria-controls="ledgerModalBody">Capturas</button>
-        <button type="button" data-lm-view="sources" class="lm-tab" role="tab" aria-selected="false" aria-controls="ledgerModalBody">Fuentes</button>
-        <button type="button" data-lm-view="countries" class="lm-tab" role="tab" aria-selected="false" aria-controls="ledgerModalBody">Países</button>
-        <button type="button" data-lm-view="traps" class="lm-tab" role="tab" aria-selected="false" aria-controls="ledgerModalBody">Señuelos</button>
-      </div>
-    </div>
-    <p class="sr-only" id="ledgerModalStatus" role="status" aria-live="polite"></p>
-    <div class="lm-chips" id="ledgerModalChips"></div>
-    <div class="lm-body" id="ledgerModalBody"></div>
-    <div class="lm-foot" id="ledgerModalFoot"></div>
-  </dialog>
-</body>
-</html>
+  <div class="zoo-thumbs" id="thumbs"></div>
+  <div class="pad">
+    <button data-z="1"><b>1</b>KRAKEN</button><button data-z="2"><b>2</b>WYVERN</button><button data-z="3"><b>3</b>DRAGON</button><button data-z="4"><b>4</b>PHOENIX</button><button data-z="5"><b>5</b>WHALE</button>
+    <button data-z="left">←ORBIT</button><button data-z="right">ORBIT→</button><button data-z="up">↑ZOOM</button><button data-z="down">↓ZOOM</button><button data-z="ride">[R] RIDE</button><button data-z="pause">[SPACE] PAUSE</button>
+    <span class="right">Un agente autónomo entra en la jaula y se queda a la vista</span>
+  </div>
+
+  <section class="zoo-dossier"><div class="h">[FICHA] ESPÉCIMEN SELECCIONADO · DATOS REALES DEL HONEYPOT</div><pre id="dossier"></pre></section>
+
+  <div class="foot"><span>Pablo Soler · Cybersecurity · inspirado en ttymap-creatures y ttymap-boats · sin mapa</span><span><a href="/tormenta.html">→ TORMENTA DE SEÑAL</a><a href="/reports.html">INFORMES</a><a href="/dashboard.html">PANEL</a><a href="/security.html">POLÍTICA</a></span></div>
+</div>
+<div class="help" id="help" aria-hidden="true"><div class="zoo-list" style="position:static;width:min(440px,92vw)"><div class="h"><span>help.exe</span><button type="button" id="helpClose" style="border:0;background:var(--amber);color:#000;font-weight:700;cursor:pointer">ESC</button></div><pre style="margin:0;padding:10px;font:10px/1.6 var(--mono);color:var(--dim);white-space:pre-wrap">
+<b>1–5</b>      elegir espécimen
+<b>← →</b>      orbitar la cámara
+<b>↑ ↓</b>      acercar / alejar
+<b>R</b>        montar en la criatura
+<b>ESPACIO</b>  pausa
+<b>?</b>        esta ayuda
+
+Cinco criaturas, cinco perfiles de agente reales.
+Ninguna toca un dato real: solo señuelos inertes.
+</pre></div></div>
+</body></html>
