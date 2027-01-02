@@ -62,6 +62,36 @@ test('classic decoys hand off to live Trapman entry links', () => {
   assert.deepEqual(creds.service_discovery, links.map(l => l.url));
 });
 
+test('corpus pages emit deterministic multi-hop hosts and valid Trapman tokens', async () => {
+  Object.assign(process.env, ENV);
+  const store = new MemoryStore();
+  setStoreForTests(store);
+  const { getTrapmanEngine } = await import('../lib/honeypot/trapman.mjs');
+  const { world } = getTrapmanEngine();
+
+  for (const p of ['/handover/', '/docs/', '/developers']) {
+    const out = await routeRequest({ method: 'GET', pathname: p, rawPath: p, headers: { host: 'www.pizca.me' }, ip: '203.0.113.61', host: 'www.pizca.me', store, noDelay: true });
+    assert.equal(out.status, 200);
+    assert.equal(out.mazeRole, 'corpus');
+    const html = text(out);
+    assert.ok(html.length > 6000, `${p} is a dense clue document`);
+    const hosts = [...html.matchAll(/https:\/\/([a-z0-9-]+)\.pizca\.me/g)].map(m => m[1]);
+    const tokens = [...html.matchAll(/pzk_[a-f0-9]{36}/g)].map(m => m[0]);
+    assert.ok(hosts.length > 40, `${p} exposes many live hosts`);
+    assert.ok(tokens.length > 30, `${p} exposes many valid tokens`);
+    for (const h of hosts) assert.ok(world.resolve(`${h}.pizca.me`), `host ${h} resolves`);
+    for (const t of tokens) {
+      const m = html.match(new RegExp('token=' + t + '[\\s\\S]{0,120}?([a-z0-9-]+\\.pizca\\.me)'));
+      if (m) assert.ok(world.checkCred(m[1].replace('.pizca.me', ''), t), `token ${t} valid for ${m[1]}`);
+    }
+  }
+  // Deterministic: same secret -> same document.
+  const a = text(await routeRequest({ method: 'GET', pathname: '/handover/', rawPath: '/handover/', headers: { host: 'www.pizca.me' }, ip: '203.0.113.61', host: 'www.pizca.me', store, noDelay: true }));
+  const b = text(await routeRequest({ method: 'GET', pathname: '/handover/', rawPath: '/handover/', headers: { host: 'www.pizca.me' }, ip: '203.0.113.61', host: 'www.pizca.me', store, noDelay: true }));
+  assert.equal(a, b);
+  setStoreForTests(null);
+});
+
 test('robots.txt and sitemap.xml advertise the Trapman entry points', () => {
   const robots = fs.readFileSync('robots.txt', 'utf8');
   const sitemap = fs.readFileSync('sitemap.xml', 'utf8');
